@@ -1,0 +1,43 @@
+name: Refresh airport weather briefings
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: airport-weather-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Check out site repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Fetch current METAR and TAF reports
+        run: node scripts/refresh-briefings.mjs
+
+      - name: Publish updated weather snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add live-briefings.json
+          if git diff --cached --quiet; then
+            echo "No weather snapshot changes to commit."
+          else
+            git commit -m "Refresh airport METAR and TAF snapshot"
+            git push
+          fi
