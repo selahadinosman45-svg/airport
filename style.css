@@ -101,3 +101,20 @@ select{font:inherit;background:rgba(127,135,148,.14);color:var(--text);border:0;
 #tb .w.doc * {
   font-family: inherit !important;
 }
+
+/* Flight crew briefing library — readable in-page source transcription */
+.briefing-document{display:grid;gap:14px}
+.briefing-document-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:18px 20px;background:var(--gw);border-radius:18px}
+.briefing-document-top h2{font-size:26px;line-height:1.15;margin:5px 0;font-weight:750;letter-spacing:-.03em}
+.briefing-document-top p{margin:0;color:var(--muted);font-size:13px}
+.briefing-kicker{font-size:10px;letter-spacing:.12em;font-weight:700;color:var(--in)}
+.briefing-pages{flex:none;border-radius:99px;padding:5px 10px;background:var(--card);font-size:11px;color:var(--muted)}
+.briefing-source-warning{padding:13px 16px;border:1px solid var(--line);border-left:3px solid #d6a22a;border-radius:12px;background:var(--card);font-size:12px}
+.briefing-source-warning p{margin:4px 0 0;color:var(--muted);line-height:1.55}
+.briefing-page{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--sh)}
+.briefing-page-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 16px;border-bottom:1px solid var(--line);color:var(--muted);font-size:11px;letter-spacing:.06em}
+.briefing-page-head b{color:var(--text);letter-spacing:.1em}
+.briefing-text{margin:0;padding:17px 18px 20px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;font:14px/1.72 Inter,system-ui,-apple-system,sans-serif;color:var(--text);letter-spacing:0}
+@media(max-width:600px){.briefing-document-top{padding:15px;flex-direction:column}.briefing-document-top h2{font-size:23px}.briefing-text{font-size:13px;line-height:1.65;padding:14px}.briefing-page-head{padding:10px 13px}}
+
+.offline-library-note{font-size:12px!important;color:var(--ok)!important;margin-top:7px!important}

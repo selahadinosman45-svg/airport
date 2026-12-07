@@ -141,10 +141,10 @@ const mark=()=>list.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.d
 
 /* home */
 function home(){
-  onWx=null;const tiles=a=>a.map(x=>`<a class="w tile" href="#${x.id}"><div class="sm">${x.flag} ${x.icao}</div><div class="big">${x.code}</div><div class="sm"><b>${utcLbl(x.tz)}</b>${x.exit?' · Exit '+x.exit:''}</div></a>`).join('');
+  onWx=null;const tiles=a=>a.map(x=>`<a class="w tile" href="#${x.id}"><div class="sm">${x.flag||''} ${x.icao||'CREW REFERENCE'}</div><div class="big">${x.code}</div><div class="sm">${x.icao?(x.subtitle||utcLbl(x.tz)):(x.subtitle||'In-app briefing document')}${x.exit?' · Exit '+x.exit:''}</div></a>`).join('');
   const ni=AP.reduce((a,x)=>a+x.inb.length,0),no=AP.reduce((a,x)=>a+x.out.length,0),cs={A:Object.keys(CT.A).length,B:Object.keys(CT.B).length,C:Object.keys(CT.C).length},mx=Math.max(...Object.values(cs));
   const rec=recent.map(i=>D.find(x=>x.id===i)).filter(Boolean),pn=AP.filter(x=>pins.includes(x.id));
-  view.innerHTML=`<div class="hero"><h2>Good day, Captain</h2><p>Airport briefings, weather and reference in one place.</p></div>
+  view.innerHTML=`<div class="hero"><h2>Good day, Captain</h2><p>Airport briefings, weather and reference in one place.</p><p class="offline-library-note">⌁ Briefing documents are saved on this device for offline reading after the first successful online load.</p></div>
   <div class="grid g2">
    <div class="w"><h4>Time</h4><div style="display:flex;gap:28px"><div><div class="big" data-tz="UTC"></div><div class="sm">UTC</div></div><div><div class="big" data-tz="Africa/Addis_Ababa"></div><div class="sm">Addis · UTC+3</div></div></div></div>
    <div class="w"><h4>Library</h4><div style="display:flex;gap:26px"><div><div class="big">${AP.length}</div><div class="sm">Airports</div></div><div><div class="big">${D.filter(x=>x.group==='Addis FIR').length}</div><div class="sm">FIR sheets</div></div><div><div class="big">${pn.length}</div><div class="sm">Pinned</div></div></div></div>
@@ -155,6 +155,7 @@ function home(){
   </div>
   ${rec.length?`<div class="sec"><i style="background:var(--muted)"></i>Recently viewed</div><div class="grid">${tiles(rec)}</div>`:''}
   ${pn.length?`<div class="sec"><i style="background:#f5b301"></i>Pinned</div><div class="grid">${tiles(pn)}</div>`:''}
+  <div class="sec"><i style="background:var(--muted)"></i>Flight Crew Briefings</div><div class="grid">${tiles(D.filter(x=>x.group==='Flight Crew Briefings'))}</div>
   <div class="sec"><i style="background:var(--muted)"></i>Domestic Briefing</div><div class="grid">${tiles(D.filter(x=>x.group==='Domestic Briefing'))}</div>
   <div class="sec"><i style="background:var(--muted)"></i>All airports</div><div class="grid">${tiles(AP)}</div>`;
   clk();bindWx(view);bindForecast(view)}
