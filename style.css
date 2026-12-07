@@ -93,3 +93,11 @@ select{font:inherit;background:rgba(127,135,148,.14);color:var(--text);border:0;
 .runway-pills .chip{background:rgba(127,135,148,.18);color:var(--text);font-size:13px;padding:6px 11px}
 .runway-source{margin:10px 0 0}
 .forecastw{background:var(--card)}
+
+/* Keep newly inlined airport briefing text in the same typeface as the original app */
+#tb .step .sb,
+#tb .step .sb *,
+#tb .w.doc,
+#tb .w.doc * {
+  font-family: inherit !important;
+}
