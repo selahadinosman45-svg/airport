@@ -82,3 +82,14 @@ select{font:inherit;background:rgba(127,135,148,.14);color:var(--text);border:0;
 .domestic-document-missing{padding:22px;border-radius:16px;background:rgba(127,135,148,.12);color:var(--muted)}
 .domestic-document .domestic-warning{margin:14px 2px 0;line-height:1.55}
 @media(max-width:560px){.domestic-document{padding:12px;border-radius:23px}.domestic-document-head h3{font-size:17px}.domestic-document-open{padding:4px}}
+/* Additional styles for observed METAR / TAF and model forecast panels */
+.wx-status{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.wx-foot{margin:12px 0 0;line-height:1.55}
+.wx-note{margin:10px 0 0;color:var(--muted);font-size:13px}
+.wx-note.warn{padding:9px 12px;border-radius:12px;background:rgba(245,158,11,.12);color:var(--text)}
+.source-details{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.source-details summary{cursor:pointer;color:var(--text);font-size:12px}
+.runway-pills{display:flex;gap:8px;flex-wrap:wrap}
+.runway-pills .chip{background:rgba(127,135,148,.18);color:var(--text);font-size:13px;padding:6px 11px}
+.runway-source{margin:10px 0 0}
+.forecastw{background:var(--card)}
