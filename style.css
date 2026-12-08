@@ -200,3 +200,11 @@ select{font:inherit;background:rgba(127,135,148,.14);color:var(--text);border:0;
 .proc-item>summary:after{content:'＋';float:right;color:var(--muted)}
 .proc-item[open]>summary:after{content:'−'}
 .proc-item pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:0 16px 16px;color:var(--text);font:13px/1.65 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+/* Addis procedure library cards */
+.proc-library{margin-top:12px}
+.proc-library>h3{margin:2px 0 14px;font-size:18px;line-height:1.3;color:var(--text)}
+.proc-library .proc-expand-controls{margin-top:0}
+.proc-library .proc-item>summary{min-height:48px;display:flex;align-items:center;gap:12px;font-size:15px}
+.proc-library .proc-item>summary:before{content:'📍';font-size:15px}
+.proc-library .proc-item pre{padding-top:2px;font-size:14px;line-height:1.65}
+.nav-icon{display:inline-flex;min-width:22px;justify-content:center;align-items:center}

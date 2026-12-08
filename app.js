@@ -1,5 +1,5 @@
 const D=window.BRIEFINGS,$=s=>document.querySelector(s),list=$('#list'),view=$('#view');
-D.push({id:'fcom-bulletins',code:'FCOM Bulletins',group:'FCOM Bulletins',subtitle:'737 MAX and 737NG · Ethiopian Airlines',html:window.FCOM_BULLETINS_HTML||''});
+D.push({id:'fcom-bulletins',code:'FCOM Bulletins',flag:'📖',group:'FCOM Bulletins',subtitle:'737 MAX and 737NG · Ethiopian Airlines',html:window.FCOM_BULLETINS_HTML||''});
 const AP=D.filter(x=>x.icao);
 const ld=(k,f)=>{try{return JSON.parse(localStorage[k])}catch(e){return f}},sv=(k,v)=>{try{localStorage[k]=JSON.stringify(v)}catch(e){}};
 let pins=ld('pins',[]),recent=ld('recent',[]),chk=ld('chk',{}),tab='ov',onWx=null;
@@ -114,7 +114,7 @@ setInterval(()=>{clk();updateHaabRunway();updateClearanceDelivery()},15000);
 
 /* nav */
 function nav(q=''){q=q.toLowerCase().trim();let out='',g='';
-  D.filter(x=>!q||x.text.includes(q)).forEach(x=>{if(x.group!==g){g=x.group;out+=`<h2>${g}</h2>`}out+=`<a href="#${x.id}" data-id="${x.id}">${x.flag} <span>${x.code}</span><small>${x.icao}</small></a>`});
+  D.filter(x=>!q||x.text.includes(q)).forEach(x=>{if(x.group!==g){g=x.group;out+=`<h2>${g}</h2>`}out+=`<a href="#${x.id}" data-id="${x.id}"><span class="nav-icon">${x.flag||'📄'}</span><span>${x.code||'Untitled briefing'}</span>${x.icao?`<small>${x.icao}</small>`:''}</a>`});
   list.innerHTML=out||'<p class="empty">No matches</p>';if(q&&window.matchMedia('(max-width: 780px)').matches)document.body.classList.add('open');mark()}
 const mark=()=>list.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.id===location.hash.slice(1)));
 
@@ -267,7 +267,7 @@ function airport(x){
   const p=view.querySelector('.pin');if(p)p.onclick=()=>{pins=pins.includes(x.id)?pins.filter(a=>a!==x.id):[...pins,x.id];sv('pins',pins);p.classList.toggle('on')};
   const tb=$('#tb');
   function draw(){onWx=null;
-    if(!ap){if(x.id==='fcom-bulletins'){const f=fcomMarkup();tb.innerHTML='';tb.appendChild(f);bindCrewExpand(tb);return;}const html=crewReferenceMarkup(x.html,x.group);tb.innerHTML=`<div class="w doc crew-reference-document">${html}</div>`;bindCrewExpand(tb);return;}
+    if(!ap){if(x.id==='fcom-bulletins'){const f=fcomMarkup();tb.innerHTML='';tb.appendChild(f);bindCrewExpand(tb);return;}if(x.id==='addis-fir-escape-routes-from-exit-points'||x.id==='addis-sid-from-the-exit-point'){const isSid=x.id==='addis-sid-from-the-exit-point';tb.innerHTML=`<div class="w proc-library"><h3>${isSid?'Addis SID from the exit point':'Addis FIR Escape Routes from exit points'}</h3>${expandableProcedure(isSid?ADDIS_SIDS:ADDIS_ESCAPE,'No supplied Addis procedure entries are available.')}</div>`;tb.querySelectorAll('[data-proc-expand]').forEach(b=>b.onclick=()=>tb.querySelectorAll('.proc-item').forEach(d=>d.open=b.dataset.procExpand==='all'));return;}const html=crewReferenceMarkup(x.html,x.group);tb.innerHTML=`<div class="w doc crew-reference-document">${html}</div>`;bindCrewExpand(tb);return;}
     if(tab==='ov'){
       const rt=['SID','DEP','EXIT'].filter(k=>v(k)&&!(k==='DEP'&&v('DEP')===v('EXIT')));
       tb.innerHTML=`<div class="grid g2">${wxWidget(x.icao,'span')}
