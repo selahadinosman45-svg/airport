@@ -1,5 +1,5 @@
 const D=window.BRIEFINGS,$=s=>document.querySelector(s),list=$('#list'),view=$('#view');
-D.push({id:'fcom-bulletins',code:'737 FCOM Bulletins',group:'737 FCOM Bulletins',subtitle:'737 MAX and 737NG · Ethiopian Airlines',html:window.FCOM_BULLETINS_HTML||''});
+D.push({id:'fcom-bulletins',code:'FCOM Bulletins',group:'FCOM Bulletins',subtitle:'737 MAX and 737NG · Ethiopian Airlines',html:window.FCOM_BULLETINS_HTML||''});
 const AP=D.filter(x=>x.icao);
 const ld=(k,f)=>{try{return JSON.parse(localStorage[k])}catch(e){return f}},sv=(k,v)=>{try{localStorage[k]=JSON.stringify(v)}catch(e){}};
 let pins=ld('pins',[]),recent=ld('recent',[]),chk=ld('chk',{}),tab='ov',onWx=null;
@@ -135,7 +135,7 @@ function home(){
   </div>
   ${rec.length?`<div class="sec"><i style="background:var(--muted)"></i>Recently viewed</div><div class="grid">${tiles(rec)}</div>`:''}
   ${pn.length?`<div class="sec"><i style="background:#f5b301"></i>Pinned</div><div class="grid">${tiles(pn)}</div>`:''}
-  ${['737 Bulletin','737 FCOM Bulletins','General Notice','737 Notice','737 NNC Memory Items'].map(g=>`<div class="sec"><i style="background:var(--muted)"></i>${g}</div><div class="grid">${tiles(D.filter(x=>x.group===g))}</div>`).join('')}
+  ${['737 Bulletin','FCOM Bulletins','General Notice','737 Notice','737 NNC Memory Items'].map(g=>`<div class="sec"><i style="background:var(--muted)"></i>${g}</div><div class="grid">${tiles(D.filter(x=>x.group===g))}</div>`).join('')}
   <div class="sec"><i style="background:var(--muted)"></i>Domestic Briefing <a class="domestic-section-link" href="https://masayaoutstations.ethiopianairlines.com/Pilot" target="_blank" rel="noopener noreferrer">Domestic weather ↗</a></div><div class="grid">${tiles(D.filter(x=>x.group==='Domestic Briefing'))}</div>
   <div class="sec"><i style="background:var(--muted)"></i>All airports</div><div class="grid">${tiles(AP)}</div>`;
   clk();updateHaabRunway();updateClearanceDelivery();bindWx(view)}

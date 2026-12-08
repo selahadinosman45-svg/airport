@@ -169,13 +169,14 @@ select{font:inherit;background:rgba(127,135,148,.14);color:var(--text);border:0;
 .fcom-source-content .brief{background:var(--gw);border:1px solid var(--line);border-left:3px solid var(--in);border-radius:14px;padding:14px;margin:12px 0}
 .fcom-source-content .brief h2{font-size:11px;letter-spacing:.08em;color:var(--in);margin:0 0 6px}
 .fcom-source-content details{border:1px solid var(--line);border-radius:13px;margin:9px 0;background:var(--gw);overflow:hidden}
-.fcom-source-content details>summary{cursor:pointer;list-style:none;padding:13px 15px;font-weight:700;font-size:14px;line-height:1.4}
+.fcom-source-content details>summary{cursor:pointer;list-style:none;padding:13px 15px;font-weight:700;font-size:14px;line-height:1.4;color:var(--text)}
 .fcom-source-content details>summary::-webkit-details-marker{display:none}
+.fcom-source-content details>summary *,.fcom-source-content details>summary b,.fcom-source-content details>summary strong{color:var(--text)}
 .fcom-source-content details>summary:after{content:"＋";float:right;color:var(--muted)}
 .fcom-source-content details[open]>summary:after{content:"−"}
 .fcom-source-content details.grp{margin:8px 10px;background:var(--card)}
 .fcom-source-content details.b{margin:7px 10px;background:var(--gw)}
-.fcom-source-content details.b>summary{font-weight:500;font-size:13px}
+.fcom-source-content details.b>summary{font-weight:500;font-size:13px;color:var(--text)}
 .fcom-source-content details p{font:13px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);margin:7px 14px 10px}
 .fcom-source-content .ct{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:1px 8px;font-size:11px;color:var(--muted)}
 .fcom-source-content button{display:none}
