@@ -10,13 +10,6 @@ GitHub Actions refreshes the public Aviation Weather Center (AWC) METAR/TAF snap
 
 A report may be older than the latest snapshot or absent for a station. The UI shows the METAR observation time separately from the snapshot time, flags METAR observations older than 90 minutes, and flags expired TAFs. Open the linked official AWC METAR/TAF page and check current approved sources before flight.
 
-## GitHub Pages setup
-
-1. Upload the contents of this folder to the repository that publishes the website.
-2. In **Settings → Actions → General → Workflow permissions**, enable **Read and write permissions** so the workflow can commit the refreshed weather snapshot.
-3. Ensure GitHub Pages publishes from the branch/folder containing `index.html`.
-4. Run **Actions → Refresh airport weather briefings → Run workflow** once to create the initial `live-briefings.json`.
-
 No repository secrets are needed. The site now defaults to dark mode while preserving a saved light/dark preference. GitHub Pages is static hosting, so weather is published as a scheduled snapshot and may be delayed by Actions queue/runtime time. METAR/TAF availability depends on upstream coverage for each airport. Always consult official operational sources and current approved documentation.
 
 ## Domestic briefing cards and escape-route reference
