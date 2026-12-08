@@ -4,7 +4,7 @@ This edition removes the NOTAM section, NOTAM provider integration, and all Gemi
 
 ## Weather briefings
 
-The airport weather panel separates **observed METAR reports / TAF forecasts** from the **Open-Meteo model forecast**. METAR data is shown with its observation time and raw report; TAF data is shown with its issue time and raw forecast. Open-Meteo remains available as a clearly labelled model forecast and is not presented as an airport observation.
+The airport weather panel displays timestamped observed METAR reports and TAF forecasts from the Aviation Weather Center snapshot. Model-based weather displays have been removed to avoid presenting an inaccurate forecast as airport conditions. METAR observation time and TAF issue/validity times are shown where available.
 
 GitHub Actions refreshes the public Aviation Weather Center (AWC) METAR/TAF snapshot every 15 minutes. The refresh script queries stations in batches (using a six-hour METAR lookback), records the latest reports available, and publishes `live-briefings.json`. If a station is temporarily missing from a successful response or a batch request fails, the previous report is retained with its original observation time so the page can warn that it is old rather than replacing it with blank data. AWC's API does not permit browser cross-origin requests, so the site reads the scheduled same-origin snapshot instead of calling AWC directly from the browser. A station may have no report in the latest snapshot; in that case the site says so rather than substituting model values for an observation.
 
@@ -46,3 +46,10 @@ Airport escape-route pop-ups now include the user-supplied procedures for KONET,
 - Source conflicts are deliberately flagged rather than hidden: ATH includes runway-use restrictions in the supplied note; EDL's supplied text refers to RWY 12 while the runway reference is 08/26; NDJ's update text refers to RWY 04/22 while the existing airport record lists 05/23. Confirm these and all runway information against the current State AIP, NOTAMs and ATC before operational use.
 
 Runway designators in this application are static reference data, not a runway-in-use indicator. They do not reflect temporary closures, restrictions, work, lighting outages or the runway assigned by ATC.
+
+
+Domestic airport information is rendered as in-app HTML tables transcribed from the supplied Airport Information document (09 Sep 2024); no airport page opens a scanned image. Addis Ababa Bole is highlighted on the home page with its selectable airport briefing and the supplied UTC active-runway schedule (07R/L 05:30–02:00 UTC; 25L/R 02:00–05:30 UTC). HAAB wind remains sourced from the timestamped observed METAR snapshot; the observation time and stale-data warning are displayed. The interface uses the native system UI font stack.
+
+
+### Clearance Delivery status
+The homepage displays Addis Clearance Delivery frequency 123.7 MHz and calculates availability from the device's current UTC clock. The published availability windows are 0500–0800, 1130–1330 and 1900–2200 UTC (end times exclusive). The display refreshes every 15 seconds. This is a schedule-based indication only, not confirmation of live ATC staffing or service; verify operational availability through approved ATC/company channels.

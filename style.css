@@ -1,7 +1,7 @@
 :root{--bg:#e9ecf4;--card:#fff;--text:#0f1115;--muted:#8b93a1;--line:rgba(15,17,21,.07);--hi:#fff1b8;--in:#3b6cf6;--out:#f97316;--ok:#16a34a;--mag:#c026d3;--gin:linear-gradient(135deg,#e6ecff,#c6d6ff);--gout:linear-gradient(135deg,#ffeedd,#ffd3ae);--gw:linear-gradient(135deg,#eaf0ff,#d3defc);--r:20px;--sh:0 1px 2px rgba(15,17,21,.04),0 8px 24px rgba(15,17,21,.04)}
 :root[data-theme=dark]{--bg:#0b0d12;--card:#161920;--text:#eceef2;--muted:#7f8794;--line:rgba(255,255,255,.07);--hi:#51420f;--in:#7da0ff;--out:#fb923c;--gin:linear-gradient(135deg,#1b2650,#27386e);--gout:linear-gradient(135deg,#3a2413,#573219);--gw:linear-gradient(135deg,#192242,#232f5a);--sh:none}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,sans-serif;letter-spacing:-.01em;transition:background .25s,color .25s}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.01em;transition:background .25s,color .25s}
 button{font:inherit;color:inherit;cursor:pointer}
 #splash{position:fixed;inset:0;z-index:99;background:#0b0d12;color:#eceef2;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .6s,visibility .6s}
 #splash svg{animation:fly 1.4s ease-out both}#splash h1{font-size:24px;font-weight:700;margin:16px 0 4px;animation:up .8s .3s both}#splash p{margin:0;color:#7f8794;font-size:13px;animation:up .8s .5s both}
@@ -45,7 +45,7 @@ pre.raw{margin:14px 0 0;padding:12px;background:rgba(127,135,148,.12);border-rad
 .sb>*:last-child{margin-bottom:0}.sb ul{padding-left:16px;margin:6px 0 0}.sb li{margin:3px 0}.sb li::marker{color:var(--muted)}.sb p{margin:0}
 .doc h2,.doc h3{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:20px 0 8px}.doc ul{padding-left:18px;margin:4px 0}.doc li{margin:4px 0}.doc li::marker{color:var(--muted)}
 mark{background:var(--hi);color:inherit;padding:0 4px;border-radius:5px}
-.b{font:700 9.5px Inter,system-ui;padding:2px 6px;border-radius:6px;color:#fff;vertical-align:1px;letter-spacing:.04em}.atc{background:#0e7490}.crew{background:#7c3aed}
+.b{font:700 9.5px system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:2px 6px;border-radius:6px;color:#fff;vertical-align:1px;letter-spacing:.04em}.atc{background:#0e7490}.crew{background:#7c3aed}
 .pdf{display:inline-block;margin:6px 8px 6px 0;padding:9px 14px;border-radius:14px;background:rgba(127,135,148,.14);color:var(--text);text-decoration:none}
 figure{margin:12px 0}img{max-width:100%;border-radius:14px}table{border-collapse:collapse;display:block;overflow:auto}td,th{border:1px solid var(--line);padding:5px 9px}
 .legend{display:flex;gap:16px;font-size:13px}.legend span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--c)}
@@ -71,17 +71,22 @@ select{font:inherit;background:rgba(127,135,148,.14);color:var(--text);border:0;
 
 
 
-/* Domestic briefing: preserve each airport's original source-document layout */
-.domestic-document{background:var(--card);border-radius:28px;padding:18px;box-shadow:var(--sh);margin-bottom:16px;overflow:hidden}
+/* Domestic briefing: readable source tables using the system UI font */
+.domestic-document{background:var(--card);border-radius:24px;padding:18px;box-shadow:var(--sh);margin-bottom:16px;overflow:hidden}
 .domestic-document-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:2px 2px 14px;border-bottom:1px solid var(--line)}
 .domestic-document-head h3{font-size:19px;line-height:1.25;letter-spacing:-.025em;margin:4px 0 0}
-.domestic-document-open{display:block;background:#fff;border:1px solid rgba(15,17,21,.08);border-radius:12px;padding:8px;text-align:center;overflow:hidden}
-.domestic-document-open img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;border-radius:3px}
-.domestic-document-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
-.domestic-document-actions .action-btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
-.domestic-document-missing{padding:22px;border-radius:16px;background:rgba(127,135,148,.12);color:var(--muted)}
 .domestic-document .domestic-warning{margin:14px 2px 0;line-height:1.55}
-@media(max-width:560px){.domestic-document{padding:12px;border-radius:23px}.domestic-document-head h3{font-size:17px}.domestic-document-open{padding:4px}}
+.domestic-table-wrap{overflow-x:auto;overscroll-behavior-x:contain;border:1px solid var(--line);border-radius:14px;margin:10px 0 14px;background:var(--bg)}
+.domestic-table{width:100%;min-width:620px;border-collapse:separate;border-spacing:0;display:table;font:13px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.domestic-table td{padding:10px 12px;border:0;border-bottom:1px solid var(--line);border-right:1px solid var(--line);vertical-align:top;white-space:normal;min-width:90px}
+.domestic-table tr:last-child td{border-bottom:0}.domestic-table td:first-child{font-weight:650;color:var(--text);background:rgba(127,135,148,.09);min-width:135px}
+.domestic-table-subhead{margin:18px 0 8px;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.domestic-document-missing{padding:22px;border-radius:16px;background:rgba(127,135,148,.12);color:var(--muted)}
+.haab-select{display:flex;justify-content:space-between;align-items:center;gap:18px;margin:0 0 16px;text-decoration:none;color:inherit;border:1px solid var(--line);background:var(--gw);transition:transform .15s}
+.haab-select:hover{transform:translateY(-2px)}.haab-select h3{font-size:20px;line-height:1.2;margin:5px 0 8px;letter-spacing:-.02em}
+.haab-meta{font-size:12px;color:var(--muted)}.haab-meta span{margin-left:5px}
+.haab-active{flex:none;min-width:155px;padding:12px 14px;border-radius:16px;background:rgba(127,135,148,.14)}.haab-active .big{font-size:28px;margin:4px 0}
+@media(max-width:560px){.domestic-document{padding:12px;border-radius:20px}.domestic-document-head h3{font-size:17px}.haab-select{align-items:flex-start;flex-direction:column}.haab-active{width:100%}.domestic-table{font-size:12px}}
 /* Additional styles for observed METAR / TAF and model forecast panels */
 .wx-status{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .wx-foot{margin:12px 0 0;line-height:1.55}
@@ -114,7 +119,31 @@ select{font:inherit;background:rgba(127,135,148,.14);color:var(--text);border:0;
 .briefing-page{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--sh)}
 .briefing-page-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 16px;border-bottom:1px solid var(--line);color:var(--muted);font-size:11px;letter-spacing:.06em}
 .briefing-page-head b{color:var(--text);letter-spacing:.1em}
-.briefing-text{margin:0;padding:17px 18px 20px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;font:14px/1.72 Inter,system-ui,-apple-system,sans-serif;color:var(--text);letter-spacing:0}
+.briefing-text{margin:0;padding:17px 18px 20px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;font:14px/1.72 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);letter-spacing:0}
 @media(max-width:600px){.briefing-document-top{padding:15px;flex-direction:column}.briefing-document-top h2{font-size:23px}.briefing-text{font-size:13px;line-height:1.65;padding:14px}.briefing-page-head{padding:10px 13px}}
 
 .offline-library-note{font-size:12px!important;color:var(--ok)!important;margin-top:7px!important}
+
+/* Four in-app 737 briefing categories */
+.crew-briefing{max-width:100%;overflow-wrap:anywhere}
+.crew-briefing .briefing-document-top{padding:4px 0 16px;margin-bottom:16px;border-bottom:1px solid var(--line)}
+.crew-briefing .briefing-kicker{font-size:11px;letter-spacing:.09em;color:var(--muted);font-weight:700}
+.crew-briefing .briefing-document-top h2{font-size:22px;line-height:1.25;margin:8px 0}
+.crew-briefing .briefing-document-top p,.crew-briefing .briefing-source-note{font-size:12px;color:var(--muted)}
+.crew-briefing .briefing-document-body{font:inherit;line-height:1.65}
+.crew-briefing .briefing-document-body h2{font-size:19px;margin:24px 0 10px}
+.crew-briefing .briefing-document-body h3{font-size:16px;margin:20px 0 8px}
+.crew-briefing .briefing-document-body p{margin:0 0 11px;white-space:pre-wrap}
+.crew-briefing .briefing-source-note{border-top:1px solid var(--line);padding-top:12px;margin-top:22px}
+
+/* Clearance Delivery availability panel */
+.clearance-card{border:1px solid var(--line);transition:border-color .2s,background .2s}
+.clearance-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.clearance-head h3{font-size:18px;margin:5px 0 10px}
+.clearance-status{font-size:17px;font-weight:800;letter-spacing:.035em;margin:4px 0 7px}
+.clearance-indicator{width:12px;height:12px;flex:none;border-radius:50%;background:#b45309;box-shadow:0 0 0 5px rgba(180,83,9,.13)}
+.clearance-card.is-available{border-color:rgba(22,163,74,.5);background:linear-gradient(125deg,rgba(22,163,74,.11),var(--gw))}
+.clearance-card.is-available .clearance-status{color:#16a34a}
+.clearance-card.is-available .clearance-indicator{background:#16a34a;box-shadow:0 0 0 5px rgba(22,163,74,.15)}
+.clearance-card.is-unavailable{border-color:rgba(180,83,9,.35)}
+.clearance-card.is-unavailable .clearance-status{color:#b45309}
