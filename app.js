@@ -1,4 +1,5 @@
 const D=window.BRIEFINGS,$=s=>document.querySelector(s),list=$('#list'),view=$('#view');
+D.push({id:'fcom-bulletins',code:'737 FCOM Bulletins',group:'737 FCOM Bulletins',subtitle:'737 MAX and 737NG · Ethiopian Airlines',html:window.FCOM_BULLETINS_HTML||''});
 const AP=D.filter(x=>x.icao);
 const ld=(k,f)=>{try{return JSON.parse(localStorage[k])}catch(e){return f}},sv=(k,v)=>{try{localStorage[k]=JSON.stringify(v)}catch(e){}};
 let pins=ld('pins',[]),recent=ld('recent',[]),chk=ld('chk',{}),tab='ov',onWx=null;
@@ -134,8 +135,8 @@ function home(){
   </div>
   ${rec.length?`<div class="sec"><i style="background:var(--muted)"></i>Recently viewed</div><div class="grid">${tiles(rec)}</div>`:''}
   ${pn.length?`<div class="sec"><i style="background:#f5b301"></i>Pinned</div><div class="grid">${tiles(pn)}</div>`:''}
-  ${['737 Bulletin','General Notice','737 Notice','737 NNC Memory Items'].map(g=>`<div class="sec"><i style="background:var(--muted)"></i>${g}</div><div class="grid">${tiles(D.filter(x=>x.group===g))}</div>`).join('')}
-  <div class="sec"><i style="background:var(--muted)"></i>Domestic Briefing</div><div class="grid">${tiles(D.filter(x=>x.group==='Domestic Briefing'))}</div>
+  ${['737 Bulletin','737 FCOM Bulletins','General Notice','737 Notice','737 NNC Memory Items'].map(g=>`<div class="sec"><i style="background:var(--muted)"></i>${g}</div><div class="grid">${tiles(D.filter(x=>x.group===g))}</div>`).join('')}
+  <div class="sec"><i style="background:var(--muted)"></i>Domestic Briefing <a class="domestic-section-link" href="https://masayaoutstations.ethiopianairlines.com/Pilot" target="_blank" rel="noopener noreferrer">Domestic weather ↗</a></div><div class="grid">${tiles(D.filter(x=>x.group==='Domestic Briefing'))}</div>
   <div class="sec"><i style="background:var(--muted)"></i>All airports</div><div class="grid">${tiles(AP)}</div>`;
   clk();updateHaabRunway();updateClearanceDelivery();bindWx(view)}
 
@@ -154,6 +155,7 @@ function domesticSection(raw,kind){
 function domesticBriefingPanel(x){
   const table=window.DOMESTIC_TABLES?.[x.icao];
   return `<div class="sec"><i style="background:var(--muted)"></i>Domestic airport information · source tables</div>
+  <a class="w domestic-weather-link" href="https://masayaoutstations.ethiopianairlines.com/Pilot" target="_blank" rel="noopener noreferrer"><span class="domestic-weather-icon" aria-hidden="true">↗</span><span><strong>Domestic Outstations Weather</strong><small>Open Ethiopian Airlines Masaya Outstations Pilot portal for domestic weather information</small></span><span class="domestic-weather-open">OPEN PORTAL</span></a>
   <div class="domestic-document"><div class="domestic-document-head"><div><div class="sm">AIRPORT INFORMATION · 09 SEP 2024</div><h3>${escHTML(x.subtitle||x.code)} · ${escHTML(x.icao)}</h3></div><span class="source-date">${table?'SOURCE TABLE':'TABLE NOT AVAILABLE'}</span></div>
   ${table||'<div class="domestic-document-missing">No matching airport table was found in the supplied Airport Information document. No data has been reconstructed or guessed.</div>'}
   <p class="sm domestic-warning">Source: Airport Information, 09 September 2024. Historical reference only. Verify runway, minima, routes, escape procedures and all operational details against current approved charts and company documentation.</p></div>`;
@@ -169,6 +171,50 @@ function procedureModal(x,kind){
   document.body.appendChild(overlay);
   overlay.querySelector('.proc-close').onclick=()=>overlay.remove();
   overlay.onclick=e=>{if(e.target===overlay)overlay.remove()};
+}
+/* Expandable crew-reference reading view. Source wording is retained verbatim. */
+function crewReferenceMarkup(raw,group){
+  const root=document.createElement('div');root.innerHTML=raw||'';
+  const body=root.querySelector('.briefing-document-body')||root;
+  const nodes=[...body.children];
+  const memory=group==='737 NNC Memory Items';
+  const isHeading=n=>{
+    if(!n||!['H2','H3'].includes(n.tagName))return false;
+    const t=n.textContent.trim();
+    if(/^\d{4}$/.test(t))return false;
+    return true;
+  };
+  const isMemoryHeading=n=>memory&&n.tagName==='P'&&n.querySelector('strong')&&n.textContent.trim().length<100&&[...n.childNodes].every(c=>c.nodeType===3?!c.textContent.trim():c.nodeType===1&&['STRONG','B','BR'].includes(c.tagName));
+  const out=document.createElement('div');out.className='crew-accordion-list';
+  let current=null,opened=0;
+  const begin=(heading)=>{
+    current=document.createElement('details');current.className='crew-accordion';
+    const summary=document.createElement('summary');summary.textContent=heading.textContent.trim();
+    current.appendChild(summary);out.appendChild(current);opened++;
+  };
+  nodes.forEach(n=>{
+    if(isHeading(n)||isMemoryHeading(n)){
+      begin(n);
+    }else if(current){current.appendChild(n.cloneNode(true));}
+    else {out.appendChild(n.cloneNode(true));}
+  });
+  if(!opened){nodes.forEach(n=>out.appendChild(n.cloneNode(true)));}
+  const shell=document.createElement('div');shell.className='crew-reference-shell';
+  const controls=document.createElement('div');controls.className='crew-expand-controls';
+  controls.innerHTML='<button type="button" data-expand="all">Expand all</button><button type="button" data-expand="none">Collapse all</button>';
+  shell.appendChild(controls);shell.appendChild(out);
+  return shell.innerHTML;
+}
+function bindCrewExpand(root){
+  root.querySelectorAll('[data-expand]').forEach(b=>b.onclick=()=>root.querySelectorAll('details').forEach(d=>d.open=b.dataset.expand==='all'));
+}
+function fcomMarkup(){
+  const wrap=document.createElement('div');wrap.className='fcom-reference-shell';
+  const controls=document.createElement('div');controls.className='crew-expand-controls';
+  controls.innerHTML='<button type="button" data-expand="all">Expand all</button><button type="button" data-expand="none">Collapse all</button>';
+  wrap.appendChild(controls);
+  const content=document.createElement('div');content.className='fcom-source-content';content.innerHTML=window.FCOM_BULLETINS_HTML||'<p>FCOM bulletin summary is unavailable offline. Reopen while connected to load it.</p>';
+  wrap.appendChild(content);return wrap;
 }
 /* airport */
 function steps(x,k,list){
@@ -190,12 +236,13 @@ function airport(x){
   const p=view.querySelector('.pin');if(p)p.onclick=()=>{pins=pins.includes(x.id)?pins.filter(a=>a!==x.id):[...pins,x.id];sv('pins',pins);p.classList.toggle('on')};
   const tb=$('#tb');
   function draw(){onWx=null;
-    if(!ap){tb.innerHTML=`<div class="w doc">${x.html}</div>`;return}
+    if(!ap){if(x.id==='fcom-bulletins'){const f=fcomMarkup();tb.innerHTML='';tb.appendChild(f);bindCrewExpand(tb);return;}const html=crewReferenceMarkup(x.html,x.group);tb.innerHTML=`<div class="w doc crew-reference-document">${html}</div>`;bindCrewExpand(tb);return;}
     if(tab==='ov'){
       const rt=['SID','DEP','EXIT'].filter(k=>v(k)&&!(k==='DEP'&&v('DEP')===v('EXIT')));
       tb.innerHTML=`<div class="grid g2">${wxWidget(x.icao,'span')}
       ${x.tz?`<div class="w"><h4>Local time</h4><div style="display:flex;gap:24px"><div><div class="big" data-tz="${x.tz}"></div><div class="sm">Local · ${utcLbl(x.tz)}</div></div><div><div class="big" data-tz="UTC"></div><div class="sm">UTC</div></div></div></div>`:''}
       ${x.runwayPairs?.length?`<div class="w span"><h4>Runways</h4><div class="runway-pills">${x.runwayPairs.map(pair=>`<span class="chip">${safe(pair)}</span>`).join('')}</div><p class="sm runway-source">${safe(x.runwaySource||'Runway reference')} </p>${x.runwayNote?`<p class="sm wx-note warn">${safe(x.runwayNote)}</p>`:''}</div>`:''}
+      ${x.icao==='HAAB'?`<div class="w span clearance-card is-unavailable" id="clearance-delivery"><div class="clearance-head"><div><div class="sm">ADDIS CLEARANCE DELIVERY</div><h3>Frequency 123.7 MHz</h3></div><span class="clearance-indicator" aria-hidden="true"></span></div><div class="clearance-status" id="clearance-status" aria-live="polite">Checking UTC time…</div><div class="sm" id="clearance-time">Availability schedule: 0500–0800 · 1130–1330 · 1900–2200 UTC</div></div>`:''}
       ${x.group==='Domestic Briefing'?'':`<div class="w"><h4>Airport</h4><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><span class="chip" style="background:var(--text);color:var(--bg)">CAT ${x.cat||'—'}</span>${v('TL')?`<span class="chip">TL ${v('TL')}</span>`:''}${v('ELEV')?`<span class="chip">ELEV ${v('ELEV')}</span>`:''}</div><div class="sm" style="margin-top:8px">${x.icao}${v('OPS')?' · '+v('OPS'):''}</div></div>`}
       ${rw.length?`<div class="w" id="xw"><h4>Wind components<select>${rw.map(r=>`<option value="${r}">RWY ${r}</option>`).join('')}</select></h4><div class="big" id="xw1">—</div><div class="sm" id="xw2">Waiting for weather…</div></div>`:''}
       ${rt.length?`<div class="w" style="background:var(--gout)"><h4>↗ Addis departure · exit point</h4><div class="route">${rt.map(k=>`<div><small>${k}</small><span ${k==='EXIT'?'style="font-size:22px"':''}>${v(k)}</span></div>`).join('<span class="a">→</span>')}</div></div>`:''}
@@ -204,7 +251,7 @@ function airport(x){
       ${x.group==='Domestic Briefing'?domesticBriefingPanel(x):(Object.keys(i).length?`<div class="sec"><i style="background:var(--muted)"></i>Airport data</div><div class="w"><div class="kv">${Object.entries(i).filter(([k])=>k!=='RW').map(([k,a])=>`<div><span>${k}</span><b>${a}</b></div>`).join('')}</div></div>`:'')}
       ${x.notes.trim()?`<div class="sec"><i style="background:var(--muted)"></i>Notes</div><div class="w doc">${x.notes}</div>`:''}
       `;
-      bindWx(tb);clk();
+      bindWx(tb);clk();if(x.icao==='HAAB')updateClearanceDelivery();
       tb.querySelectorAll('[data-proc]').forEach(b=>b.onclick=()=>procedureModal(x,b.dataset.proc));
       const xw=$('#xw');if(xw){let m=null;const calc=()=>{const hd=parseInt(xw.querySelector('select').value,10)*10,a=$('#xw1'),b=$('#xw2');
         if(!m||m.wspd==null||m.wdir==null||String(m.wdir).toUpperCase()==='VRB'){a.textContent='—';b.textContent=m?'Variable / calm or missing METAR wind':'Waiting for observed METAR…';return}

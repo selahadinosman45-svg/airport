@@ -53,3 +53,8 @@ Domestic airport information is rendered as in-app HTML tables transcribed from 
 
 ### Clearance Delivery status
 The homepage displays Addis Clearance Delivery frequency 123.7 MHz and calculates availability from the device's current UTC clock. The published availability windows are 0500–0800, 1130–1330 and 1900–2200 UTC (end times exclusive). The display refreshes every 15 seconds. This is a schedule-based indication only, not confirmation of live ATC staffing or service; verify operational availability through approved ATC/company channels.
+
+
+## Crew reference library
+
+The 737 FCOM Bulletin summary is available as a separate expandable crew-reference category. The 737 Bulletin, General Notice, 737 Notice and 737 NNC Memory Items are presented as expandable sections using the application system font. The Addis Clearance Delivery 123.7 MHz schedule is shown on both the homepage and HAAB briefing overview.
