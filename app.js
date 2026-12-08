@@ -160,17 +160,48 @@ function domesticBriefingPanel(x){
   ${table||'<div class="domestic-document-missing">No matching airport table was found in the supplied Airport Information document. No data has been reconstructed or guessed.</div>'}
   <p class="sm domestic-warning">Source: Airport Information, 09 September 2024. Historical reference only. Verify runway, minima, routes, escape procedures and all operational details against current approved charts and company documentation.</p></div>`;
 }
+const ADDIS_SIDS={
+KONET:'07R – EKBOB 1A\n25L – EKBOB 1B OR AMUDO 1B',
+'TORBA/LAKBE':'07R – NIDEG 1A\n25L – NIDEG 1B',
+ARSHI:'07R – MIWAS 2A\n25L – MAGON 2B',
+MAV:'07R – IMKIT 3A\n25L – IMKIT 4B',
+ALEMU:'07R – IMKIT 3A\n25L – IMKIT 4B',
+RUDOL:'07R – SHALA 2A\n25L – OKNET 1B',
+EKBUL:'07R – ETGOM 1A OR SHALA 2A\n25L – BENDO 2B OR OKNET 1B',
+DAGAP:'07R – IMTOR 2A OR KOFTA 3A (TURNS TOWARD CITY TO GWZ)\n25L – KOFTA 3B',
+BRO:'07R – BRO3A\n25L – BRO4B'
+};
+const ADDIS_ESCAPE={
+KONET:'WITH IN 115 DME GWZ\nDESCEND 14,000FT TURN TO THE WEST AND INTERCEPT R-350 GWZ AND\nPROCEED TO HAAB. BEYOND 115 DESCEND 17,000FT TURN TO THE EAST AND INTERCEPT R-170 QHA AND FOLLOW ASOLE DP ROUTE',
+'TORBA/LAKBE':'West of position ASOLE, initially descent and maintain FL140 intercept ADS Radial 080 then Descent to 12500ft on R-080 to 25 miles then direct to AB111 for straight in approach RWY 25L/R or fly direct to KALTY from AB111 for RNAV RWY 07R/L.\n\nEast of position ASOLE and West of DTI, descent and maintain FL125 and proceed direct to (ADS R-080/100 miles) then follow the above procedure',
+ARSHI:'ASOLE',
+MAV:'ALEMU',
+ALEMU:'North of ALEMU, descend initially FL140 turn and intercept airway UG650 (UM308) (R-193 ADS). Proceed direct ARONA for RNAV (GPS) RWY 07R/L or descend FL125 proceed to along the airway to ADS VOR. From ADS VOR commence approach to RWY 25L/R to Addis Ababa (HAAB).\n\nSouth of ALEMU descend FL100 and proceed to Mombasa (HKMO) along the airway to MOV VOR for ILS/RNAV RWY 21 or RNAV/VOR RWY 03',
+RUDOL:'North of RUDOL, descend initially to FL130 proceed to Addis Ababa along the airway to OKNET. From OKNET descend FL125, Intercept R-193 inbound ADS VOR. From ADS VOR commence approach to RWY 25L/R or fly direct ARONA for RNAV 07R/L to Addis Ababa (HAAB).\n\nSouth of RUDOL, descend initially FL120 proceed to Nairobi along the airway to LOTAS. From LOTAS proceed to NAK VOR then to GG NDB/GV VOR or NV VOR descend FL100 for RWY 06 to Nairobi (HKJK)',
+EKBUL:'North East of EKBUL descent and maintain FL140 proceed along the airway to ETGOM. From ETGOM descend FL135 Intercept Radial 193 inbound ADS VOR then descend to FL 125. From ADS VOR commence an approach Runway 25L/R or fly direct to ARONA/AWASH for RNAV 07R/L to ADDIS (HAAB).\n\nSouth West of EKBUL Descend to FL100 proceed along the airway to PATAR. Remain on the airway centerline or Northwest of airway then, from PATAR to NABRO, PB or NN VOR. From PB NDB or NN VOR commence approach ILS RWY17 to Entebbe (HUEN)',
+DAGAP:'GWZ - UB535 - DAGAP (Addis Ababa)\n\nNorth East of DAGAP descend to FL135 proceed along the airway UB535 to KOFTA then fly direct to ARONA/AWASH for RNAV approach Runway 07R/L Or to ADS VOR, commence approach RWY 25L/R Addis Ababa (HAAB).\n\nNorth West of DAGAP turn and fly direct to KTM and descend FL100 and proceed to Khartoum (HSSS) RWY 18/36 via KTM VOR.',
+BRO:'East of EGBIM Descend to FL135 proceed along the airway UT139 to GUDER then fly direct to AWASH/ARONA for RNAV approach RWY 07R/L Or to ADS VOR, commence approach RWY 25L/R Addis Ababa (HAAB).\n\nWest of EGBIM turn and direct to KTM then descend to FL100 proceed to Khartoum (HSSS) RWY 18/36 via KTM VOR.',
+ALRAP:'GWZ - UR611 (UN301) - TIKAT and GWZ – UT124 – ALRAP (Addis Ababa)\n\nBetween GWZ and TIKAT/ALRAP, turn and intercept R-312 GWZ inbound to position LIBAS (N09°31\'00 E038°11\'00 on Radial/DME 305/42 GWZ VOR) descend and maintain FL135. From LIBAS proceed direct to AWASH for RNAV approach RWY 07R/L Addis Ababa (HAAB). Or Direct ADS VOR and commence approach to RWY 25L/R Addis Ababa (HAAB).'
+};
+function expandableProcedure(data,empty){
+  const entries=Object.entries(data);
+  if(!entries.length)return `<p>${escHTML(empty)}</p>`;
+  return `<div class="proc-expand-controls"><button type="button" data-proc-expand="all">Expand all</button><button type="button" data-proc-expand="none">Collapse all</button></div>`+entries.map(([name,body])=>`<details class="proc-item"><summary>${escHTML(name)}</summary><pre>${escHTML(body)}</pre></details>`).join('');
+}
 function procedureModal(x,kind){
-  const title=kind==='sid'?'SIDs / departure procedures':'Escape routes';
+  const title=kind==='sid'?'Addis SID':'Addis FIR Escape Routes';
+  const isAddis=x.icao==='HAAB';
   const isDomestic=x.group==='Domestic Briefing';
   const exitPoint=x.exit||x.info?.EXIT||x.info?.DEP||'';
-  const value=kind==='sid'?(x.sids||x.info?.SID||(isDomestic?domesticSection(x.domesticSource,'routes'):'No SID details were provided in the source briefing.')):(x.escape|| (isDomestic?domesticSection(x.domesticSource,'escape'):x.exit?`Identified departure/flight-plan exit point: ${x.exit}.\n\nThe supplied airport briefing does not contain a complete depressurization escape-route procedure for this destination. The exit point alone is not sufficient to construct a safe route. Use current approved company escape-route documentation and charts.`:'No exit point or complete escape-route procedure is present in the supplied airport records. Do not infer a route.'));
+  const value=kind==='sid'?(x.sids||x.info?.SID||(isDomestic?domesticSection(x.domesticSource,'routes'):'No SID details were provided in the source briefing.')):(x.escape||(isDomestic?domesticSection(x.domesticSource,'escape'):x.exit?`Identified departure/flight-plan exit point: ${x.exit}.\n\nThe supplied airport briefing does not contain a complete depressurization escape-route procedure for this destination. The exit point alone is not sufficient to construct a safe route. Use current approved company escape-route documentation and charts.`:'No exit point or complete escape-route procedure is present in the supplied airport records. Do not infer a route.'));
   const old=document.querySelector('.proc-overlay');if(old)old.remove();
   const overlay=document.createElement('div');overlay.className='proc-overlay';
-  overlay.innerHTML=`<div class="proc-modal" role="dialog" aria-modal="true" aria-label="${title}"><div class="proc-head"><div><div class="sm">${x.code} · ${x.icao}</div><h2>${title}</h2></div><button class="ib proc-close" aria-label="Close">×</button></div><div class="proc-body"><pre>${escHTML(value)}</pre>${kind==='escape'&&x.escape_source?`<p class="sm">Source: ${escHTML(x.escape_source)}.</p>`:''}<p class="sm">Operational reference only. Confirm current AIP charts, NOTAMs, aircraft performance and company-approved procedures before flight.</p></div></div>`;
+  const content=isAddis?expandableProcedure(kind==='sid'?ADDIS_SIDS:ADDIS_ESCAPE,'No supplied Addis procedure entries are available.'):`<pre>${escHTML(value)}</pre>`;
+  overlay.innerHTML=`<div class="proc-modal" role="dialog" aria-modal="true" aria-label="${title}"><div class="proc-head"><div><div class="sm">${escHTML(x.code||'ADDIS')} · ${escHTML(x.icao||'HAAB')}</div><h2>${title}</h2></div><button class="ib proc-close" aria-label="Close">×</button></div><div class="proc-body">${content}${kind==='escape'&&x.escape_source?`<p class="sm">Source: ${escHTML(x.escape_source)}.</p>`:''}<p class="sm">Operational reference only. These supplied procedures are not independently verified or a substitute for current approved company documentation, AIP charts and NOTAMs. Confirm all details before operational use.</p></div></div>`;
   document.body.appendChild(overlay);
   overlay.querySelector('.proc-close').onclick=()=>overlay.remove();
   overlay.onclick=e=>{if(e.target===overlay)overlay.remove()};
+  overlay.querySelectorAll('[data-proc-expand]').forEach(b=>b.onclick=()=>overlay.querySelectorAll('.proc-item').forEach(d=>d.open=b.dataset.procExpand==='all'));
 }
 /* Expandable crew-reference reading view. Source wording is retained verbatim. */
 function crewReferenceMarkup(raw,group){
@@ -231,7 +262,7 @@ function airport(x){
   const i=x.info||{},v=k=>(i[k]||'').trim(),ap=!!x.icao,rw=Array.isArray(x.runwayEnds)?x.runwayEnds:[];
   const tabs=[['ov','Overview'],...(x.out&&x.out.length?[['in','Inbound',x.out.length]]:[]),...(x.inb&&x.inb.length?[['out','Outbound',x.inb.length]]:[])];
   view.innerHTML=`<div class="col"><div class="bar"><a class="ib" href="#" aria-label="Back">‹</a><div>${ap?`<button class="ib pin ${pins.includes(x.id)?'on':''}" aria-label="Pin">★</button>`:''}</div></div>
-  <h1 class="t">${x.flag} ${x.code}<br>Briefing</h1><p class="sub">${x.subtitle||''} <span class="chip" style="background:var(--text);color:var(--bg)">${utcLbl(x.tz)}</span>${x.status?` · <span class="chip">${x.status}</span>`:''}</p>
+  <h1 class="t">${x.flag||''}${x.id==='fcom-bulletins'?'📖 ':''}${x.code||''}<br>Briefing</h1><p class="sub">${x.subtitle||''} <span class="chip" style="background:var(--text);color:var(--bg)">${utcLbl(x.tz)}</span>${x.status?` · <span class="chip">${x.status}</span>`:''}</p>
   ${ap?`<div class="tabs">${tabs.map(t=>`<button data-t="${t[0]}" class="${tab===t[0]?'on':''}">${t[1]}${t[2]?`<i class="${t[0]}">${t[2]}</i>`:''}</button>`).join('')}<span class="d">${new Date().toUTCString().slice(0,11)}</span></div>`:''}<div id="tb"></div></div>`;
   const p=view.querySelector('.pin');if(p)p.onclick=()=>{pins=pins.includes(x.id)?pins.filter(a=>a!==x.id):[...pins,x.id];sv('pins',pins);p.classList.toggle('on')};
   const tb=$('#tb');

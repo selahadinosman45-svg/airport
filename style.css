@@ -190,3 +190,13 @@ select{font:inherit;background:rgba(127,135,148,.14);color:var(--text);border:0;
 .domestic-weather-link strong{font-size:14px}.domestic-weather-link small{font-size:12px;color:var(--muted);line-height:1.4}
 .domestic-weather-open{font-size:10px;font-weight:700;letter-spacing:.06em;color:var(--in);white-space:nowrap}
 .domestic-section-link{margin-left:auto;text-decoration:none;color:var(--in);font-size:11px;font-weight:650;letter-spacing:0;text-transform:none}
+
+/* Expandable Addis SID and FIR escape-route reference */
+.proc-expand-controls{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.proc-expand-controls button{border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:12px;padding:9px 13px;font:600 12px system-ui,-apple-system,sans-serif}
+.proc-item{border:1px solid var(--line);border-radius:15px;margin:9px 0;background:var(--bg);overflow:hidden}
+.proc-item>summary{cursor:pointer;list-style:none;padding:14px 16px;color:var(--text);font-weight:750;font-size:14px}
+.proc-item>summary::-webkit-details-marker{display:none}
+.proc-item>summary:after{content:'＋';float:right;color:var(--muted)}
+.proc-item[open]>summary:after{content:'−'}
+.proc-item pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:0 16px 16px;color:var(--text);font:13px/1.65 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
