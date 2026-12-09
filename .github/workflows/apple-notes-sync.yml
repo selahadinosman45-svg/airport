@@ -1,0 +1,75 @@
+
+name: Apple Notes Sync
+
+on:
+  repository_dispatch:
+    types: [apple_notes_sync]
+
+permissions:
+  contents: write
+
+jobs:
+  sync-notes:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Save incoming Apple Notes
+        env:
+          NOTES_JSON: ${{ toJson(github.event.client_payload.notes) }}
+        run: |
+          python - <<'PY'
+          import os
+          import json
+          import re
+          import hashlib
+          from pathlib import Path
+
+          notes = json.loads(os.environ["NOTES_JSON"])
+
+          if not isinstance(notes, list) or not notes:
+              raise SystemExit("No notes received. Nothing was changed.")
+
+          folder = Path("pending-airport-note-updates")
+          folder.mkdir(parents=True, exist_ok=True)
+
+          saved = 0
+
+          for note in notes:
+              if not isinstance(note, dict):
+                  continue
+
+              title = str(note.get("title", "")).strip()
+              body = str(note.get("body", ""))
+
+              if not title:
+                  continue
+
+              slug = re.sub(r"[^a-zA-Z0-9-]+", "-", title)
+              slug = slug.strip("-").lower()[:60] or "untitled"
+              suffix = hashlib.sha256(title.encode("utf-8")).hexdigest()[:8]
+
+              path = folder / f"{slug}-{suffix}.md"
+
+              if not path.exists() or path.read_text(encoding="utf-8") != body:
+                  path.write_text(body, encoding="utf-8")
+                  saved += 1
+
+          print(f"Processed {len(notes)} notes. Changed {saved} files.")
+          PY
+
+      - name: Commit updates
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pending-airport-note-updates/
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "Sync Apple Notes updates"
+            git push
+          fi
