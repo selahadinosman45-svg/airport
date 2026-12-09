@@ -1,0 +1,56 @@
+name: Import Apple Notes airport updates
+
+on:
+  repository_dispatch:
+    types: [apple_notes_sync]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apple-notes-import
+  cancel-in-progress: false
+
+jobs:
+  capture-note:
+    if: github.event_name == 'repository_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate incoming note payload
+        env:
+          NOTE_TEXT: ${{ github.event.client_payload.note_text }}
+        run: |
+          if [ -z "$NOTE_TEXT" ]; then echo 'No note body received.'; exit 1; fi
+
+      - name: Save submitted note as a review snapshot
+        env:
+          NOTE_TEXT: ${{ github.event.client_payload.note_text }}
+          NOTE_TITLE: ${{ github.event.client_payload.note_title }}
+          SENT_AT: ${{ github.event.client_payload.sent_at }}
+        run: |
+          python3 - <<'PY'
+          import os, pathlib, re
+          from datetime import datetime, timezone
+          text = os.environ.get('NOTE_TEXT', '')
+          title = os.environ.get('NOTE_TITLE', 'Airport shared note')
+          if not text.strip():
+              raise SystemExit('The submitted note is empty; no file was created.')
+          stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
+          safe_title = re.sub(r'[^A-Za-z0-9_-]+', '-', title).strip('-')[:48] or 'airport-note'
+          out = pathlib.Path('pending-airport-note-updates') / f'{stamp}-{safe_title}.md'
+          out.parent.mkdir(parents=True, exist_ok=True)
+          out.write_text(f'# {title}\n\nReceived UTC: {os.environ.get("SENT_AT", "not supplied")}\n\n> Review required. This snapshot does not change live airport data.\n\n{text}\n', encoding='utf-8')
+          print(f'Saved review snapshot: {out}')
+          PY
+
+      - name: Commit review snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pending-airport-note-updates/
+          git commit -m "Capture Apple Notes airport update for review"
+          git push
