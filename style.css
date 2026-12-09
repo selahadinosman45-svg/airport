@@ -211,3 +211,36 @@ select{font:inherit;background:rgba(127,135,148,.14);color:var(--text);border:0;
 
 /* Offline FCOM note-image attachment */
 .fcom-note-attachment{margin-top:16px;overflow:hidden}.fcom-note-attachment img{max-width:100%;object-fit:contain}.fcom-note-attachment a{font-weight:650;text-decoration:underline}
+
+
+/* Compact dashboard refresh — visual-only; all existing controls and data bindings remain intact. */
+.dashboard-stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:10px}
+.dashboard-stats>.w{padding:11px 12px;border-radius:15px}
+.dashboard-stats .big{font-size:22px}
+.dashboard-stats .sm{font-size:11px;line-height:1.35}
+.dashboard-stats h4{font-size:10px;margin-bottom:7px;letter-spacing:.08em}
+.weather-primary{margin:0 0 10px}
+.weather-primary .w{padding:15px 17px}
+.compact-module{padding:12px 14px}
+.compact-module h4{font-size:10px;margin-bottom:7px}
+.sec{margin:18px 2px 8px;font-size:11px;letter-spacing:.07em}
+.tile{padding:11px 12px;border-radius:15px}
+.tile .big{font-size:19px}
+.tile .sm{font-size:11px;line-height:1.4}
+.grid:not(.dashboard-stats){gap:9px}
+.hero{margin:5px 0 12px}
+.hero h2{font-size:34px}
+.hero p{font-size:13px}
+.haab-select{padding:14px 16px;border-radius:16px}
+.haab-select h3{font-size:16px;margin:3px 0}
+.w{border-radius:16px}
+@media(max-width:760px){
+ .dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .dashboard-stats>.w{padding:10px}
+ .dashboard-stats .big{font-size:20px}
+ .weather-primary .w{padding:13px}
+ .hero h2{font-size:29px}
+}
+@media(min-width:1000px){
+ .dashboard-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+}

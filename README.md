@@ -51,7 +51,3 @@ The homepage displays Addis Clearance Delivery frequency 123.7 MHz and calculate
 ## Crew reference library
 
 The 737 FCOM Bulletin summary is available as a separate expandable crew-reference category. The 737 Bulletin, General Notice, 737 Notice and 737 NNC Memory Items are presented as expandable sections using the application system font. The Addis Clearance Delivery 123.7 MHz schedule is shown on both the homepage and HAAB briefing overview.
-
-## iPhone Apple Notes update intake
-
-An optional repository-dispatch workflow can receive a snapshot from an iPhone Shortcut and save it for review in `pending-airport-note-updates/`. It never removes or directly overwrites live airport briefing records. See [`docs/IPHONE-APPLE-NOTES-SYNC.md`](docs/IPHONE-APPLE-NOTES-SYNC.md) for setup. The iPhone Shortcut and two 06:00 / 18:00 Addis-time automations must be created by the user on the device; this repository cannot install them remotely.

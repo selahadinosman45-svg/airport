@@ -125,13 +125,13 @@ function home(){
   const rec=recent.map(i=>D.find(x=>x.id===i)).filter(Boolean),pn=AP.filter(x=>pins.includes(x.id));
   view.innerHTML=`<div class="hero"><h2>Fly safe. You got this!</h2><p>Airport briefings, weather and reference in one place.</p><p class="offline-library-note">⌁ Briefing documents are saved on this device for offline reading after the first successful online load.</p></div>
   <a class="w haab-select" href="#add" aria-label="Open Addis Ababa Bole International Airport briefing"><div><div class="sm">HOME AIRPORT · HAAB / ADD</div><h3>Addis Ababa Bole International Airport</h3><div class="haab-meta">Select to open airport briefing <span>↗</span></div></div><div class="haab-active"><div class="sm">ACTIVE RWY · UTC SCHEDULE</div><div class="big" id="haab-active-rwy">—</div><div class="sm" id="haab-active-time">Checking UTC time…</div></div></a>
-  <div class="grid g2">
+  ${wxWidget('HAAB','weather-primary')}
+  <div class="grid dashboard-stats">
    <div class="w clearance-card is-unavailable" id="clearance-delivery"><div class="clearance-head"><div><div class="sm">ADDIS CLEARANCE DELIVERY</div><h3>Frequency 123.7 MHz</h3></div><span class="clearance-indicator" aria-hidden="true"></span></div><div class="clearance-status" id="clearance-status" aria-live="polite">Checking UTC time…</div><div class="sm" id="clearance-time">Availability schedule: 0500–0800 · 1130–1330 · 1900–2200 UTC</div></div>
    <div class="w"><h4>Time</h4><div style="display:flex;gap:28px"><div><div class="big" data-tz="UTC"></div><div class="sm">UTC</div></div><div><div class="big" data-tz="Africa/Addis_Ababa"></div><div class="sm">Addis · UTC+3</div></div></div></div>
    <div class="w"><h4>Library</h4><div style="display:flex;gap:26px"><div><div class="big">${AP.length}</div><div class="sm">Airports</div></div><div><div class="big">${D.filter(x=>x.group==='Addis FIR').length}</div><div class="sm">FIR sheets</div></div><div><div class="big">${pn.length}</div><div class="sm">Pinned</div></div></div></div>
    <div class="w"><h4>Routes</h4><div style="display:flex;gap:26px"><div><div class="big" style="color:var(--in)">${ni}</div><div class="sm">Airport → ADD</div></div><div><div class="big" style="color:var(--out)">${no}</div><div class="sm">ADD → Airport</div></div></div></div>
    <div class="w"><h4>Categories</h4>${['A','B','C'].map(c=>`<div style="display:flex;justify-content:space-between"><span>Category ${c}</span><b>${cs[c]}</b></div><div class="mini"><i style="width:${cs[c]/mx*100}%"></i></div>`).join('<div style="height:6px"></div>')}<div class="sm" style="margin-top:8px">Cat C: ${Object.values(CT.C).map(n=>n[0]+n.slice(1).toLowerCase()).join(' · ')}</div></div>
-   ${wxWidget('HAAB','span')}
   </div>
   ${rec.length?`<div class="sec"><i style="background:var(--muted)"></i>Recently viewed</div><div class="grid">${tiles(rec)}</div>`:''}
   ${pn.length?`<div class="sec"><i style="background:#f5b301"></i>Pinned</div><div class="grid">${tiles(pn)}</div>`:''}
@@ -254,15 +254,15 @@ function steps(x,k,list){
   let out='';list.forEach((s,si)=>{
     const g=`${x.id}|${k}|${si}`,t=document.createElement('div');t.innerHTML=s.h;let n=0,cards='';
     [...t.children].forEach(c=>{
-      if(c.tagName==='UL')[...c.children].forEach(li=>{n++;const key=g+'|'+n;cards+=`<div class="step ${k} ${chk[key]?'done':''}" data-g="${g}" data-k="${key}"><button class="ck" aria-label="Done">✓</button><div class="sb"><div class="lab"><span class="chip ${k}">${k==='in'?`${x.icao}-ADD`:`ADD-${x.icao}`}</span>${String(n).padStart(2,'0')}</div>${li.innerHTML}</div></div>`});
+      if(c.tagName==='UL')[...c.children].forEach(li=>{n++;const key=g+'|'+n;cards+=`<div class="step ${k} ${chk[key]?'done':''}" data-g="${g}" data-k="${key}"><button class="ck" aria-label="Done">✓</button><div class="sb"><div class="lab"><span class="chip ${k}">${k==='in'?`ADD-${x.code}`:`${x.code}-ADD`}</span>${String(n).padStart(2,'0')}</div>${li.innerHTML}</div></div>`});
       else if(c.textContent.trim()||c.querySelector('img,a'))cards+=`<div class="w doc" style="margin-bottom:10px">${c.outerHTML}</div>`});
     out+=`<div class="sec ${k}" data-g="${g}"><i></i>${s.t||'Route'}<b></b></div>${cards}`});
-  return out||`<p class="empty">No ${k==='in'?`${x.icao}-ADD`:`ADD-${x.icao}`} routes in this briefing.</p>`}
+  return out||`<p class="empty">No ${k==='in'?`ADD-${x.code}`:`${x.code}-ADD`} routes in this briefing.</p>`}
 function sync(root){const gs={};root.querySelectorAll('.step').forEach(e=>{(gs[e.dataset.g]=gs[e.dataset.g]||[]).push(e);e.classList.remove('next')});
   Object.entries(gs).forEach(([g,a])=>{const f=a.find(e=>!e.classList.contains('done'));if(f)f.classList.add('next');const s=root.querySelector(`.sec[data-g="${g}"] b`);if(s)s.textContent=a.filter(e=>e.classList.contains('done')).length+' / '+a.length})}
 function airport(x){
   const i=x.info||{},v=k=>(i[k]||'').trim(),ap=!!x.icao,rw=Array.isArray(x.runwayEnds)?x.runwayEnds:[];
-  const tabs=[['ov','Overview'],...(x.out&&x.out.length?[[ 'in',`${x.icao}-ADD`,x.out.length]]:[]),...(x.inb&&x.inb.length?[[ 'out',`ADD-${x.icao}`,x.inb.length]]:[])];
+  const tabs=[['ov','Overview'],...(x.out&&x.out.length?[[ 'in',`ADD-${x.code}`,x.out.length]]:[]),...(x.inb&&x.inb.length?[[ 'out',`${x.code}-ADD`,x.inb.length]]:[])];
   view.innerHTML=`<div class="col"><div class="bar"><a class="ib" href="#" aria-label="Back">‹</a><div>${ap?`<button class="ib pin ${pins.includes(x.id)?'on':''}" aria-label="Pin">★</button>`:''}</div></div>
   <h1 class="t">${x.flag||''}${x.id==='fcom-bulletins'?'📖 ':''}${x.code||''}<br>Briefing</h1><p class="sub">${x.subtitle||''} <span class="chip" style="background:var(--text);color:var(--bg)">${utcLbl(x.tz)}</span>${x.status?` · <span class="chip">${x.status}</span>`:''}</p>
   ${ap?`<div class="tabs">${tabs.map(t=>`<button data-t="${t[0]}" class="${tab===t[0]?'on':''}">${t[1]}${t[2]?`<i class="${t[0]}">${t[2]}</i>`:''}</button>`).join('')}<span class="d">${new Date().toUTCString().slice(0,11)}</span></div>`:''}<div id="tb"></div></div>`;
@@ -279,8 +279,8 @@ function airport(x){
       ${x.group==='Domestic Briefing'?'':`<div class="w"><h4>Airport</h4><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><span class="chip" style="background:var(--text);color:var(--bg)">CAT ${x.cat||'—'}</span>${v('TL')?`<span class="chip">TL ${v('TL')}</span>`:''}${v('ELEV')?`<span class="chip">ELEV ${v('ELEV')}</span>`:''}</div><div class="sm" style="margin-top:8px">${x.icao}${v('OPS')?' · '+v('OPS'):''}</div></div>`}
       ${rw.length?`<div class="w" id="xw"><h4>Wind components<select>${rw.map(r=>`<option value="${r}">RWY ${r}</option>`).join('')}</select></h4><div class="big" id="xw1">—</div><div class="sm" id="xw2">Waiting for weather…</div></div>`:''}
       ${rt.length?`<div class="w" style="background:var(--gout)"><h4>↗ Addis departure · exit point</h4><div class="route">${rt.map(k=>`<div><small>${k}</small><span ${k==='EXIT'?'style="font-size:22px"':''}>${v(k)}</span></div>`).join('<span class="a">→</span>')}</div></div>`:''}
-      ${x.group==='Domestic Briefing'?'':`<div class="w"><h4>Routes</h4><div class="legend"><span style="--c:var(--in)"><a href="#" data-go="in" style="color:inherit">${x.out.length} ${x.icao}-ADD</a></span><span style="--c:var(--out)"><a href="#" data-go="out" style="color:inherit">${x.inb.length} ADD-${x.icao}</a></span></div></div>`}
-      <div class="w span"><h4>Operational procedures</h4><div class="action-row"><button class="action-btn" data-proc="sid">View SIDs / departures ↗</button><button class="action-btn" data-proc="escape">View escape routes ↗</button></div></div></div>
+      ${x.group==='Domestic Briefing'?'':`<div class="w compact-module"><h4>Routes</h4><div class="legend"><span style="--c:var(--in)"><a href="#" data-go="in" style="color:inherit">${x.out.length} ${x.code}-ADD</a></span><span style="--c:var(--out)"><a href="#" data-go="out" style="color:inherit">${x.inb.length} ADD-${x.code}</a></span></div></div>`}
+      <div class="w span compact-module"><h4>Operational procedures</h4><div class="action-row"><button class="action-btn" data-proc="sid">View SIDs / departures ↗</button><button class="action-btn" data-proc="escape">View escape routes ↗</button></div></div></div>
       ${x.group==='Domestic Briefing'?domesticBriefingPanel(x):(Object.keys(i).length?`<div class="sec"><i style="background:var(--muted)"></i>Airport data</div><div class="w"><div class="kv">${Object.entries(i).filter(([k])=>k!=='RW').map(([k,a])=>`<div><span>${k}</span><b>${a}</b></div>`).join('')}</div></div>`:'')}
       ${x.notes.trim()?`<div class="sec"><i style="background:var(--muted)"></i>Notes</div><div class="w doc">${x.notes}</div>`:''}
       `;
