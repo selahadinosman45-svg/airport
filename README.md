@@ -41,7 +41,7 @@ Airport escape-route pop-ups now include the user-supplied procedures for KONET,
 Runway designators in this application are static reference data, not a runway-in-use indicator. They do not reflect temporary closures, restrictions, work, lighting outages or the runway assigned by ATC.
 
 
-Domestic airport information is rendered as in-app HTML tables transcribed from the supplied Airport Information document (09 Sep 2024); no airport page opens a scanned image. Addis Ababa Bole is highlighted on the home page with its selectable airport briefing and the supplied UTC active-runway schedule (07R/L 05:30–02:00 UTC; 25L/R 02:00–05:30 UTC). HAAB wind remains sourced from the timestamped observed METAR snapshot; the observation time and stale-data warning are displayed. The interface uses the native system UI font stack.
+Domestic airport information is transcribed from the supplied Airport Information document (09 Sep 2024) and displayed as responsive in-app runway cards and labelled information panels; no airport page depends on a scanned image. Addis Ababa Bole is highlighted on the home page with its selectable airport briefing and the supplied UTC active-runway schedule (07R/L 05:30–02:00 UTC; 25L/R 02:00–05:30 UTC). HAAB wind remains sourced from the timestamped observed METAR snapshot; the observation time and stale-data warning are displayed. The interface uses the native system UI font stack.
 
 
 ### Clearance Delivery status
@@ -57,3 +57,13 @@ The 737 FCOM Bulletin summary is available as a separate expandable crew-referen
 ## Integrated archive briefings
 
 The supplied Archive.zip airport PDFs are transcribed into the matching airport briefing Notes panels. The 59 airport codes represented in the archive are integrated in-app, including the separate MAA ARSHI briefing. NSI and airport records not represented in Archive.zip are left unchanged. The separate Updated Source Briefing PDF-link card has been removed; the existing navigation, themes, typography, weather, route tools and other application behavior are retained. Text is extracted from the supplied PDFs and is presented as a reading reference; verify all operational details against current approved company documentation and charts before use.
+
+
+## Briefing layout refinement
+
+- Archive material is rendered within the existing airport Notes area without the duplicate archive banner, repeated airport title, flag, ICAO/name line or flight-number header. It begins at the archive's first INFO / APT INFO / DEP INFO / ARR INFO section so operational details remain in the briefing.
+- Decorative symbol-only lines from scanned/exported archive pages (including circle and diamond markers and standalone icon glyphs) are removed. Page boundaries remain as plain PAGE labels.
+- The overview no longer repeats route-count cards; inbound and outbound routes remain accessible through the airport tabs at the top of each briefing.
+- Domestic airport source tables are presented as responsive runway cards and labelled information panels for airport/approach data, routes, emergency procedures and notes. Source values are retained rather than reconstructed.
+- The offline service-worker cache was advanced so deployed devices fetch the updated app assets.
+- Route totals are no longer repeated in the airport overview because the inbound/outbound route tabs already provide direct navigation. Empty airport-data panels (for records that only store runway pairs) are hidden instead of rendering blank cards.

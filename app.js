@@ -153,12 +153,91 @@ function domesticSection(raw,kind){
   const m=text.match(/ADD\s*[–-][\s\S]*?(?=\nFIX\b|\nETP\s+PNR\b|\nDepressurization escape route|$)/i);
   return m?m[0].trim():'No SID / route details were present in this airport source.';
 }
+function archiveBriefingNotes(raw){
+  const root=document.createElement('div');root.innerHTML=raw||'';
+  root.querySelectorAll('.archive-integrated').forEach(section=>{
+    section.querySelectorAll('h3').forEach(h=>h.remove());
+    const pre=section.querySelector('pre');if(!pre)return;
+    let lines=(pre.textContent||'').replace(/\r/g,'').split('\n');
+    const firstContent=lines.findIndex(line=>/^(?:(?:APT|DEP|ARR)\s+)?INFO(?:\s*\+)?$/i.test(line.trim()));
+    if(firstContent>=0)lines=lines.slice(firstContent);
+    const cleaned=[];
+    for(const rawLine of lines){
+      const line=rawLine.trim().replace(/[●○◆◇■□▪▫•◦◉◎▲▼]/gu,'').trim();
+      if(!line) { if(cleaned.length&&cleaned[cleaned.length-1]!=='')cleaned.push(''); continue; }
+      const page=line.match(/^[-─━]{3,}\s*PAGE\s*(\d+)\s*[-─━]{3,}$/i);
+      if(page){cleaned.push('',`PAGE ${page[1]}`,'');continue;}
+      if(/^(?:[\p{Extended_Pictographic}\uFE0F\u200D]|[●○◆◇■□▪▫•◦◉◎▲▼]|\s)+$/u.test(line))continue;
+      cleaned.push(line);
+    }
+    pre.textContent=cleaned.join('\n').replace(/\n{3,}/g,'\n\n').trim();
+  });
+  return root.innerHTML;
+}
+function domesticCellMarkup(cell,labelOverride){
+  const text=String(cell||'').replace(/\s+/g,' ').trim();if(!text)return '';
+  const split=text.match(/^([^/]{2,70}?)\s*\/\s*([\s\S]*)$/);
+  const label=labelOverride||(split?split[1].replace(/[:：]$/,'').trim():'Reference');
+  const value=split?split[2].trim():text;
+  const long=value.length>105?' is-long':'';
+  return `<article class="domestic-field${long}"><div class="domestic-field-label">${escHTML(label)}</div><div class="domestic-field-value">${escHTML(value)}</div></article>`;
+}
+function domesticWholeCellMarkup(value,label){
+  const text=String(value||'').replace(/\s+/g,' ').trim();if(!text)return '';
+  return `<article class="domestic-field is-long"><div class="domestic-field-label">${escHTML(label)}</div><div class="domestic-field-value">${escHTML(text)}</div></article>`;
+}
+function domesticTableMarkup(raw){
+  if(!raw)return '<div class="domestic-document-missing">No matching airport table was found in the supplied Airport Information document. No data has been reconstructed or guessed.</div>';
+  const source=document.createElement('div');source.innerHTML=raw;
+  const rows=[...(source.querySelectorAll('tr'))];
+  if(!rows.length)return raw;
+  const runways=[],airportFields=[],routes=[],emergency=[],notes=[];
+  rows.forEach(row=>{
+    const cells=[...row.querySelectorAll('td,th')].map(c=>(c.textContent||'').replace(/\s+/g,' ').trim()).filter(Boolean);
+    if(!cells.length)return;
+    if(/^RWY\s*\//i.test(cells[0])){
+      const runwayNo=cells[4]||((cells[1]||'').match(/^\s*(\d{2}[LRC]?)/i)||[])[1]||'';
+      const fields=[];
+      if(cells[0])fields.push(domesticCellMarkup(cells[0],'Runway dimensions'));
+      if(cells[1])fields.push(domesticCellMarkup(cells[1]));
+      if(cells[2])fields.push(domesticCellMarkup(cells[2],'Threshold / profile'));
+      if(cells.length>=6)fields.push(domesticCellMarkup(`${cells[3]} ${cells[4]} / ${cells[5]}`,`MDA · RWY ${cells[4]}`));
+      else cells.slice(3).forEach(c=>fields.push(domesticCellMarkup(c)));
+      runways.push(`<section class="domestic-runway-card"><div class="domestic-runway-title">${runwayNo?`RWY ${escHTML(runwayNo)}`:'Runway details'}</div><div class="domestic-field-grid">${fields.join('')}</div></section>`);
+      return;
+    }
+    if(/^RWY$/i.test(cells[0])&&cells[1]){
+      const runwayNo=(cells[1].match(/^\s*(\d{2}[LRC]?(?:\s*\/\s*\d{2}[LRC]?)?)/i)||[])[1]||'';
+      runways.push(`<section class="domestic-runway-card"><div class="domestic-runway-title">${runwayNo?`RWY ${escHTML(runwayNo)}`:'Runway details'}</div><div class="domestic-field-grid">${domesticWholeCellMarkup(cells[1],'Runway layout')}</div></section>`);
+      return;
+    }
+    cells.forEach(cell=>{
+      if(/^Depressurization escape route\s*\//i.test(cell)){
+        emergency.push(domesticCellMarkup(cell,'Depressurization escape route'));
+      }else if(/^Notes?\s*:/i.test(cell)){
+        notes.push(domesticCellMarkup(cell.replace(/^Notes?\s*:\s*/i,'Notes / '),'Crew notes'));
+      }else if(/\b[A-Z]{3}\s*[–-]\s*[A-Z]{3}\b/i.test(cell)){
+        const title=/^ADD\s*[–-]/i.test(cell)?'Departure route':/\b[–-]\s*ADD\b/i.test(cell)?'Arrival route':'Route reference';
+        routes.push(domesticWholeCellMarkup(cell,title));
+      }else if(/^Fire\s*\//i.test(cell)){
+        airportFields.push(domesticCellMarkup(cell,'Fire category'));
+      }else{
+        airportFields.push(domesticCellMarkup(cell));
+      }
+    });
+  });
+  return `${runways.length?`<section class="domestic-group"><h4>Runway information</h4><div class="domestic-runway-list">${runways.join('')}</div></section>`:''}
+    ${airportFields.length?`<section class="domestic-group"><h4>Airport and approach data</h4><div class="domestic-field-grid">${airportFields.join('')}</div></section>`:''}
+    ${routes.length?`<section class="domestic-group"><h4>Routes and navigation</h4><div class="domestic-field-grid">${routes.join('')}</div></section>`:''}
+    ${emergency.length?`<section class="domestic-group domestic-emergency-group"><h4>Emergency procedures</h4><div class="domestic-field-grid">${emergency.join('')}</div></section>`:''}
+    ${notes.length?`<section class="domestic-group"><h4>Additional notes</h4><div class="domestic-field-grid">${notes.join('')}</div></section>`:''}`;
+}
 function domesticBriefingPanel(x){
   const table=window.DOMESTIC_TABLES?.[x.icao];
-  return `<div class="sec"><i style="background:var(--muted)"></i>Domestic airport information · source tables</div>
+  return `<div class="sec"><i style="background:var(--muted)"></i>Domestic airport information</div>
   <a class="w domestic-weather-link" href="https://masayaoutstations.ethiopianairlines.com/Pilot" target="_blank" rel="noopener noreferrer"><span class="domestic-weather-icon" aria-hidden="true">↗</span><span><strong>Domestic Outstations Weather</strong><small>Open Ethiopian Airlines Masaya Outstations Pilot portal for domestic weather information</small></span><span class="domestic-weather-open">OPEN PORTAL</span></a>
   <div class="domestic-document"><div class="domestic-document-head"><div><div class="sm">AIRPORT INFORMATION · 09 SEP 2024</div><h3>${escHTML(x.subtitle||x.code)} · ${escHTML(x.icao)}</h3></div><span class="source-date">${table?'SOURCE TABLE':'TABLE NOT AVAILABLE'}</span></div>
-  ${table||'<div class="domestic-document-missing">No matching airport table was found in the supplied Airport Information document. No data has been reconstructed or guessed.</div>'}
+  ${domesticTableMarkup(table)}
   <p class="sm domestic-warning">Source: Airport Information, 09 September 2024. Historical reference only. Verify runway, minima, routes, escape procedures and all operational details against current approved charts and company documentation.</p></div>`;
 }
 const ADDIS_SIDS={
@@ -262,7 +341,7 @@ function steps(x,k,list){
 function sync(root){const gs={};root.querySelectorAll('.step').forEach(e=>{(gs[e.dataset.g]=gs[e.dataset.g]||[]).push(e);e.classList.remove('next')});
   Object.entries(gs).forEach(([g,a])=>{const f=a.find(e=>!e.classList.contains('done'));if(f)f.classList.add('next');const s=root.querySelector(`.sec[data-g="${g}"] b`);if(s)s.textContent=a.filter(e=>e.classList.contains('done')).length+' / '+a.length})}
 function airport(x){
-  const i=x.info||{},v=k=>(i[k]||'').trim(),ap=!!x.icao,rw=Array.isArray(x.runwayEnds)?x.runwayEnds:[];
+  const i=x.info||{},v=k=>(i[k]||'').trim(),airportData=Object.entries(i).filter(([k,value])=>k!=='RW'&&String(value||'').trim()),ap=!!x.icao,rw=Array.isArray(x.runwayEnds)?x.runwayEnds:[];
   if(x.id==='add'){x.out=(x.out||[]).filter(r=>!(/\bADD\s*[-–]\s*HAAB\b|\bHAAB\s*[-–]\s*ADD\b/i.test((r.t||'')+' '+(r.h||''))));x.inb=(x.inb||[]).filter(r=>!(/\bADD\s*[-–]\s*HAAB\b|\bHAAB\s*[-–]\s*ADD\b/i.test((r.t||'')+' '+(r.h||''))));}
   const tabs=[['ov','Overview'],...(x.out&&x.out.length?[[ 'out',`ADD-${x.code}`,x.out.length]]:[]),...(x.inb&&x.inb.length?[[ 'in',`${x.code}-ADD`,x.inb.length]]:[])];
   view.innerHTML=`<div class="col"><div class="bar"><a class="ib" href="#" aria-label="Back">‹</a><div>${ap?`<button class="ib pin ${pins.includes(x.id)?'on':''}" aria-label="Pin">★</button>`:''}</div></div>
@@ -281,10 +360,9 @@ function airport(x){
       ${x.group==='Domestic Briefing'?'':`<div class="w"><h4>Airport</h4><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><span class="chip" style="background:var(--text);color:var(--bg)">CAT ${x.cat||'—'}</span>${v('TL')?`<span class="chip">TL ${v('TL')}</span>`:''}${v('ELEV')?`<span class="chip">ELEV ${v('ELEV')}</span>`:''}</div><div class="sm" style="margin-top:8px">${x.icao}${v('OPS')?' · '+v('OPS'):''}</div></div>`}
       ${rw.length?`<div class="w" id="xw"><h4>Wind components<select>${rw.map(r=>`<option value="${r}">RWY ${r}</option>`).join('')}</select></h4><div class="big" id="xw1">—</div><div class="sm" id="xw2">Waiting for weather…</div></div>`:''}
       ${rt.length?`<div class="w" style="background:var(--gout)"><h4>↗ Addis departure · exit point</h4><div class="route">${rt.map(k=>`<div><small>${k}</small><span ${k==='EXIT'?'style="font-size:22px"':''}>${v(k)}</span></div>`).join('<span class="a">→</span>')}</div></div>`:''}
-      ${x.group==='Domestic Briefing'?'':`<div class="w"><h4>Routes</h4><div class="legend"><span style="--c:var(--in)"><a href="#" data-go="in" style="color:inherit">${x.inb.length} ${x.code}-ADD</a></span><span style="--c:var(--out)"><a href="#" data-go="out" style="color:inherit">${x.out.length} ADD-${x.code}</a></span></div></div>`}
       <div class="w span"><h4>Operational procedures</h4><div class="action-row"><button class="action-btn" data-proc="sid">View SIDs / departures ↗</button><button class="action-btn" data-proc="escape">View escape routes ↗</button></div></div></div>
-      ${x.group==='Domestic Briefing'?domesticBriefingPanel(x):(Object.keys(i).length?`<div class="sec"><i style="background:var(--muted)"></i>Airport data</div><div class="w"><div class="kv">${Object.entries(i).filter(([k])=>k!=='RW').map(([k,a])=>`<div><span>${k}</span><b>${a}</b></div>`).join('')}</div></div>`:'')}
-      ${x.notes.trim()?`<div class="sec"><i style="background:var(--muted)"></i>Notes</div><div class="w doc">${x.notes}</div>`:''}
+      ${x.group==='Domestic Briefing'?domesticBriefingPanel(x):(airportData.length?`<div class="sec"><i style="background:var(--muted)"></i>Airport data</div><div class="w"><div class="kv">${airportData.map(([k,a])=>`<div><span>${k}</span><b>${a}</b></div>`).join('')}</div></div>`:'')}
+      ${x.notes.trim()?`<div class="sec"><i style="background:var(--muted)"></i>Notes</div><div class="w doc">${archiveBriefingNotes(x.notes)}</div>`:''}
       `;
       bindWx(tb);clk();if(x.icao==='HAAB')updateClearanceDelivery();
       tb.querySelectorAll('[data-proc]').forEach(b=>b.onclick=()=>procedureModal(x,b.dataset.proc));
