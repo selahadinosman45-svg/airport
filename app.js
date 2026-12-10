@@ -1,5 +1,4 @@
 const D=window.BRIEFINGS,$=s=>document.querySelector(s),list=$('#list'),view=$('#view');
-D.push({id:'fcom-bulletins',code:'FCOM Bulletins',flag:'📖',group:'FCOM Bulletins',subtitle:'737 MAX and 737NG · Ethiopian Airlines',html:window.FCOM_BULLETINS_HTML||''});
 const AP=D.filter(x=>x.icao);
 const ld=(k,f)=>{try{return JSON.parse(localStorage[k])}catch(e){return f}},sv=(k,v)=>{try{localStorage[k]=JSON.stringify(v)}catch(e){}};
 let pins=ld('pins',[]),recent=ld('recent',[]),chk=ld('chk',{}),tab='ov',onWx=null;
@@ -172,6 +171,10 @@ function archiveBriefingNotes(raw){
     }
     pre.textContent=cleaned.join('\n').replace(/\n{3,}/g,'\n\n').trim();
   });
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node;
+  while((node=walker.nextNode()))node.nodeValue=node.nodeValue.replace(/[●○◆◇■□▪▫•◦◉◎▲▼]/gu,'');
+  root.querySelectorAll('li').forEach(li=>{if(!li.textContent.trim()&&!li.querySelector('img,a'))li.remove()});
+  root.querySelectorAll('ul,ol').forEach(list=>{if(!list.children.length)list.remove()});
   return root.innerHTML;
 }
 function domesticCellMarkup(cell,labelOverride){
@@ -319,20 +322,18 @@ function crewReferenceMarkup(raw,group){
 function bindCrewExpand(root){
   root.querySelectorAll('[data-expand]').forEach(b=>b.onclick=()=>root.querySelectorAll('details').forEach(d=>d.open=b.dataset.expand==='all'));
 }
-function fcomMarkup(){
-  const wrap=document.createElement('div');wrap.className='fcom-reference-shell';
-  const controls=document.createElement('div');controls.className='crew-expand-controls';
-  controls.innerHTML='<button type="button" data-expand="all">Expand all</button><button type="button" data-expand="none">Collapse all</button>';
-  wrap.appendChild(controls);
-  const content=document.createElement('div');content.className='fcom-source-content';content.innerHTML=window.FCOM_BULLETINS_HTML||'<p>FCOM bulletin summary is unavailable offline. Reopen while connected to load it.</p>';
-  wrap.appendChild(content);
-  const note=document.createElement('section');note.className='w fcom-note-attachment';note.innerHTML='<h3>📖 737 Bulletin · NOV 2026</h3><p><strong>737 25-02 R2 — APU Insufficient Bleed Air on Ground</strong></p><p class="sm">Apple Notes image preview supplied. This is a screenshot reference, not the complete three-page source bulletin.</p><a href="./attachments/fcom/737-25-02-r2-nov-2026-note-preview.png" target="_blank" rel="noopener">Open image</a> · <a href="./attachments/fcom/737-25-02-r2-nov-2026-note-preview.png" download="737-25-02-R2-NOV-2026-note-preview.png">Download image</a><img src="./attachments/fcom/737-25-02-r2-nov-2026-note-preview.png" alt="Apple Notes preview of Boeing 737 bulletin 737 25-02 R2, November 2026" loading="lazy" style="display:block;width:100%;height:auto;border-radius:12px;margin-top:12px">';
-  wrap.appendChild(note);return wrap;
+/* Remove decorative scan/export bullets from route text while preserving words and layout. */
+function cleanRouteHtml(raw){
+  const box=document.createElement('div');box.innerHTML=raw||'';
+  const walker=document.createTreeWalker(box,NodeFilter.SHOW_TEXT);let node;
+  while((node=walker.nextNode()))node.nodeValue=node.nodeValue.replace(/[●○◆◇■□▪▫•◦◉◎▲▼]/gu,'');
+  box.querySelectorAll('li').forEach(li=>{if(!li.textContent.trim()&&!li.querySelector('img,a'))li.remove()});
+  box.querySelectorAll('ul,ol').forEach(list=>{if(!list.children.length)list.remove()});
+  return box.innerHTML;
 }
-/* airport */
 function steps(x,k,list){
   let out='';list.forEach((s,si)=>{
-    const g=`${x.id}|${k}|${si}`,t=document.createElement('div');t.innerHTML=s.h;let n=0,cards='';
+    const g=`${x.id}|${k}|${si}`,t=document.createElement('div');t.innerHTML=cleanRouteHtml(s.h);let n=0,cards='';
     [...t.children].forEach(c=>{
       if(c.tagName==='UL')[...c.children].forEach(li=>{n++;const key=g+'|'+n;cards+=`<div class="step ${k} ${chk[key]?'done':''}" data-g="${g}" data-k="${key}"><button class="ck" aria-label="Done">✓</button><div class="sb"><div class="lab"><span class="chip ${k}">${k==='in'?`${x.code}-ADD`:`ADD-${x.code}`}</span>${String(n).padStart(2,'0')}</div>${li.innerHTML}</div></div>`});
       else if(c.textContent.trim()||c.querySelector('img,a'))cards+=`<div class="w doc" style="margin-bottom:10px">${c.outerHTML}</div>`});
@@ -341,23 +342,23 @@ function steps(x,k,list){
 function sync(root){const gs={};root.querySelectorAll('.step').forEach(e=>{(gs[e.dataset.g]=gs[e.dataset.g]||[]).push(e);e.classList.remove('next')});
   Object.entries(gs).forEach(([g,a])=>{const f=a.find(e=>!e.classList.contains('done'));if(f)f.classList.add('next');const s=root.querySelector(`.sec[data-g="${g}"] b`);if(s)s.textContent=a.filter(e=>e.classList.contains('done')).length+' / '+a.length})}
 function airport(x){
-  const i=x.info||{},v=k=>(i[k]||'').trim(),airportData=Object.entries(i).filter(([k,value])=>k!=='RW'&&String(value||'').trim()),ap=!!x.icao,rw=Array.isArray(x.runwayEnds)?x.runwayEnds:[];
+  const i=x.info||{},v=k=>(i[k]||'').trim(),airportData=Object.entries(i).filter(([k,value])=>!['RW','OPS','ELEV','CAT','TL','SID','DEP','EXIT'].includes(k)&&String(value||'').trim()),ap=!!x.icao,rw=Array.isArray(x.runwayEnds)?x.runwayEnds:[];
   if(x.id==='add'){x.out=(x.out||[]).filter(r=>!(/\bADD\s*[-–]\s*HAAB\b|\bHAAB\s*[-–]\s*ADD\b/i.test((r.t||'')+' '+(r.h||''))));x.inb=(x.inb||[]).filter(r=>!(/\bADD\s*[-–]\s*HAAB\b|\bHAAB\s*[-–]\s*ADD\b/i.test((r.t||'')+' '+(r.h||''))));}
   const tabs=[['ov','Overview'],...(x.out&&x.out.length?[[ 'out',`ADD-${x.code}`,x.out.length]]:[]),...(x.inb&&x.inb.length?[[ 'in',`${x.code}-ADD`,x.inb.length]]:[])];
   view.innerHTML=`<div class="col"><div class="bar"><a class="ib" href="#" aria-label="Back">‹</a><div>${ap?`<button class="ib pin ${pins.includes(x.id)?'on':''}" aria-label="Pin">★</button>`:''}</div></div>
-  <h1 class="t">${x.flag||''}${x.id==='fcom-bulletins'?'📖 ':''}${x.code||''}<br>Briefing</h1><p class="sub">${x.subtitle||''} <span class="chip" style="background:var(--text);color:var(--bg)">${utcLbl(x.tz)}</span>${x.status?` · <span class="chip">${x.status}</span>`:''}</p>
+  <h1 class="t">${x.flag||''}${x.code||''}<br>Briefing</h1><p class="sub">${x.subtitle||''} <span class="chip" style="background:var(--text);color:var(--bg)">${utcLbl(x.tz)}</span>${x.status?` · <span class="chip">${x.status}</span>`:''}</p>
   ${ap?`<div class="tabs">${tabs.map(t=>`<button data-t="${t[0]}" class="${tab===t[0]?'on':''}">${t[1]}${t[2]?`<i class="${t[0]}">${t[2]}</i>`:''}</button>`).join('')}<span class="d">${new Date().toUTCString().slice(0,11)}</span></div>`:''}<div id="tb"></div></div>`;
   const p=view.querySelector('.pin');if(p)p.onclick=()=>{pins=pins.includes(x.id)?pins.filter(a=>a!==x.id):[...pins,x.id];sv('pins',pins);p.classList.toggle('on')};
   const tb=$('#tb');
   function draw(){onWx=null;
-    if(!ap){if(x.id==='fcom-bulletins'){const f=fcomMarkup();tb.innerHTML='';tb.appendChild(f);bindCrewExpand(tb);return;}if(x.id==='addis-fir-escape-routes-from-exit-points'||x.id==='addis-sid-from-the-exit-point'){const isSid=x.id==='addis-sid-from-the-exit-point';tb.innerHTML=`<div class="w proc-library"><h3>${isSid?'Addis SID from the exit point':'Addis FIR Escape Routes from exit points'}</h3>${expandableProcedure(isSid?ADDIS_SIDS:ADDIS_ESCAPE,'No supplied Addis procedure entries are available.')}</div>`;tb.querySelectorAll('[data-proc-expand]').forEach(b=>b.onclick=()=>tb.querySelectorAll('.proc-item').forEach(d=>d.open=b.dataset.procExpand==='all'));return;}const html=crewReferenceMarkup(x.html,x.group);tb.innerHTML=`<div class="w doc crew-reference-document">${html}</div>`;bindCrewExpand(tb);return;}
+    if(!ap){if(x.id==='addis-fir-escape-routes-from-exit-points'||x.id==='addis-sid-from-the-exit-point'){const isSid=x.id==='addis-sid-from-the-exit-point';tb.innerHTML=`<div class="w proc-library"><h3>${isSid?'Addis SID from the exit point':'Addis FIR Escape Routes from exit points'}</h3>${expandableProcedure(isSid?ADDIS_SIDS:ADDIS_ESCAPE,'No supplied Addis procedure entries are available.')}</div>`;tb.querySelectorAll('[data-proc-expand]').forEach(b=>b.onclick=()=>tb.querySelectorAll('.proc-item').forEach(d=>d.open=b.dataset.procExpand==='all'));return;}const html=crewReferenceMarkup(x.html,x.group);tb.innerHTML=`<div class="w doc crew-reference-document">${html}</div>`;bindCrewExpand(tb);return;}
     if(tab==='ov'){
       const rt=['SID','DEP','EXIT'].filter(k=>v(k)&&!(k==='DEP'&&v('DEP')===v('EXIT')));
       tb.innerHTML=`<div class="grid g2">${wxWidget(x.icao,'span')}
       ${x.tz?`<div class="w"><h4>Local time</h4><div style="display:flex;gap:24px"><div><div class="big" data-tz="${x.tz}"></div><div class="sm">Local · ${utcLbl(x.tz)}</div></div><div><div class="big" data-tz="UTC"></div><div class="sm">UTC</div></div></div></div>`:''}
       ${x.runwayPairs?.length?`<div class="w span"><h4>Runways</h4><div class="runway-pills">${x.runwayPairs.map(pair=>`<span class="chip">${safe(pair)}</span>`).join('')}</div><p class="sm runway-source">${safe(x.runwaySource||'Runway reference')} </p>${x.runwayNote?`<p class="sm wx-note warn">${safe(x.runwayNote)}</p>`:''}</div>`:''}
       ${x.icao==='HAAB'?`<div class="w span clearance-card is-unavailable" id="clearance-delivery"><div class="clearance-head"><div><div class="sm">ADDIS CLEARANCE DELIVERY</div><h3>Frequency 123.7 MHz</h3></div><span class="clearance-indicator" aria-hidden="true"></span></div><div class="clearance-status" id="clearance-status" aria-live="polite">Checking UTC time…</div><div class="sm" id="clearance-time">Availability schedule: 0500–0800 · 1130–1330 · 1900–2200 UTC</div></div>`:''}
-      ${x.group==='Domestic Briefing'?'':`<div class="w"><h4>Airport</h4><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><span class="chip" style="background:var(--text);color:var(--bg)">CAT ${x.cat||'—'}</span>${v('TL')?`<span class="chip">TL ${v('TL')}</span>`:''}${v('ELEV')?`<span class="chip">ELEV ${v('ELEV')}</span>`:''}</div><div class="sm" style="margin-top:8px">${x.icao}${v('OPS')?' · '+v('OPS'):''}</div></div>`}
+      ${x.group==='Domestic Briefing'?'':`<div class="w"><h4>Airport</h4><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><span class="chip" style="background:var(--text);color:var(--bg)">CAT ${x.cat||v('CAT')||'—'}</span>${v('TL')?`<span class="chip">TL ${v('TL')}</span>`:''}${v('ELEV')?`<span class="chip">ELEV ${v('ELEV')}</span>`:''}</div><div class="sm" style="margin-top:8px">${x.icao}${v('OPS')?' · '+v('OPS'):''}</div></div>`}
       ${rw.length?`<div class="w" id="xw"><h4>Wind components<select>${rw.map(r=>`<option value="${r}">RWY ${r}</option>`).join('')}</select></h4><div class="big" id="xw1">—</div><div class="sm" id="xw2">Waiting for weather…</div></div>`:''}
       ${rt.length?`<div class="w" style="background:var(--gout)"><h4>↗ Addis departure · exit point</h4><div class="route">${rt.map(k=>`<div><small>${k}</small><span ${k==='EXIT'?'style="font-size:22px"':''}>${v(k)}</span></div>`).join('<span class="a">→</span>')}</div></div>`:''}
       <div class="w span"><h4>Operational procedures</h4><div class="action-row"><button class="action-btn" data-proc="sid">View SIDs / departures ↗</button><button class="action-btn" data-proc="escape">View escape routes ↗</button></div></div></div>

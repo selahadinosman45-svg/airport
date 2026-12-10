@@ -35,7 +35,7 @@ Airport escape-route pop-ups now include the user-supplied procedures for KONET,
 
 - Integrated the ten previously missing airport records from the update ZIP: ATH, BGF, DLA, EDL, JED, LLW, NBO, OUD, RUH and WDH. Added ADD / HAAB as the home-airport record so the home weather panel is included in the airport dataset.
 - Added normalized runway pairs and runway ends for all 86 airport records, including the 26 domestic briefing airports. The runway source label is shown on each airport page.
-- Linked 62 airport update source files (PDFs and text addenda) from the airport pages so the original supplied briefing material remains accessible. Existing airport notes and route information are retained while the updated core details are merged.
+- Supplied source PDFs and text addenda remain in `airport-documents` for reference; they are not presented as a separate Updated Source Briefing link panel. Existing airport notes and route information are retained while the updated core details are merged.
 - Source conflicts are deliberately flagged rather than hidden: ATH includes runway-use restrictions in the supplied note; EDL's supplied text refers to RWY 12 while the runway reference is 08/26; NDJ's update text refers to RWY 04/22 while the existing airport record lists 05/23. Confirm these and all runway information against the current State AIP, NOTAMs and ATC before operational use.
 
 Runway designators in this application are static reference data, not a runway-in-use indicator. They do not reflect temporary closures, restrictions, work, lighting outages or the runway assigned by ATC.
@@ -48,22 +48,21 @@ Domestic airport information is transcribed from the supplied Airport Informatio
 The homepage displays Addis Clearance Delivery frequency 123.7 MHz and calculates availability from the device's current UTC clock. The published availability windows are 0500–0800, 1130–1330 and 1900–2200 UTC (end times exclusive). The display refreshes every 15 seconds. This is a schedule-based indication only, not confirmation of live ATC staffing or service; verify operational availability through approved ATC/company channels.
 
 
-## Crew reference library
-
-The 737 FCOM Bulletin summary is available as a separate expandable crew-reference category. The 737 Bulletin, General Notice, 737 Notice and 737 NNC Memory Items are presented as expandable sections using the application system font. The Addis Clearance Delivery 123.7 MHz schedule is shown on both the homepage and HAAB briefing overview.
-
-
 
 ## Integrated archive briefings
 
-The supplied Archive.zip airport PDFs are transcribed into the matching airport briefing Notes panels. The 59 airport codes represented in the archive are integrated in-app, including the separate MAA ARSHI briefing. NSI and airport records not represented in Archive.zip are left unchanged. The separate Updated Source Briefing PDF-link card has been removed; the existing navigation, themes, typography, weather, route tools and other application behavior are retained. Text is extracted from the supplied PDFs and is presented as a reading reference; verify all operational details against current approved company documentation and charts before use.
+- The supplied Archive.zip content is integrated into the existing inbound and outbound route tabs wherever it describes an ADD-to-destination or destination-to-ADD sequence. Route titles follow the convention above; route content is not repeated as a second archive transcript in the Notes area.
+- Missing archive route tabs for ADD–GGR, ADD–HGA, ADD–MQX and MQX–ADD are included from the supplied archive text.
+- General airport cautions and local operating notes that are not route sequences remain in the Overview Notes area. Duplicate airport title/header lines and overview fields already shown elsewhere are removed.
+- The 59 archive airport codes, including the separate MAA ARSHI briefing, are integrated. NSI and airports not represented in Archive.zip retain their existing records.
+- The separate FCOM Bulletins category and appended bulletin preview have been removed from the application.
 
 
 ## Briefing layout refinement
 
-- Archive material is rendered within the existing airport Notes area without the duplicate archive banner, repeated airport title, flag, ICAO/name line or flight-number header. It begins at the archive's first INFO / APT INFO / DEP INFO / ARR INFO section so operational details remain in the briefing.
+- Route-specific archive material is displayed in the existing inbound/outbound route tabs. Only general airport cautions and local notes remain in the Overview Notes area; duplicated airport identity and overview field lines are removed.
 - Decorative symbol-only lines from scanned/exported archive pages (including circle and diamond markers and standalone icon glyphs) are removed. Page boundaries remain as plain PAGE labels.
-- The overview no longer repeats route-count cards; inbound and outbound routes remain accessible through the airport tabs at the top of each briefing.
+- The overview no longer repeats route-count cards; inbound and outbound routes remain accessible through the airport tabs at the top of each briefing. Decorative bullet glyphs are stripped from route text.
 - Domestic airport source tables are presented as responsive runway cards and labelled information panels for airport/approach data, routes, emergency procedures and notes. Source values are retained rather than reconstructed.
 - The offline service-worker cache was advanced so deployed devices fetch the updated app assets.
 - Route totals are no longer repeated in the airport overview because the inbound/outbound route tabs already provide direct navigation. Empty airport-data panels (for records that only store runway pairs) are hidden instead of rendering blank cards.
