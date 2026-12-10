@@ -52,3 +52,8 @@ The homepage displays Addis Clearance Delivery frequency 123.7 MHz and calculate
 
 The 737 FCOM Bulletin summary is available as a separate expandable crew-reference category. The 737 Bulletin, General Notice, 737 Notice and 737 NNC Memory Items are presented as expandable sections using the application system font. The Addis Clearance Delivery 123.7 MHz schedule is shown on both the homepage and HAAB briefing overview.
 
+
+
+## Integrated archive briefings
+
+The supplied Archive.zip airport PDFs are transcribed into the matching airport briefing Notes panels. The 59 airport codes represented in the archive are integrated in-app, including the separate MAA ARSHI briefing. NSI and airport records not represented in Archive.zip are left unchanged. The separate Updated Source Briefing PDF-link card has been removed; the existing navigation, themes, typography, weather, route tools and other application behavior are retained. Text is extracted from the supplied PDFs and is presented as a reading reference; verify all operational details against current approved company documentation and charts before use.

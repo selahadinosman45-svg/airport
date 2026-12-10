@@ -284,7 +284,6 @@ function airport(x){
       ${x.group==='Domestic Briefing'?'':`<div class="w"><h4>Routes</h4><div class="legend"><span style="--c:var(--in)"><a href="#" data-go="in" style="color:inherit">${x.inb.length} ${x.code}-ADD</a></span><span style="--c:var(--out)"><a href="#" data-go="out" style="color:inherit">${x.out.length} ADD-${x.code}</a></span></div></div>`}
       <div class="w span"><h4>Operational procedures</h4><div class="action-row"><button class="action-btn" data-proc="sid">View SIDs / departures ↗</button><button class="action-btn" data-proc="escape">View escape routes ↗</button></div></div></div>
       ${x.group==='Domestic Briefing'?domesticBriefingPanel(x):(Object.keys(i).length?`<div class="sec"><i style="background:var(--muted)"></i>Airport data</div><div class="w"><div class="kv">${Object.entries(i).filter(([k])=>k!=='RW').map(([k,a])=>`<div><span>${k}</span><b>${a}</b></div>`).join('')}</div></div>`:'')}
-      ${x.sourceDoc?`<div class="sec"><i style="background:var(--muted)"></i>Updated source briefing</div><div class="w"><a class="action-btn" href="${safe(x.sourceDoc)}" target="_blank" rel="noopener">Open ${safe(x.code)} airport source ↗</a>${x.sourceDocArshi?` <a class="action-btn" href="${safe(x.sourceDocArshi)}" target="_blank" rel="noopener">Open MAA ARSHI briefing ↗</a>`:''}</div>`:''}
       ${x.notes.trim()?`<div class="sec"><i style="background:var(--muted)"></i>Notes</div><div class="w doc">${x.notes}</div>`:''}
       `;
       bindWx(tb);clk();if(x.icao==='HAAB')updateClearanceDelivery();
