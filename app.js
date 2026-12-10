@@ -290,6 +290,19 @@ function procedureModal(x,kind){
 function crewReferenceMarkup(raw,group){
   const root=document.createElement('div');root.innerHTML=raw||'';
   const body=root.querySelector('.briefing-document-body')||root;
+  // Remove only the stray standalone November 2026 737 Bulletin preview card.
+  // Keep the 737 MAX and 737NG bulletin accordions and all other reference content.
+  [...body.querySelectorAll('h1,h2,h3,h4')].forEach(heading=>{
+    const title=heading.textContent.replace(/[📖\s·•]+/gu,' ').trim().replace(/\s+/g,' ').toUpperCase();
+    if(title!=='737 BULLETIN NOV 2026' && title!=='737 BULLETIN NOVEMBER 2026')return;
+    let node=heading;
+    while(node){
+      const next=node.nextElementSibling;
+      node.remove();
+      if(!next || /^H[1-4]$/.test(next.tagName))break;
+      node=next;
+    }
+  });
   const nodes=[...body.children];
   const memory=group==='737 NNC Memory Items';
   const isHeading=n=>{

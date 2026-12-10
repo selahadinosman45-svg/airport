@@ -55,7 +55,7 @@ The homepage displays Addis Clearance Delivery frequency 123.7 MHz and calculate
 - Missing archive route tabs for ADD–GGR, ADD–HGA, ADD–MQX and MQX–ADD are included from the supplied archive text.
 - General airport cautions and local operating notes that are not route sequences remain in the Overview Notes area. Duplicate airport title/header lines and overview fields already shown elsewhere are removed.
 - The 59 archive airport codes, including the separate MAA ARSHI briefing, are integrated. NSI and airports not represented in Archive.zip retain their existing records.
-- The separate FCOM Bulletins category and appended bulletin preview have been removed from the application.
+- The standalone “737 Bulletin · NOV 2026” preview card appended beneath the 737 reference accordions is removed; the 737 MAX and 737NG bulletin sections and their accordion content are retained.
 
 
 ## Briefing layout refinement
