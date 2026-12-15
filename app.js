@@ -154,32 +154,78 @@ function domesticSection(raw,kind){
 }
 function domesticBriefingPanel(x){
   const sourceTable=window.DOMESTIC_TABLES?.[x.icao];
-  let table='';
-  if(sourceTable){
-    const tpl=document.createElement('template');tpl.innerHTML=sourceTable;
-    tpl.content.querySelectorAll('table').forEach(t=>{t.setAttribute('aria-label',`${x.icao} domestic airport information`);t.classList.add('domestic-table')});
-    tpl.content.querySelectorAll('tr').forEach((tr,ri)=>{
-      tr.classList.add('domestic-data-row');
-      [...tr.cells].forEach((cell,ci)=>{
-        const raw=(cell.textContent||'').replace(/\s+/g,' ').trim();
-        if(!raw)return;
-        let label='',value=raw;
-        const slash=raw.match(/^([^/]{2,42}?)\s*\/\s*(.+)$/);
-        const colon=raw.match(/^([^:]{2,42}):\s*(.+)$/);
-        const m=slash||colon;
-        if(m){label=m[1].trim();value=m[2].trim()}
-        cell.textContent='';cell.classList.add('domestic-data-cell');if(raw.length>95)cell.classList.add('domestic-wide');
-        if(label){const l=document.createElement('span');l.className='domestic-cell-label';l.textContent=label;cell.appendChild(l)}
-        const v=document.createElement('span');v.className='domestic-cell-value';v.textContent=value;cell.appendChild(v);
-      });
-    });
-    table=tpl.innerHTML;
-  }
-  return `<div class="sec"><i style="background:var(--muted)"></i>Domestic airport information · source tables</div>
+  const tpl=document.createElement('template');
+  if(sourceTable)tpl.innerHTML=sourceTable;
+  const rows=[...tpl.content.querySelectorAll('tr')].map(tr=>[...tr.cells].map(cell=>(cell.textContent||'').replace(/\s+/g,' ').trim()));
+  const get=(row,col)=>rows[row]?.[col]||'';
+  const field=(raw)=>{
+    const s=String(raw||'').trim();
+    if(!s)return {label:'',value:''};
+    const m=s.match(/^([^/:]{2,40}?)\s*\/\s*(.+)$/)||s.match(/^([^:]{2,40}?):\s*(.+)$/);
+    return m?{label:m[1].trim(),value:m[2].trim()}:{label:'',value:s};
+  };
+  const card=(label,value,cls='')=>value?`<div class="domestic-info-cell ${cls}"><span class="domestic-info-label">${escHTML(label||'DETAILS')}</span><div class="domestic-info-value">${escHTML(value)}</div></div>`:'';
+  const dim=field(get(0,0)).value||field(get(1,0)).value;
+  const runwayRows=rows.slice(0,2).map((r)=>{
+    const track=r[1]||'';
+    const runwayMatch=track.match(/^\s*([0-9]{1,2}[LRC]?)\s*(?:[-–/]\s*|$)/i);
+    const runway=runwayMatch?runwayMatch[1]:'';
+    const mda=[r[3],r[4],r[5]].filter(Boolean).join(' · ');
+    const profile=r[2]||'';
+    if(!track&&!profile&&!mda)return '';
+    return `<div class="domestic-runway-row">
+      <div class="domestic-runway-designator"><span>RUNWAY</span><strong>${escHTML(track||runway||'—')}</strong></div>
+      <div class="domestic-runway-profile"><span>DEPARTURE / ENGINE-OUT PROFILE</span><div>${escHTML(profile||'—')}</div></div>
+      <div class="domestic-runway-minima"><span>${escHTML(r[3]||'APPROACH MINIMA')}</span><div>${escHTML([r[4],r[5]].filter(Boolean).join(' · ')||'—')}</div></div>
+    </div>`;
+  }).join('');
+  const overviewRaw=(rows[2]||[]).filter(Boolean);
+  const overview=overviewRaw.map(raw=>{const f=field(raw);return card(f.label||'AIRPORT REFERENCE',f.value)}).join('');
+  const overviewFields=overviewRaw.map(field);
+  const metricsRaw=(rows[3]||[]).filter(Boolean).map(field).filter(f=>!overviewFields.some(o=>o.label===f.label&&o.value===f.value));
+  const metrics=[...new Map(metricsRaw.map((f,i)=>[`${f.label||'REFERENCE'}|${f.value}`,f])).values()].map(f=>card(f.label||'REFERENCE DATA',f.value)).join('');
+  const routes=(rows[4]||[]).filter(Boolean).map((raw,i)=>{
+    const m=raw.match(/^((?:[A-Z0-9]{2,4}\s*[–-]\s*[A-Z0-9]{2,4})(?:\s*\/\s*(?:[A-Z0-9]{2,4}\s*[–-]\s*[A-Z0-9]{2,4}))*)\s*:\s*/i);
+    const label=m?m[1]:`ROUTE REFERENCE ${i+1}`;
+    const value=m?raw.slice(m[0].length).trim():raw;
+    return `<div class="domestic-route-cell"><span class="domestic-info-label">${escHTML(label)}</span><div class="domestic-info-value">${escHTML(value)}</div></div>`;
+  }).join('');
+  const fixEtp=(rows[5]||[]).filter(Boolean).map(raw=>{const f=field(raw);return card(f.label||'REFERENCE',f.value)}).join('');
+  const escapeFire=(rows[6]||[]).filter(Boolean).map(raw=>{const f=field(raw);return card(f.label||'OPERATIONAL REFERENCE',f.value)}).join('');
+  const noteRows=rows.slice(7).filter(r=>r.some(Boolean));
+  const notes=[];const supplemental=[];
+  noteRows.forEach((r,idx)=>{
+    const nonempty=r.filter(Boolean);
+    if(!nonempty.length)return;
+    if(/^notes?\s*:/i.test(nonempty[0]))notes.push(nonempty.join(' · ').replace(/^notes?\s*:\s*/i,''));
+    else if(idx===0&&nonempty.length===1&&/^notes?\s*$/i.test(nonempty[0]))return;
+    else supplemental.push(r);
+  });
+  const noteMarkup=notes.length?`<section class="domestic-bottom-block"><h4>NOTES / AIRPORT CAUTIONS</h4><div class="domestic-note-value">${notes.map(escHTML).join('<div class="domestic-note-divider"></div>')}</div></section>`:'';
+  const extraMarkup=supplemental.length?`<section class="domestic-bottom-block"><h4>ADDITIONAL SOURCE DETAILS</h4><div class="domestic-extra-grid">${supplemental.map((r)=>{
+    if(r.length===2)return `<div class="domestic-extra-row"><strong>${escHTML(r[0]||'DETAIL')}</strong><span>${escHTML(r[1]||'—')}</span></div>`;
+    return `<div class="domestic-extra-row"><strong>${escHTML(r[0]||'DETAIL')}</strong><span>${escHTML(r.slice(1).filter(Boolean).join(' · ')||'—')}</span></div>`;
+  }).join('')}</div></section>`:'';
+  const scanPath=`domestic-pages/${encodeURIComponent(x.icao)}.jpg`;
+  const diagramPath=`domestic-pages/diagrams/${encodeURIComponent(x.icao)}-runway.jpg`;
+  const domesticName=String(x.subtitle||'').replace(new RegExp('^'+String(x.icao||'')+'\\s*','i'),'').split(/\s\/\sDomestic briefing/i)[0].trim();
+  return `<div class="sec domestic-section-heading"><i style="background:var(--muted)"></i>Domestic airport briefing</div>
   <a class="w domestic-weather-link" href="https://masayaoutstations.ethiopianairlines.com/Pilot" target="_blank" rel="noopener noreferrer"><span class="domestic-weather-icon" aria-hidden="true">↗</span><span><strong>Domestic Outstations Weather</strong><small>Open Ethiopian Airlines Masaya Outstations Pilot portal for domestic weather information</small></span><span class="domestic-weather-open">OPEN PORTAL</span></a>
-  <div class="domestic-document"><div class="domestic-document-head"><div><div class="sm">AIRPORT INFORMATION · 09 SEP 2024</div><h3>${escHTML(x.subtitle||x.code)} · ${escHTML(x.icao)}</h3></div><span class="source-date">${sourceTable?'SOURCE TABLE':'TABLE NOT AVAILABLE'}</span></div>
-  ${table||'<div class="domestic-document-missing">No matching airport table was found in the supplied Airport Information document. No data has been reconstructed or guessed.</div>'}
-  <p class="sm domestic-warning">Source: Airport Information, 09 September 2024. Historical reference only. Verify runway, minima, routes, escape procedures and all operational details against current approved charts and company documentation.</p></div>`;
+  <article class="domestic-sheet" aria-label="${escHTML(x.icao)} domestic airport briefing">
+    <header class="domestic-sheet-title"><div class="domestic-sheet-kicker">AIRPORT INFORMATION · 09 SEP 2024</div><h3>${escHTML(domesticName||x.code)} <span>· ${escHTML(x.code||'')} · ${escHTML(x.icao)}</span></h3></header>
+    <section class="domestic-sheet-section domestic-runways"><div class="domestic-sheet-section-title">RUNWAY &amp; APPROACH INFORMATION</div>
+      ${dim?`<div class="domestic-runway-dimensions"><strong>RWY DIMENSIONS</strong><span>${escHTML(dim)}</span></div>`:''}
+      <div class="domestic-runway-list">${runwayRows||'<div class="domestic-empty">Runway details are not present in the supplied source table.</div>'}</div>
+    </section>
+    <section class="domestic-overview-layout"><div class="domestic-reference-grid">${overview||'<div class="domestic-empty">MSA, frequency and MAP data are not present in the supplied source table.</div>'}</div><figure class="domestic-diagram"><figcaption>RUNWAY DIAGRAM</figcaption><img src="${diagramPath}" alt="${escHTML(x.code||x.icao)} runway diagram" loading="lazy"></figure></section>
+    ${metrics?`<section class="domestic-metrics-grid">${metrics}</section>`:''}
+    ${routes?`<section class="domestic-sheet-section"><div class="domestic-sheet-section-title">ROUTES &amp; DEPARTURE PROCEDURES</div><div class="domestic-routes-grid">${routes}</div></section>`:''}
+    ${fixEtp?`<section class="domestic-fix-grid">${fixEtp}</section>`:''}
+    ${escapeFire?`<section class="domestic-escape-grid">${escapeFire}</section>`:''}
+    ${noteMarkup}${extraMarkup}
+    <details class="domestic-original-sheet"><summary>View original airport information sheet and runway diagram</summary><img src="${scanPath}" alt="Original ${escHTML(x.icao)} airport information sheet" loading="lazy"></details>
+    <p class="domestic-warning">Source: Airport Information, 09 September 2024. Historical reference only. Verify runway, minima, routes, escape procedures and all operational details against current approved charts and company documentation.</p>
+  </article>`;
 }
 const ADDIS_SIDS={
 KONET:'07R – EKBOB 1A\n25L – EKBOB 1B OR AMUDO 1B',
@@ -270,19 +316,20 @@ function fcomMarkup(){
   return wrap;
 }
 /* airport */
+const routeDisplayCode=x=>x.code||x.icao||'AIRPORT';
 function steps(x,k,list){
   let out='';list.forEach((s,si)=>{
     const g=`${x.id}|${k}|${si}`,t=document.createElement('div');t.innerHTML=s.h;let n=0,cards='';
     [...t.children].forEach(c=>{
-      if(c.tagName==='UL')[...c.children].forEach(li=>{n++;const key=g+'|'+n;cards+=`<div class="step ${k} ${chk[key]?'done':''}" data-g="${g}" data-k="${key}"><button class="ck" aria-label="Done">✓</button><div class="sb"><div class="lab"><span class="chip ${k}">${k==='out'?`ADD-${x.icao}`:`${x.icao}-ADD`}</span>${String(n).padStart(2,'0')}</div>${li.innerHTML}</div></div>`});
+      if(c.tagName==='UL')[...c.children].forEach(li=>{n++;const key=g+'|'+n;cards+=`<div class="step ${k} ${chk[key]?'done':''}" data-g="${g}" data-k="${key}"><button class="ck" aria-label="Done">✓</button><div class="sb"><div class="lab"><span class="chip ${k}">${k==='out'?`ADD-${routeDisplayCode(x)}`:`${routeDisplayCode(x)}-ADD`}</span>${String(n).padStart(2,'0')}</div>${li.innerHTML}</div></div>`});
       else if(c.textContent.trim()||c.querySelector('img,a'))cards+=`<div class="w doc" style="margin-bottom:10px">${c.outerHTML}</div>`});
     out+=`<div class="sec ${k}" data-g="${g}"><i></i>${s.t||'Route'}<b></b></div>${cards}`});
-  return out||`<p class="empty">No ${k==='out'?`ADD-${x.icao}`:`${x.icao}-ADD`} routes in this briefing.</p>`}
+  return out||`<p class="empty">No ${k==='out'?`ADD-${routeDisplayCode(x)}`:`${routeDisplayCode(x)}-ADD`} routes in this briefing.</p>`}
 function sync(root){const gs={};root.querySelectorAll('.step').forEach(e=>{(gs[e.dataset.g]=gs[e.dataset.g]||[]).push(e);e.classList.remove('next')});
   Object.entries(gs).forEach(([g,a])=>{const f=a.find(e=>!e.classList.contains('done'));if(f)f.classList.add('next');const s=root.querySelector(`.sec[data-g="${g}"] b`);if(s)s.textContent=a.filter(e=>e.classList.contains('done')).length+' / '+a.length})}
 function airport(x){
   const i=x.info||{},v=k=>(i[k]||'').trim(),ap=!!x.icao,rw=Array.isArray(x.runwayEnds)?x.runwayEnds:[];
-  const tabs=[['ov','Overview'],...(x.out&&x.out.length?[[ 'out',`ADD-${x.icao}`,x.out.length]]:[]),...(x.inb&&x.inb.length?[[ 'in',`${x.icao}-ADD`,x.inb.length]]:[])];
+  const tabs=[['ov','Overview'],...(x.out&&x.out.length?[[ 'out',`ADD-${routeDisplayCode(x)}`,x.out.length]]:[]),...(x.inb&&x.inb.length?[[ 'in',`${routeDisplayCode(x)}-ADD`,x.inb.length]]:[])];
   view.innerHTML=`<div class="col"><div class="bar"><a class="ib" href="#" aria-label="Back">‹</a><div>${ap?`<button class="ib pin ${pins.includes(x.id)?'on':''}" aria-label="Pin">★</button>`:''}</div></div>
   <h1 class="t">${x.flag||''}${x.id==='fcom-bulletins'?'📖 ':''}${x.code||''}<br>Briefing</h1><p class="sub">${x.subtitle||''} <span class="chip" style="background:var(--text);color:var(--bg)">${utcLbl(x.tz)}</span>${x.status?` · <span class="chip">${x.status}</span>`:''}</p>
   ${ap?`<div class="tabs">${tabs.map(t=>`<button data-t="${t[0]}" class="${tab===t[0]?'on':''}">${t[1]}${t[2]?`<i class="${t[0]}">${t[2]}</i>`:''}</button>`).join('')}<span class="d">${new Date().toUTCString().slice(0,11)}</span></div>`:''}<div id="tb"></div></div>`;
@@ -299,7 +346,7 @@ function airport(x){
       ${x.group==='Domestic Briefing'?'':`<div class="w"><h4>Airport</h4><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><span class="chip" style="background:var(--text);color:var(--bg)">CAT ${x.cat||'—'}</span>${v('TL')?`<span class="chip">TL ${v('TL')}</span>`:''}${v('ELEV')?`<span class="chip">ELEV ${v('ELEV')}</span>`:''}</div><div class="sm" style="margin-top:8px">${x.icao}${v('OPS')?' · '+v('OPS'):''}</div></div>`}
       ${rw.length?`<div class="w" id="xw"><h4>Wind components<select>${rw.map(r=>`<option value="${r}">RWY ${r}</option>`).join('')}</select></h4><div class="big" id="xw1">—</div><div class="sm" id="xw2">Waiting for weather…</div></div>`:''}
       ${rt.length?`<div class="w" style="background:var(--gout)"><h4>↗ Addis departure · exit point</h4><div class="route">${rt.map(k=>`<div><small>${k}</small><span ${k==='EXIT'?'style="font-size:22px"':''}>${v(k)}</span></div>`).join('<span class="a">→</span>')}</div></div>`:''}
-      ${x.group==='Domestic Briefing'?'':`<div class="w"><h4>Routes</h4><div class="legend"><span style="--c:var(--out)"><a href="#" data-go="out" style="color:inherit">${x.out.length} ADD-${x.icao}</a></span><span style="--c:var(--in)"><a href="#" data-go="in" style="color:inherit">${x.inb.length} ${x.icao}-ADD</a></span></div></div>`}
+      ${x.group==='Domestic Briefing'?'':`<div class="w"><h4>Routes</h4><div class="legend"><span style="--c:var(--out)"><a href="#" data-go="out" style="color:inherit">${x.out.length} ADD-${routeDisplayCode(x)}</a></span><span style="--c:var(--in)"><a href="#" data-go="in" style="color:inherit">${x.inb.length} ${routeDisplayCode(x)}-ADD</a></span></div></div>`}
       <div class="w span"><h4>Operational procedures</h4><div class="action-row"><button class="action-btn" data-proc="sid">View SIDs / departures ↗</button><button class="action-btn" data-proc="escape">View escape routes ↗</button></div></div></div>
       ${x.group==='Domestic Briefing'?domesticBriefingPanel(x):(Object.keys(i).length?`<div class="sec"><i style="background:var(--muted)"></i>Airport data</div><div class="w"><div class="kv">${Object.entries(i).filter(([k])=>k!=='RW').map(([k,a])=>`<div><span>${k}</span><b>${a}</b></div>`).join('')}</div></div>`:'')}
       ${x.notes.trim()?`<div class="sec"><i style="background:var(--muted)"></i>Notes</div><div class="w doc">${x.notes}</div>`:''}

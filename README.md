@@ -55,3 +55,10 @@ The 737 FCOM Bulletin summary is available as a separate expandable crew-referen
 ## iPhone Apple Notes update intake
 
 An optional repository-dispatch workflow can receive a snapshot from an iPhone Shortcut and save it for review in `pending-airport-note-updates/`. It never removes or directly overwrites live airport briefing records. See [`docs/IPHONE-APPLE-NOTES-SYNC.md`](docs/IPHONE-APPLE-NOTES-SYNC.md) for setup. The iPhone Shortcut and two 06:00 / 18:00 Addis-time automations must be created by the user on the device; this repository cannot install them remotely.
+
+## Route labels and domestic briefing layout (v17)
+
+- Route tabs, route counters, step labels and empty-state labels use the airport's three-letter briefing code (`code`) rather than the four-letter ICAO station identifier (`icao`). ICAO identifiers remain in use for METAR/TAF station lookups. The supplied inbound (`inb`) and outbound (`out`) route records are not swapped or rewritten by the display layer.
+- Domestic airport information is presented in a responsive source-sheet-style layout: runway and approach minima, MSA/frequencies/MAP/runway information, elevation and transition data, route procedures, FIX/ETP PNR, depressurization escape route/fire data, notes and any additional source rows.
+- The matching supplied runway diagram is displayed in the briefing, with the original airport information page available in an expandable source reference. The 26 source scans and 26 diagram crops are included in the offline asset cache.
+- The service-worker cache is version 17.
