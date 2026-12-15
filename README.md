@@ -62,3 +62,11 @@ An optional repository-dispatch workflow can receive a snapshot from an iPhone S
 - Domestic airport information is presented in a responsive source-sheet-style layout: runway and approach minima, MSA/frequencies/MAP/runway information, elevation and transition data, route procedures, FIX/ETP PNR, depressurization escape route/fire data, notes and any additional source rows.
 - The matching supplied runway diagram is displayed in the briefing, with the original airport information page available in an expandable source reference. The 26 source scans and 26 diagram crops are included in the offline asset cache.
 - The service-worker cache is version 17.
+
+
+## Latest archive briefing integration
+
+- The supplied latest airport archive PDFs are integrated for every matching airport record. Direction-specific ADD outbound and airport-to-ADD inbound procedures are placed in their respective tabs; numbered and named alternatives (for example RTE 1 / RTE 2, ARSHI / TORBA, and via-route options) remain separate expandable route groups.
+- Airport overview notes and clear airport-data fields are shown in the Overview tab. Other airport-pair route references are retained as separate expandable references. Previous saved notes are preserved in a collapsed legacy section where an archive update exists.
+- Domestic airport pages now show a Google Maps satellite-view embed and a direct open-in-Maps link instead of a generated runway-diagram image that may not load. Satellite imagery is a visual reference only and is not an approved airport diagram or substitute for current operational charts. The original supplied airport information sheet remains available in its expandable section.
+- The map requires an internet connection.

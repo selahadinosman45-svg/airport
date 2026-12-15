@@ -4,7 +4,7 @@ const AP=D.filter(x=>x.icao);
 const ld=(k,f)=>{try{return JSON.parse(localStorage[k])}catch(e){return f}},sv=(k,v)=>{try{localStorage[k]=JSON.stringify(v)}catch(e){}};
 let pins=ld('pins',[]),recent=ld('recent',[]),chk=ld('chk',{}),tab='ov',onWx=null;
 const plain=v=>{if(v==null)return '';if(typeof v==='string'){const el=document.createElement('div');el.innerHTML=v;return (el.textContent||el.innerText||v).replace(/\s+/g,' ')}if(Array.isArray(v))return v.map(plain).join(' ');if(typeof v==='object')return Object.entries(v).map(([k,val])=>k+' '+plain(val)).join(' ');return String(v)};
-D.forEach(x=>x.text=plain([x.code,x.icao,x.subtitle,x.info,x.html,x.notes,x.sids,x.escape,x.domesticSource,x.inb,x.out,x.exit,x.dep]).toLowerCase());
+D.forEach(x=>x.text=plain([x.code,x.icao,x.subtitle,x.info,x.html,x.notes,x.sids,x.escape,x.domesticSource,x.inb,x.out,x.exit,x.dep,x.archiveUpdate]).toLowerCase());
 /* Build category counts from the supplied FOM category reference sheet, not only airport records. */
 const categorySheet=D.find(x=>x.id==='categories'||x.code==='Categories');
 const categoryMap={},categoryNames={A:{},B:{},C:{}};
@@ -207,8 +207,12 @@ function domesticBriefingPanel(x){
     return `<div class="domestic-extra-row"><strong>${escHTML(r[0]||'DETAIL')}</strong><span>${escHTML(r.slice(1).filter(Boolean).join(' · ')||'—')}</span></div>`;
   }).join('')}</div></section>`:'';
   const scanPath=`domestic-pages/${encodeURIComponent(x.icao)}.jpg`;
-  const diagramPath=`domestic-pages/diagrams/${encodeURIComponent(x.icao)}-runway.jpg`;
   const domesticName=String(x.subtitle||'').replace(new RegExp('^'+String(x.icao||'')+'\\s*','i'),'').split(/\s\/\sDomestic briefing/i)[0].trim();
+  const mapQuery=[domesticName,x.code,x.icao,'airport'].filter(Boolean).join(' ');
+  const mapCoords={HUEN:[0.04,32.44],HCGR:[8.48,48.57],HCMH:[9.52,44.09],HAJJ:[9.3319,42.9118],HADR:[9.6235,41.8550],HABD:[11.6081,37.3216],HAGN:[12.5199,37.4340],HALL:[11.9750,38.9810],HASR:[14.0757,38.2736],HAMK:[13.4674,39.5335],HAAX:[14.1468,38.7728],HALA:[7.1006,38.3965],HAJM:[7.6661,36.8166],HAAM:[6.0394,37.5905],HASM:[11.7875,40.9915],HADC:[11.1098,39.7259],HASO:[10.0185,34.5863],HANK:[9.0300,36.3590],HAGM:[8.1288,34.5631],HADD:[8.5540,34.8580],HAGB:[7.1180,40.0458],HABC:[5.7497,36.5602],HAGO:[5.9351,43.5786],HAKD:[6.7326,44.2413],HCMF:[11.2753,49.1414]};
+  const center=Number.isFinite(Number(x.lat))&&Number.isFinite(Number(x.lon))?[Number(x.lat),Number(x.lon)]:mapCoords[x.icao];
+  const mapHref=center?`https://www.google.com/maps/@?api=1&map_action=map&center=${encodeURIComponent(center[0]+','+center[1])}&zoom=16&basemap=satellite`:`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`;
+  const mapEmbed=center?`https://maps.google.com/maps?q=${encodeURIComponent(center[0]+','+center[1])}&t=k&z=16&output=embed`:`https://maps.google.com/maps?q=${encodeURIComponent(mapQuery)}&t=k&z=15&output=embed`;
   return `<div class="sec domestic-section-heading"><i style="background:var(--muted)"></i>Domestic airport briefing</div>
   <a class="w domestic-weather-link" href="https://masayaoutstations.ethiopianairlines.com/Pilot" target="_blank" rel="noopener noreferrer"><span class="domestic-weather-icon" aria-hidden="true">↗</span><span><strong>Domestic Outstations Weather</strong><small>Open Ethiopian Airlines Masaya Outstations Pilot portal for domestic weather information</small></span><span class="domestic-weather-open">OPEN PORTAL</span></a>
   <article class="domestic-sheet" aria-label="${escHTML(x.icao)} domestic airport briefing">
@@ -217,7 +221,7 @@ function domesticBriefingPanel(x){
       ${dim?`<div class="domestic-runway-dimensions"><strong>RWY DIMENSIONS</strong><span>${escHTML(dim)}</span></div>`:''}
       <div class="domestic-runway-list">${runwayRows||'<div class="domestic-empty">Runway details are not present in the supplied source table.</div>'}</div>
     </section>
-    <section class="domestic-overview-layout"><div class="domestic-reference-grid">${overview||'<div class="domestic-empty">MSA, frequency and MAP data are not present in the supplied source table.</div>'}</div><figure class="domestic-diagram"><figcaption>RUNWAY DIAGRAM</figcaption><img src="${diagramPath}" alt="${escHTML(x.code||x.icao)} runway diagram" loading="lazy"></figure></section>
+    <section class="domestic-overview-layout"><div class="domestic-reference-grid">${overview||'<div class="domestic-empty">MSA, frequency and MAP data are not present in the supplied source table.</div>'}</div><figure class="domestic-map-card"><figcaption>SATELLITE VIEW · GOOGLE MAPS</figcaption><iframe class="domestic-map-frame" title="${escHTML(domesticName||x.code)} airport satellite view" src="${mapEmbed}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><a class="domestic-map-open" href="${mapHref}" target="_blank" rel="noopener noreferrer">Open airport satellite view in Google Maps ↗</a><p class="domestic-map-note">Online map reference only. This is not an aerodrome chart or approved operational runway diagram.</p></figure></section>
     ${metrics?`<section class="domestic-metrics-grid">${metrics}</section>`:''}
     ${routes?`<section class="domestic-sheet-section"><div class="domestic-sheet-section-title">ROUTES &amp; DEPARTURE PROCEDURES</div><div class="domestic-routes-grid">${routes}</div></section>`:''}
     ${fixEtp?`<section class="domestic-fix-grid">${fixEtp}</section>`:''}
@@ -315,6 +319,18 @@ function fcomMarkup(){
   wrap.appendChild(content);
   return wrap;
 }
+/* Archive briefings: source text is grouped into readable sections; route groups remain in their direction tabs. */
+function archiveBriefingMarkup(x){
+  const u=x.archiveUpdate;if(!u)return '';
+  const sections=(u.sections||[]).map(g=>`<section class="archive-briefing-section"><h4>${safe(g.title||'Briefing notes')}</h4><div class="archive-briefing-lines">${(g.lines||[]).map(line=>`<p>${safe(line)}</p>`).join('')}</div></section>`).join('');
+  const extras=(u.otherRoutes||[]).map(g=>`<details class="archive-extra-route"><summary>${safe(g.title||'Additional route reference')}</summary><div>${(g.lines||[]).map(line=>`<p>${safe(line)}</p>`).join('')}</div></details>`).join('');
+  const info=Object.keys(u.info||{}).length?`<p class="archive-briefing-source-note">Airport data fields from the latest supplied briefing are shown in the Airport data panel above.</p>`:'';
+  return `<div class="sec"><i style="background:var(--muted)"></i>Latest archive briefing</div><div class="w archive-briefing">${info}${sections||'<p class="sm">No additional airport overview notes in the supplied archive.</p>'}${extras?`<div class="archive-extra-heading">Additional route references</div>${extras}`:''}</div>`;
+}
+function legacyNotesMarkup(x){
+  if(!x.notes||!x.notes.trim())return '';
+  return `<details class="archive-legacy-notes"><summary>Previous saved notes · older source</summary><div class="w doc">${x.notes}</div></details>`;
+}
 /* airport */
 const routeDisplayCode=x=>x.code||x.icao||'AIRPORT';
 function steps(x,k,list){
@@ -348,8 +364,9 @@ function airport(x){
       ${rt.length?`<div class="w" style="background:var(--gout)"><h4>↗ Addis departure · exit point</h4><div class="route">${rt.map(k=>`<div><small>${k}</small><span ${k==='EXIT'?'style="font-size:22px"':''}>${v(k)}</span></div>`).join('<span class="a">→</span>')}</div></div>`:''}
       ${x.group==='Domestic Briefing'?'':`<div class="w"><h4>Routes</h4><div class="legend"><span style="--c:var(--out)"><a href="#" data-go="out" style="color:inherit">${x.out.length} ADD-${routeDisplayCode(x)}</a></span><span style="--c:var(--in)"><a href="#" data-go="in" style="color:inherit">${x.inb.length} ${routeDisplayCode(x)}-ADD</a></span></div></div>`}
       <div class="w span"><h4>Operational procedures</h4><div class="action-row"><button class="action-btn" data-proc="sid">View SIDs / departures ↗</button><button class="action-btn" data-proc="escape">View escape routes ↗</button></div></div></div>
-      ${x.group==='Domestic Briefing'?domesticBriefingPanel(x):(Object.keys(i).length?`<div class="sec"><i style="background:var(--muted)"></i>Airport data</div><div class="w"><div class="kv">${Object.entries(i).filter(([k])=>k!=='RW').map(([k,a])=>`<div><span>${k}</span><b>${a}</b></div>`).join('')}</div></div>`:'')}
-      ${x.notes.trim()?`<div class="sec"><i style="background:var(--muted)"></i>Notes</div><div class="w doc">${x.notes}</div>`:''}
+      ${x.group==='Domestic Briefing'?domesticBriefingPanel(x):(Object.keys(i).length?`<div class="sec"><i style="background:var(--muted)"></i>Airport data</div><div class="w"><div class="kv">${Object.entries(i).filter(([k])=>k!=='RW').map(([k,a])=>`<div><span>${safe(k)}</span><b>${safe(a)}</b></div>`).join('')}</div></div>`:'')}
+      ${x.archiveUpdate?archiveBriefingMarkup(x):(x.notes&&x.notes.trim()?`<div class="sec"><i style="background:var(--muted)"></i>Notes</div><div class="w doc">${x.notes}</div>`:'')}
+      ${x.archiveUpdate?legacyNotesMarkup(x):''}
       `;
       bindWx(tb);clk();if(x.icao==='HAAB')updateClearanceDelivery();
       tb.querySelectorAll('[data-proc]').forEach(b=>b.onclick=()=>procedureModal(x,b.dataset.proc));

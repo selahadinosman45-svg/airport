@@ -311,3 +311,26 @@ select{font:inherit;background:rgba(127,135,148,.14);color:var(--text);border:0;
 .domestic-diagram figcaption{font-size:9px;font-weight:850;letter-spacing:.1em;color:var(--muted);}
 .domestic-diagram img{display:block;width:100%;height:100%;min-height:170px;max-height:300px;object-fit:contain;border-radius:8px;background:#fff;}
 @media(max-width:760px){.domestic-overview-layout{grid-template-columns:1fr;}.domestic-diagram img{max-height:260px;}}
+
+
+/* Latest supplied archive content */
+.archive-briefing{padding:14px 16px;display:grid;gap:12px}
+.archive-briefing-section{padding:0 0 11px;border-bottom:1px solid var(--line);min-width:0}
+.archive-briefing-section:last-child{border-bottom:0;padding-bottom:0}
+.archive-briefing-section h4{margin:0 0 8px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.archive-briefing-lines{display:grid;gap:7px}
+.archive-briefing-lines p,.archive-extra-route p{margin:0;font-size:13px;line-height:1.6;overflow-wrap:anywhere;white-space:pre-wrap}
+.archive-briefing-source-note{margin:0;color:var(--muted);font-size:11px;line-height:1.5}
+.archive-extra-heading{margin:2px 0 -5px;font-size:11px;font-weight:850;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.archive-extra-route{border:1px solid var(--line);border-radius:12px;background:var(--bg);overflow:hidden}
+.archive-extra-route summary{padding:11px 12px;font-weight:750;font-size:12px;cursor:pointer}
+.archive-extra-route>div{padding:0 12px 12px;display:grid;gap:7px}
+.archive-legacy-notes{margin:12px 0;border:1px solid var(--line);border-radius:12px;background:var(--bg);overflow:hidden}
+.archive-legacy-notes summary{padding:11px 13px;font-size:11px;font-weight:750;color:var(--muted);cursor:pointer}
+.archive-legacy-notes .w{border-radius:0;box-shadow:none}
+.domestic-map-card{display:flex;flex-direction:column;gap:8px;margin:0;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--bg);min-width:0;overflow:hidden}
+.domestic-map-card figcaption{font-size:10px;font-weight:850;letter-spacing:.12em;color:var(--muted)}
+.domestic-map-frame{width:100%;height:250px;border:0;border-radius:10px;background:var(--card);display:block}
+.domestic-map-open{align-self:flex-start;padding:8px 12px;border-radius:999px;background:var(--card);color:var(--text);font-size:12px;font-weight:750;text-decoration:none;border:1px solid var(--line)}
+.domestic-map-note{margin:0;color:var(--muted);font-size:10px;line-height:1.45}
+@media(max-width:760px){.domestic-map-frame{height:260px}.archive-briefing{padding:12px}}
