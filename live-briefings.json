@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T00:24:48.441Z",
+  "generatedAt": "2027-01-01T07:21:44.420Z",
   "refreshIntervalMinutes": 15,
   "source": "NOAA Aviation Weather Center Data API",
   "sourceUrl": "https://aviationweather.gov/data/api/",
@@ -8,13 +8,13 @@
     "DBBB": {
       "icao": "DBBB",
       "metar": {
-        "raw": "METAR DBBB 010000Z 22008KT 9999 SCT011 29/27 Q1011 NOSIG",
-        "obsTime": 1798761600,
-        "reportTime": "2027-01-01T00:00:00.000Z",
-        "temperatureC": 29,
+        "raw": "METAR DBBB 010700Z 24006KT 9999 SCT010 28/27 Q1011 NOSIG",
+        "obsTime": 1798786800,
+        "reportTime": "2027-01-01T07:00:00.000Z",
+        "temperatureC": 28,
         "dewpointC": 27,
-        "windDirection": 220,
-        "windSpeedKt": 8,
+        "windDirection": 240,
+        "windSpeedKt": 6,
         "windGustKt": null,
         "visibilitySM": "6+",
         "altimeterHpa": 1011,
@@ -23,96 +23,91 @@
         "clouds": [
           {
             "cover": "SCT",
-            "base": 1100
+            "base": 1000
           }
         ]
       },
       "taf": {
-        "raw": "TAF DBBB 312300Z 0100/0206 21010KT 9999 FEW011 PROB30 0104/0109 VRB02KT 4000 BR",
-        "issueTime": "2026-12-31T23:00:00.000Z",
-        "validTimeFrom": 1798761600,
-        "validTimeTo": 1798869600
+        "raw": "TAF DBBB 010500Z 0106/0212 24010KT 9999 SCT012 PROB30 0106/0109 VRB02KT 4000 BR",
+        "issueTime": "2027-01-01T05:00:00.000Z",
+        "validTimeFrom": 1798783200,
+        "validTimeTo": 1798891200
       },
-      "fetchedAt": "2027-01-01T00:24:48.442Z",
+      "fetchedAt": "2027-01-01T07:21:44.421Z",
       "errors": []
     },
     "DGAA": {
       "icao": "DGAA",
       "metar": {
-        "raw": "METAR DGAA 010000Z 22007KT 9999 FEW012 28/26 Q1011 NOSIG",
-        "obsTime": 1798761600,
-        "reportTime": "2027-01-01T00:00:00.000Z",
-        "temperatureC": 28,
-        "dewpointC": 26,
-        "windDirection": 220,
-        "windSpeedKt": 7,
+        "raw": "METAR DGAA 010700Z 28004KT 3000 BR NSC 27/25 Q1010 BECMG 5000",
+        "obsTime": 1798786800,
+        "reportTime": "2027-01-01T07:00:00.000Z",
+        "temperatureC": 27,
+        "dewpointC": 25,
+        "windDirection": 280,
+        "windSpeedKt": 4,
         "windGustKt": null,
-        "visibilitySM": "6+",
-        "altimeterHpa": 1011,
-        "flightCategory": "VFR",
-        "weather": null,
-        "clouds": [
-          {
-            "cover": "FEW",
-            "base": 1200
-          }
-        ]
+        "visibilitySM": 1.86,
+        "altimeterHpa": 1010,
+        "flightCategory": "IFR",
+        "weather": "BR",
+        "clouds": []
       },
       "taf": {
-        "raw": "TAF DGAA 312300Z 0100/0206 19005KT 9999 BKN014 BECMG 0104/0106 26010KT 5000 BR NSC BECMG 0110/0112 17012KT HZ BECMG 0123/0201 9999 BKN015",
-        "issueTime": "2026-12-31T23:00:00.000Z",
-        "validTimeFrom": 1798761600,
-        "validTimeTo": 1798869600
+        "raw": "TAF DGAA 010500Z 0106/0212 28008KT 3000 BR FEW020 BECMG 0109/0111 20010KT 6000 NSW BECMG 0123/0201 27008KT 9999",
+        "issueTime": "2027-01-01T05:00:00.000Z",
+        "validTimeFrom": 1798783200,
+        "validTimeTo": 1798891200
       },
-      "fetchedAt": "2027-01-01T00:24:48.442Z",
+      "fetchedAt": "2027-01-01T07:21:44.421Z",
       "errors": []
     },
     "DIAP": {
       "icao": "DIAP",
       "metar": {
-        "raw": "METAR DIAP 010000Z 20003KT 9999 FEW013 28/27 Q1012 NOSIG",
-        "obsTime": 1798761600,
-        "reportTime": "2027-01-01T00:00:00.000Z",
-        "temperatureC": 28,
-        "dewpointC": 27,
-        "windDirection": 200,
-        "windSpeedKt": 3,
+        "raw": "METAR DIAP 010700Z 00000KT 8000 FEW011 26/26 Q1010 NOSIG",
+        "obsTime": 1798786800,
+        "reportTime": "2027-01-01T07:00:00.000Z",
+        "temperatureC": 26,
+        "dewpointC": 26,
+        "windDirection": 0,
+        "windSpeedKt": 0,
         "windGustKt": null,
-        "visibilitySM": "6+",
-        "altimeterHpa": 1012,
-        "flightCategory": "VFR",
+        "visibilitySM": 4.97,
+        "altimeterHpa": 1010,
+        "flightCategory": "MVFR",
         "weather": null,
         "clouds": [
           {
             "cover": "FEW",
-            "base": 1300
+            "base": 1100
           }
         ]
       },
       "taf": {
-        "raw": "TAF COR DIAP 312300Z 0100/0206 VRB03KT 9999 FEW011 TEMPO 0106/0109 3500 BR TEMPO 0115/0121 TS BKN012 FEW020CB PROB40 TEMPO 0120/0124 4000 TSRA BKN012 FEW020CB",
-        "issueTime": "2026-12-31T23:00:00.000Z",
-        "validTimeFrom": 1798761600,
-        "validTimeTo": 1798869600
+        "raw": "TAF DIAP 010500Z 0106/0212 24004KT 8000 FEW012 TEMPO 0106/0109 3500 BR TEMPO 0115/0121 TS BKN012 FEW020CB PROB40 TEMPO 0118/0122 4000 TSRA BKN012 FEW020CB BKN025",
+        "issueTime": "2027-01-01T05:00:00.000Z",
+        "validTimeFrom": 1798783200,
+        "validTimeTo": 1798891200
       },
-      "fetchedAt": "2027-01-01T00:24:48.442Z",
+      "fetchedAt": "2027-01-01T07:21:44.421Z",
       "errors": []
     },
     "DNAA": {
       "icao": "DNAA",
       "metar": {
-        "raw": "METAR DNAA 312000Z 21002KT 7000 NSC 28/14 Q1013 NOSIG",
-        "obsTime": 1798747200,
-        "reportTime": "2026-12-31T20:00:00.000Z",
-        "temperatureC": 28,
-        "dewpointC": 14,
-        "windDirection": 210,
-        "windSpeedKt": 2,
+        "raw": "METAR DNAA 010600Z 12005KT 5000 HZ NSC 20/13 Q1013 NOSIG",
+        "obsTime": 1798783200,
+        "reportTime": "2027-01-01T06:00:00.000Z",
+        "temperatureC": 20,
+        "dewpointC": 13,
+        "windDirection": 120,
+        "windSpeedKt": 5,
         "windGustKt": null,
-        "visibilitySM": 4.35,
+        "visibilitySM": 3.11,
         "altimeterHpa": 1013,
         "flightCategory": "MVFR",
-        "weather": null,
+        "weather": "HZ",
         "clouds": []
       },
       "taf": {
@@ -121,14 +116,14 @@
         "validTimeFrom": 1798740000,
         "validTimeTo": 1798848000
       },
-      "fetchedAt": "2027-01-01T00:24:48.442Z",
+      "fetchedAt": "2027-01-01T07:21:44.421Z",
       "errors": []
     },
     "DNEN": {
       "icao": "DNEN",
       "metar": null,
       "taf": null,
-      "fetchedAt": "2027-01-01T00:24:48.442Z",
+      "fetchedAt": "2027-01-01T07:21:44.421Z",
       "errors": []
     },
     "DNKN": {
@@ -140,182 +135,172 @@
         "validTimeFrom": 1798740000,
         "validTimeTo": 1798848000
       },
-      "fetchedAt": "2027-01-01T00:24:48.442Z",
+      "fetchedAt": "2027-01-01T07:21:44.421Z",
       "errors": []
     },
     "DNMM": {
       "icao": "DNMM",
       "metar": {
-        "raw": "METAR DNMM 312300Z VRB02KT 7000 FEW012 28/26 Q1013 NOSIG",
-        "obsTime": 1798758000,
-        "reportTime": "2026-12-31T23:00:00.000Z",
-        "temperatureC": 28,
+        "raw": "METAR DNMM 010400Z VRB02KT 6000 FEW011 27/26 Q1012 TEMPO 5000 BR",
+        "obsTime": 1798776000,
+        "reportTime": "2027-01-01T04:00:00.000Z",
+        "temperatureC": 27,
         "dewpointC": 26,
         "windDirection": "VRB",
         "windSpeedKt": 2,
         "windGustKt": null,
-        "visibilitySM": 4.35,
-        "altimeterHpa": 1013,
-        "flightCategory": "MVFR",
-        "weather": null,
-        "clouds": [
-          {
-            "cover": "FEW",
-            "base": 1200
-          }
-        ]
-      },
-      "taf": {
-        "raw": "TAF DNMM 311700Z 3118/0124 VRB02KT 8000 FEW012 TEMPO 0104/0109 1500 BR BECMG 0109/0111 2001KT BKN013 BECMG 0118/0120 VRB02KT FEW012",
-        "issueTime": "2026-12-31T17:00:00.000Z",
-        "validTimeFrom": 1798740000,
-        "validTimeTo": 1798848000
-      },
-      "fetchedAt": "2027-01-01T00:24:48.442Z",
-      "errors": []
-    },
-    "FAOR": {
-      "icao": "FAOR",
-      "metar": {
-        "raw": "METAR FAOR 010000Z 19012KT 9999 FEW010 19/17 Q1023 NOSIG",
-        "obsTime": 1798761600,
-        "reportTime": "2027-01-01T00:00:00.000Z",
-        "temperatureC": 19,
-        "dewpointC": 17,
-        "windDirection": 190,
-        "windSpeedKt": 12,
-        "windGustKt": null,
-        "visibilitySM": "6+",
-        "altimeterHpa": 1023,
-        "flightCategory": "VFR",
-        "weather": null,
-        "clouds": [
-          {
-            "cover": "FEW",
-            "base": 1000
-          }
-        ]
-      },
-      "taf": {
-        "raw": "TAF FAOR 312200Z 0100/0206 VRB03KT 9999 SCT045 TX29/0113Z TN17/0203Z PROB30 TEMPO 0100/0107 16008KT -SHRA FEW045TCU BECMG 0109/0111 33010KT PROB30 TEMPO 0113/0120 5000 TSRA FEW035CB BECMG 0114/0116 20008KT BECMG 0120/0122 VRB03KT PROB30 TEMPO 0120/0124 -TSRA FEW040CB BECMG 0200/0202 05011KT PROB30 TEMPO 0200/0206 -SHRA BKN007 FEW040TCU",
-        "issueTime": "2026-12-31T22:00:00.000Z",
-        "validTimeFrom": 1798761600,
-        "validTimeTo": 1798869600
-      },
-      "fetchedAt": "2027-01-01T00:24:48.442Z",
-      "errors": []
-    },
-    "FCBB": {
-      "icao": "FCBB",
-      "metar": {
-        "raw": "METAR FCBB 010000Z VRB02KT 7000 FEW016 25/22 Q1012 NOSIG",
-        "obsTime": 1798761600,
-        "reportTime": "2027-01-01T00:00:00.000Z",
-        "temperatureC": 25,
-        "dewpointC": 22,
-        "windDirection": "VRB",
-        "windSpeedKt": 2,
-        "windGustKt": null,
-        "visibilitySM": 4.35,
+        "visibilitySM": 3.73,
         "altimeterHpa": 1012,
         "flightCategory": "MVFR",
         "weather": null,
         "clouds": [
           {
             "cover": "FEW",
-            "base": 1600
+            "base": 1100
           }
         ]
       },
       "taf": {
-        "raw": "TAF FCBB 312300Z 0100/0206 28005KT 8000 FEW016 BECMG 0112/0114 FEW020 FEW030CB TEMPO 0116/0120 TS BECMG 0121/0123 SCT018",
+        "raw": "TAF DNMM 312300Z 0100/0206 VRB02KT 8000 FEW012 TEMPO 0104/0109 1500 BR BECMG 0109/0111 20010KT BKN013 BECMG 0118/0120 VRB02KT FEW012",
         "issueTime": "2026-12-31T23:00:00.000Z",
         "validTimeFrom": 1798761600,
         "validTimeTo": 1798869600
       },
-      "fetchedAt": "2027-01-01T00:24:48.442Z",
+      "fetchedAt": "2027-01-01T07:21:44.421Z",
+      "errors": []
+    },
+    "FAOR": {
+      "icao": "FAOR",
+      "metar": {
+        "raw": "METAR FAOR 010500Z 05003KT 020V100 CAVOK 21/17 Q1022 NOSIG",
+        "obsTime": 1798779600,
+        "reportTime": "2027-01-01T05:00:00.000Z",
+        "temperatureC": 21,
+        "dewpointC": 17,
+        "windDirection": 50,
+        "windSpeedKt": 3,
+        "windGustKt": null,
+        "visibilitySM": "6+",
+        "altimeterHpa": 1022,
+        "flightCategory": "VFR",
+        "weather": null,
+        "clouds": []
+      },
+      "taf": {
+        "raw": "TAF FAOR 010600Z 0106/0212 VRB03KT CAVOK TX29/0113Z TN17/0203Z BECMG 0108/0110 35008KT SCT045 BECMG 0112/0114 18010KT PROB30 TEMPO 0113/0120 5000 TSRA FEW035CB FM011700 VRB03KT 9999 SCT045 BECMG 0119/0121 36011KT PROB30 TEMPO 0120/0124 -TSRA FEW040CB PROB30 TEMPO 0200/0207 -SHRA BKN006 FEW040TCU PROB30 TEMPO 0207/0210 BKN010",
+        "issueTime": "2027-01-01T06:00:00.000Z",
+        "validTimeFrom": 1798783200,
+        "validTimeTo": 1798891200
+      },
+      "fetchedAt": "2027-01-01T07:21:44.421Z",
+      "errors": []
+    },
+    "FCBB": {
+      "icao": "FCBB",
+      "metar": {
+        "raw": "METAR FCBB 010700Z 22005KT 7000 NSC 26/23 Q1013 NOSIG",
+        "obsTime": 1798786800,
+        "reportTime": "2027-01-01T07:00:00.000Z",
+        "temperatureC": 26,
+        "dewpointC": 23,
+        "windDirection": 220,
+        "windSpeedKt": 5,
+        "windGustKt": null,
+        "visibilitySM": 4.35,
+        "altimeterHpa": 1013,
+        "flightCategory": "MVFR",
+        "weather": null,
+        "clouds": []
+      },
+      "taf": {
+        "raw": "TAF FCBB 010500Z 0106/0212 26005KT 8000 FEW016 BECMG 0111/0113 FEW020 FEW030CB TEMPO 0117/0121 TS PROB40 TEMPO 0122/0202 4000 TSRA PROB40 TEMPO 0208/0212 4000 TSRA",
+        "issueTime": "2027-01-01T05:00:00.000Z",
+        "validTimeFrom": 1798783200,
+        "validTimeTo": 1798891200
+      },
+      "fetchedAt": "2027-01-01T07:21:44.421Z",
       "errors": []
     },
     "FCPP": {
       "icao": "FCPP",
       "metar": {
-        "raw": "METAR FCPP 312200Z 16004KT 9999 TS FEW010 FEW030CB 27/27 Q1011 BECMG NSW",
-        "obsTime": 1798754400,
-        "reportTime": "2026-12-31T22:00:00.000Z",
+        "raw": "METAR FCPP 010700Z VRB02KT 6000 FEW010 SCT020 27/27 Q1011 NOSIG",
+        "obsTime": 1798786800,
+        "reportTime": "2027-01-01T07:00:00.000Z",
         "temperatureC": 27,
         "dewpointC": 27,
-        "windDirection": 160,
-        "windSpeedKt": 4,
+        "windDirection": "VRB",
+        "windSpeedKt": 2,
         "windGustKt": null,
-        "visibilitySM": "6+",
+        "visibilitySM": 3.73,
         "altimeterHpa": 1011,
-        "flightCategory": "VFR",
-        "weather": "TS",
+        "flightCategory": "MVFR",
+        "weather": null,
         "clouds": [
           {
             "cover": "FEW",
             "base": 1000
           },
           {
-            "cover": "FEW",
-            "base": 3000
+            "cover": "SCT",
+            "base": 2000
           }
         ]
       },
       "taf": {
-        "raw": "TAF FCPP 312300Z 0100/0124 20005KT 9000 FEW018 FEW030CB BECMG 0101/0103 SCT018 BECMG 0111/0113 SCT020 FEW030CB",
-        "issueTime": "2026-12-31T23:00:00.000Z",
-        "validTimeFrom": 1798761600,
-        "validTimeTo": 1798848000
+        "raw": "TAF FCPP 010500Z 0106/0206 20005KT 8000 SCT010 FEW030CB BECMG 0118/0120 FEW020 PROB40 TEMPO 0201/0206 4000 TSRA BKN009 FEW030CB",
+        "issueTime": "2027-01-01T05:00:00.000Z",
+        "validTimeFrom": 1798783200,
+        "validTimeTo": 1798869600
       },
-      "fetchedAt": "2027-01-01T00:24:48.442Z",
+      "fetchedAt": "2027-01-01T07:21:44.421Z",
       "errors": []
     },
     "FEFF": {
       "icao": "FEFF",
       "metar": {
-        "raw": "METAR FEFF 010000Z 16002KT 7000 NSC 25/25 Q1011 NOSIG",
-        "obsTime": 1798761600,
-        "reportTime": "2027-01-01T00:00:00.000Z",
-        "temperatureC": 25,
+        "raw": "METAR FEFF 010700Z VRB03KT 2800 BR NSC 26/25 Q1013 BECMG 6000",
+        "obsTime": 1798786800,
+        "reportTime": "2027-01-01T07:00:00.000Z",
+        "temperatureC": 26,
         "dewpointC": 25,
-        "windDirection": 160,
-        "windSpeedKt": 2,
+        "windDirection": "VRB",
+        "windSpeedKt": 3,
         "windGustKt": null,
-        "visibilitySM": 4.35,
-        "altimeterHpa": 1011,
-        "flightCategory": "MVFR",
-        "weather": null,
+        "visibilitySM": 1.74,
+        "altimeterHpa": 1013,
+        "flightCategory": "IFR",
+        "weather": "BR",
         "clouds": []
       },
       "taf": {
-        "raw": "TAF FEFF 312300Z 0100/0206 VRB03KT 8000 NSC TEMPO 0103/0107 4000 BR",
-        "issueTime": "2026-12-31T23:00:00.000Z",
-        "validTimeFrom": 1798761600,
-        "validTimeTo": 1798869600
+        "raw": "TAF FEFF 010500Z 0106/0212 VRB03KT 4000 BR NSC BECMG 0107/0109 CAVOK TEMPO 0115/0120 4000 FU",
+        "issueTime": "2027-01-01T05:00:00.000Z",
+        "validTimeFrom": 1798783200,
+        "validTimeTo": 1798891200
       },
-      "fetchedAt": "2027-01-01T00:24:48.442Z",
+      "fetchedAt": "2027-01-01T07:21:44.421Z",
       "errors": []
     },
     "FKKD": {
       "icao": "FKKD",
       "metar": {
-        "raw": "METAR FKKD 010000Z VRB01KT 9999 BKN014 FEW016CB 27/26 Q1011 TEMPO SCT013",
-        "obsTime": 1798761600,
-        "reportTime": "2027-01-01T00:00:00.000Z",
+        "raw": "METAR FKKD 010700Z 00000KT 1800 BR SCT013 FEW016CB 27/26 Q1011 TEMPO 1200 BR",
+        "obsTime": 1798786800,
+        "reportTime": "2027-01-01T07:00:00.000Z",
         "temperatureC": 27,
         "dewpointC": 26,
-        "windDirection": "VRB",
-        "windSpeedKt": 1,
+        "windDirection": 0,
+        "windSpeedKt": 0,
         "windGustKt": null,
-        "visibilitySM": "6+",
+        "visibilitySM": 1.12,
         "altimeterHpa": 1011,
-        "flightCategory": "MVFR",
-        "weather": null,
+        "flightCategory": "IFR",
+        "weather": "BR",
         "clouds": [
           {
-            "cover": "BKN",
-            "base": 1400
+            "cover": "SCT",
+            "base": 1300
           },
           {
             "cover": "FEW",
@@ -324,29 +309,29 @@
         ]
       },
       "taf": {
-        "raw": "TAF FKKD 311100Z 3112/0118 VRB03KT 8000 BKN016 FEW020CB BECMG 3122/3124 BKN013 FEW016CB TEMPO 0105/0108 3000 BR BECMG 0110/0112 BKN016 FEW020CB",
-        "issueTime": "2026-12-31T11:00:00.000Z",
-        "validTimeFrom": 1798718400,
-        "validTimeTo": 1798826400
+        "raw": "TAF COR FKKD 312300Z 0100/0206 VRB03KT 8000 BKN013 FEW016CB BECMG 0110/0112 BKN016 FEW020CB",
+        "issueTime": "2026-12-31T23:00:00.000Z",
+        "validTimeFrom": 1798761600,
+        "validTimeTo": 1798869600
       },
-      "fetchedAt": "2027-01-01T00:24:48.442Z",
+      "fetchedAt": "2027-01-01T07:21:44.421Z",
       "errors": []
     },
     "FKYS": {
       "icao": "FKYS",
       "metar": {
-        "raw": "METAR FKYS 010000Z 23003KT 190V260 8000 BKN006 23/22 Q1015 NOSIG",
-        "obsTime": 1798761600,
-        "reportTime": "2027-01-01T00:00:00.000Z",
-        "temperatureC": 23,
-        "dewpointC": 22,
-        "windDirection": 230,
-        "windSpeedKt": 3,
+        "raw": "METAR FKYS 010700Z VRB01KT 4000 BR BKN006 22/21 Q1016 BECMG 6000 NSW",
+        "obsTime": 1798786800,
+        "reportTime": "2027-01-01T07:00:00.000Z",
+        "temperatureC": 22,
+        "dewpointC": 21,
+        "windDirection": "VRB",
+        "windSpeedKt": 1,
         "windGustKt": null,
-        "visibilitySM": 4.97,
-        "altimeterHpa": 1015,
+        "visibilitySM": 2.49,
+        "altimeterHpa": 1016,
         "flightCategory": "IFR",
-        "weather": null,
+        "weather": "BR",
         "clouds": [
           {
             "cover": "BKN",
@@ -355,90 +340,165 @@
         ]
       },
       "taf": {
-        "raw": "TAF FKYS 311100Z 3112/0112 23004KT 6000 BKN016 BECMG 3121/3123 BKN006 BECMG 0108/0110 BKN016",
-        "issueTime": "2026-12-31T11:00:00.000Z",
-        "validTimeFrom": 1798718400,
-        "validTimeTo": 1798804800
+        "raw": "TAF COR FKYS 312300Z 0100/0124 26004KT 6000 BKN006 BECMG 0108/0110 BKN016",
+        "issueTime": "2026-12-31T23:00:00.000Z",
+        "validTimeFrom": 1798761600,
+        "validTimeTo": 1798848000
       },
-      "fetchedAt": "2027-01-01T00:24:48.442Z",
+      "fetchedAt": "2027-01-01T07:21:44.421Z",
       "errors": []
     },
     "FLKK": {
       "icao": "FLKK",
       "metar": {
-        "raw": "METAR FLKK 010000Z 13003KT CAVOK 21/19 Q1018",
-        "obsTime": 1798761600,
-        "reportTime": "2027-01-01T00:00:00.000Z",
-        "temperatureC": 21,
-        "dewpointC": 19,
-        "windDirection": 130,
-        "windSpeedKt": 3,
+        "raw": "METAR FLKK 010700Z 23006KT 9999 SCT015 24/20 Q1022",
+        "obsTime": 1798786800,
+        "reportTime": "2027-01-01T07:00:00.000Z",
+        "temperatureC": 24,
+        "dewpointC": 20,
+        "windDirection": 230,
+        "windSpeedKt": 6,
         "windGustKt": null,
         "visibilitySM": "6+",
-        "altimeterHpa": 1018,
+        "altimeterHpa": 1022,
         "flightCategory": "VFR",
         "weather": null,
-        "clouds": []
+        "clouds": [
+          {
+            "cover": "SCT",
+            "base": 1500
+          }
+        ]
       },
       "taf": {
-        "raw": "TAF FLKK 312200Z 0100/0206 VRB05KT 9999 FEW055CB BECMG 0102/0104 CAVOK BECMG 0108/0110 FEW020TCU SCT025 PROB30 TEMPO 0112/0114 -TSRA FEW045CB",
-        "issueTime": "2026-12-31T22:00:00.000Z",
-        "validTimeFrom": 1798761600,
-        "validTimeTo": 1798869600
+        "raw": "TAF FLKK 010400Z 0106/0212 VRB05KT CAVOK BECMG 0108/0110 FEW020TCU SCT025 PROB30 TEMPO 0112/0114 -TSRA FEW045CB",
+        "issueTime": "2027-01-01T04:00:00.000Z",
+        "validTimeFrom": 1798783200,
+        "validTimeTo": 1798891200
       },
-      "fetchedAt": "2027-01-01T00:24:48.442Z",
+      "fetchedAt": "2027-01-01T07:21:44.421Z",
       "errors": []
     },
     "FMMI": {
       "icao": "FMMI",
       "metar": {
-        "raw": "METAR FMMI 010000Z 09004KT 9999 FEW017 SCT020 18/18 Q1019 NOSIG",
-        "obsTime": 1798761600,
-        "reportTime": "2027-01-01T00:00:00.000Z",
-        "temperatureC": 18,
-        "dewpointC": 18,
-        "windDirection": 90,
-        "windSpeedKt": 4,
+        "raw": "METAR FMMI 010700Z VRB06KT 9999 FEW020 27/13 Q1021 NOSIG",
+        "obsTime": 1798786800,
+        "reportTime": "2027-01-01T07:00:00.000Z",
+        "temperatureC": 27,
+        "dewpointC": 13,
+        "windDirection": "VRB",
+        "windSpeedKt": 6,
         "windGustKt": null,
         "visibilitySM": "6+",
-        "altimeterHpa": 1019,
+        "altimeterHpa": 1021,
         "flightCategory": "VFR",
         "weather": null,
         "clouds": [
           {
             "cover": "FEW",
-            "base": 1700
-          },
-          {
-            "cover": "SCT",
             "base": 2000
           }
         ]
       },
       "taf": {
-        "raw": "TAF FMMI 312300Z 0100/0206 10004KT 9999 FEW017 BKN020 PROB30 0102/0104 0400 FG BKN004 BECMG 0112/0114 SCT020CB PROB30 TEMPO 0116/0120 TS BECMG 0120/0122 FEW017",
-        "issueTime": "2026-12-31T23:00:00.000Z",
-        "validTimeFrom": 1798761600,
-        "validTimeTo": 1798869600
+        "raw": "TAF FMMI 010500Z 0106/0212 VRB05KT 9999 FEW020 BECMG 0112/0114 FEW020CB SCT023 PROB30 TEMPO 0116/0120 TS BECMG 0120/0122 FEW017",
+        "issueTime": "2027-01-01T05:00:00.000Z",
+        "validTimeFrom": 1798783200,
+        "validTimeTo": 1798891200
       },
-      "fetchedAt": "2027-01-01T00:24:48.442Z",
+      "fetchedAt": "2027-01-01T07:21:44.421Z",
       "errors": []
     },
     "FMNN": {
       "icao": "FMNN",
       "metar": {
-        "raw": "METAR FMNN 311500Z 23002KT 9999 VCRA BKN020CB 29/// Q1012",
-        "obsTime": 1798729200,
-        "reportTime": "2026-12-31T15:00:00.000Z",
+        "raw": "METAR FMNN 010700Z 07006KT 9999 SCT020 BKN250 32/// Q1012",
+        "obsTime": 1798786800,
+        "reportTime": "2027-01-01T07:00:00.000Z",
         "temperatureC": null,
         "dewpointC": null,
-        "windDirection": 230,
-        "windSpeedKt": 2,
+        "windDirection": 70,
+        "windSpeedKt": 6,
+        "windGustKt": null,
+        "visibilitySM": "6+",
+        "altimeterHpa": 1012,
+        "flightCategory": "VFR",
+        "weather": null,
+        "clouds": [
+          {
+            "cover": "SCT",
+            "base": 2000
+          },
+          {
+            "cover": "BKN",
+            "base": 25000
+          }
+        ]
+      },
+      "taf": {
+        "raw": "TAF FMNN 010500Z 0106/0206 VRB04KT 9999 SCT020 BECMG 0112/0114 FEW010 BKN020CB PROB30 TEMPO 0113/0122 4000 TSRA",
+        "issueTime": "2027-01-01T05:00:00.000Z",
+        "validTimeFrom": 1798783200,
+        "validTimeTo": 1798869600
+      },
+      "fetchedAt": "2027-01-01T07:21:44.421Z",
+      "errors": []
+    },
+    "FQBR": {
+      "icao": "FQBR",
+      "metar": {
+        "raw": "METAR FQBR 010600Z 03007KT 9999 FEW010 SCT018 BKN028 29/26 Q1011",
+        "obsTime": 1798783200,
+        "reportTime": "2027-01-01T06:00:00.000Z",
+        "temperatureC": 29,
+        "dewpointC": 26,
+        "windDirection": 30,
+        "windSpeedKt": 7,
+        "windGustKt": null,
+        "visibilitySM": "6+",
+        "altimeterHpa": 1011,
+        "flightCategory": "MVFR",
+        "weather": null,
+        "clouds": [
+          {
+            "cover": "FEW",
+            "base": 1000
+          },
+          {
+            "cover": "SCT",
+            "base": 1800
+          },
+          {
+            "cover": "BKN",
+            "base": 2800
+          }
+        ]
+      },
+      "taf": {
+        "raw": "TAF FQBR 010400Z 0106/0212 01006KT 9999 SCT009 SCT018 BKN028 TX34/0113Z TN25/0203Z BECMG 0112/0114 13013G23KT",
+        "issueTime": "2027-01-01T04:00:00.000Z",
+        "validTimeFrom": 1798783200,
+        "validTimeTo": 1798891200
+      },
+      "fetchedAt": "2027-01-01T07:21:44.421Z",
+      "errors": []
+    },
+    "FQMA": {
+      "icao": "FQMA",
+      "metar": {
+        "raw": "METAR FQMA 010700Z /////KT 9999 BKN020 28/24 Q1012 NOSIG",
+        "obsTime": 1798786800,
+        "reportTime": "2027-01-01T07:00:00.000Z",
+        "temperatureC": 28,
+        "dewpointC": 24,
+        "windDirection": null,
+        "windSpeedKt": null,
         "windGustKt": null,
         "visibilitySM": "6+",
         "altimeterHpa": 1012,
         "flightCategory": "MVFR",
-        "weather": "VCRA",
+        "weather": null,
         "clouds": [
           {
             "cover": "BKN",
@@ -447,230 +507,169 @@
         ]
       },
       "taf": {
-        "raw": "TAF FMNN 312300Z 0100/0124 VRB04KT 9999 FEW020CB SCT040 BECMG 0104/0106 FEW020 BECMG 0114/0116 FEW010 BKN020CB PROB40 TEMPO 0116/0122 4500 TSRA",
-        "issueTime": "2026-12-31T23:00:00.000Z",
-        "validTimeFrom": 1798761600,
-        "validTimeTo": 1798848000
+        "raw": "TAF FQMA 010400Z 0106/0212 05007KT 9999 FEW020 TX36/0113Z TN24/0203Z BECMG 0110/0112 35007KT BECMG 0117/0119 16020G35KT",
+        "issueTime": "2027-01-01T04:00:00.000Z",
+        "validTimeFrom": 1798783200,
+        "validTimeTo": 1798891200
       },
-      "fetchedAt": "2027-01-01T00:24:48.442Z",
-      "errors": []
-    },
-    "FQBR": {
-      "icao": "FQBR",
-      "metar": {
-        "raw": "METAR FQBR 010000Z VRB02KT 9999 FEW020 25/25 Q1010",
-        "obsTime": 1798761600,
-        "reportTime": "2027-01-01T00:00:00.000Z",
-        "temperatureC": 25,
-        "dewpointC": 25,
-        "windDirection": "VRB",
-        "windSpeedKt": 2,
-        "windGustKt": null,
-        "visibilitySM": "6+",
-        "altimeterHpa": 1010,
-        "flightCategory": "VFR",
-        "weather": null,
-        "clouds": [
-          {
-            "cover": "FEW",
-            "base": 2000
-          }
-        ]
-      },
-      "taf": {
-        "raw": "TAF FQBR 311600Z 3118/0124 02008KT 9999 SCT020 TX34/0113Z TN25/0103Z BECMG 0112/0114 12013KT",
-        "issueTime": "2026-12-31T16:00:00.000Z",
-        "validTimeFrom": 1798740000,
-        "validTimeTo": 1798848000
-      },
-      "fetchedAt": "2027-01-01T00:24:48.442Z",
-      "errors": []
-    },
-    "FQMA": {
-      "icao": "FQMA",
-      "metar": {
-        "raw": "METAR FQMA 010000Z /////KT 9999 SCT025 27/21 Q1008 NOSIG",
-        "obsTime": 1798761600,
-        "reportTime": "2027-01-01T00:00:00.000Z",
-        "temperatureC": 27,
-        "dewpointC": 21,
-        "windDirection": null,
-        "windSpeedKt": null,
-        "windGustKt": null,
-        "visibilitySM": "6+",
-        "altimeterHpa": 1008,
-        "flightCategory": "VFR",
-        "weather": null,
-        "clouds": [
-          {
-            "cover": "SCT",
-            "base": 2500
-          }
-        ]
-      },
-      "taf": {
-        "raw": "TAF FQMA 311600Z 3118/0124 07007KT 9999 FEW020 TX36/0113Z TN24/0103Z BECMG 0100/0102 35007KT BECMG 0106/0108 16005KT BECMG 0118/0120 15015G25KT SCT015 BKN020",
-        "issueTime": "2026-12-31T16:00:00.000Z",
-        "validTimeFrom": 1798740000,
-        "validTimeTo": 1798848000
-      },
-      "fetchedAt": "2027-01-01T00:24:48.442Z",
+      "fetchedAt": "2027-01-01T07:21:44.421Z",
       "errors": []
     },
     "FSIA": {
       "icao": "FSIA",
       "metar": {
-        "raw": "METAR FSIA 010000Z VRB01KT 9999 FEW016 27/24 Q1009 NOSIG",
-        "obsTime": 1798761600,
-        "reportTime": "2027-01-01T00:00:00.000Z",
-        "temperatureC": 27,
-        "dewpointC": 24,
-        "windDirection": "VRB",
-        "windSpeedKt": 1,
+        "raw": "METAR FSIA 010700Z 35011KT 9999 FEW022 31/26 Q1011 NOSIG",
+        "obsTime": 1798786800,
+        "reportTime": "2027-01-01T07:00:00.000Z",
+        "temperatureC": 31,
+        "dewpointC": 26,
+        "windDirection": 350,
+        "windSpeedKt": 11,
         "windGustKt": null,
         "visibilitySM": "6+",
-        "altimeterHpa": 1009,
+        "altimeterHpa": 1011,
         "flightCategory": "VFR",
         "weather": null,
         "clouds": [
           {
             "cover": "FEW",
-            "base": 1600
+            "base": 2200
           }
         ]
       },
       "taf": {
-        "raw": "TAF FSIA 312301Z 0100/0124 VRB03KT 9999 SCT022 PROB40 TEMPO 0112/0118 8000 SHRA FEW016CB BKN020",
-        "issueTime": "2026-12-31T23:01:00.000Z",
-        "validTimeFrom": 1798761600,
-        "validTimeTo": 1798848000
+        "raw": "TAF FSIA 010501Z 0106/0206 33010KT 9999 SCT022 PROB40 TEMPO 0108/0114 8000 SHRA FEW016CB BKN020",
+        "issueTime": "2027-01-01T05:01:00.000Z",
+        "validTimeFrom": 1798783200,
+        "validTimeTo": 1798869600
       },
-      "fetchedAt": "2027-01-01T00:24:48.442Z",
+      "fetchedAt": "2027-01-01T07:21:44.421Z",
       "errors": []
     },
     "FTTJ": {
       "icao": "FTTJ",
       "metar": {
-        "raw": "METAR FTTJ 312200Z 35005KT 6000 NSC 23/04 Q1012 NOSIG",
-        "obsTime": 1798754400,
-        "reportTime": "2026-12-31T22:00:00.000Z",
-        "temperatureC": 23,
-        "dewpointC": 4,
-        "windDirection": 350,
-        "windSpeedKt": 5,
+        "raw": "METAR FTTJ 010700Z 04007KT 4000 DU NSC 21/M03 Q1013 BECMG 6000 NSW",
+        "obsTime": 1798786800,
+        "reportTime": "2027-01-01T07:00:00.000Z",
+        "temperatureC": 21,
+        "dewpointC": -3,
+        "windDirection": 40,
+        "windSpeedKt": 7,
         "windGustKt": null,
-        "visibilitySM": 3.73,
-        "altimeterHpa": 1012,
-        "flightCategory": "MVFR",
-        "weather": null,
+        "visibilitySM": 2.49,
+        "altimeterHpa": 1013,
+        "flightCategory": "IFR",
+        "weather": "DU",
         "clouds": []
       },
       "taf": {
-        "raw": "TAF FTTJ 312300Z 0100/0206 34006KT 6000 NSC TEMPO 0105/0108 4000 DU TEMPO 0116/0119 4000 DU",
-        "issueTime": "2026-12-31T23:00:00.000Z",
-        "validTimeFrom": 1798761600,
-        "validTimeTo": 1798869600
+        "raw": "TAF FTTJ 010500Z 0106/0212 04010KT 6000 NSC TEMPO 0106/0109 4000 DU TEMPO 0116/0119 4000 DU",
+        "issueTime": "2027-01-01T05:00:00.000Z",
+        "validTimeFrom": 1798783200,
+        "validTimeTo": 1798891200
       },
-      "fetchedAt": "2027-01-01T00:24:48.442Z",
+      "fetchedAt": "2027-01-01T07:21:44.421Z",
       "errors": []
     },
     "FVHA": {
       "icao": "FVHA",
       "metar": null,
       "taf": null,
-      "fetchedAt": "2027-01-01T00:24:48.442Z",
+      "fetchedAt": "2027-01-01T07:21:44.421Z",
       "errors": []
     },
     "FWCL": {
       "icao": "FWCL",
       "metar": {
-        "raw": "METAR FWCL 311100Z 09012KT 9999 FEW025CB SCT030 33/15 Q1016 NOSIG",
-        "obsTime": 1798714800,
-        "reportTime": "2026-12-31T11:00:00.000Z",
-        "temperatureC": 33,
-        "dewpointC": 15,
-        "windDirection": 90,
-        "windSpeedKt": 12,
+        "raw": "METAR FWCL 010700Z 05011KT 9999 FEW030 30/17 Q1018 NOSIG",
+        "obsTime": 1798786800,
+        "reportTime": "2027-01-01T07:00:00.000Z",
+        "temperatureC": 30,
+        "dewpointC": 17,
+        "windDirection": 50,
+        "windSpeedKt": 11,
         "windGustKt": null,
         "visibilitySM": "6+",
-        "altimeterHpa": 1016,
+        "altimeterHpa": 1018,
         "flightCategory": "VFR",
         "weather": null,
         "clouds": [
           {
             "cover": "FEW",
-            "base": 2500
-          },
-          {
-            "cover": "SCT",
             "base": 3000
           }
         ]
       },
       "taf": {
-        "raw": "TAF FWCL 310900Z 3112/0118 12007KT 9999 FEW025CB SCT030 PROB30 TEMPO 3112/3114 13008KT 9999 -TSRA FEW025CB SCT030 BECMG 3114/3118 10008KT 9999 FEW030 BECMG 0104/0108 12006KT CAVOK",
-        "issueTime": "2026-12-31T09:00:00.000Z",
-        "validTimeFrom": 1798718400,
-        "validTimeTo": 1798826400
+        "raw": "TAF FWCL 010400Z 0106/0212 11006KT 9999 FEW008 TX35/0112Z TN26/0202Z BECMG 0108/0112 04005KT 9999 FEW025CB SCT035 FM011400 10005KT CAVOK",
+        "issueTime": "2027-01-01T04:00:00.000Z",
+        "validTimeFrom": 1798783200,
+        "validTimeTo": 1798891200
       },
-      "fetchedAt": "2027-01-01T00:24:48.442Z",
+      "fetchedAt": "2027-01-01T07:21:44.421Z",
       "errors": []
     },
     "FWKI": {
       "icao": "FWKI",
       "metar": {
-        "raw": "METAR FWKI 311600Z 08010KT 9999 FEW040 28/17 Q1017 NOSIG",
-        "obsTime": 1798732800,
-        "reportTime": "2026-12-31T16:00:00.000Z",
-        "temperatureC": 28,
-        "dewpointC": 17,
-        "windDirection": 80,
-        "windSpeedKt": 10,
+        "raw": "METAR FWKI 010700Z 07008KT 9999 SCT022 27/19 Q1020 NOSIG",
+        "obsTime": 1798786800,
+        "reportTime": "2027-01-01T07:00:00.000Z",
+        "temperatureC": 27,
+        "dewpointC": 19,
+        "windDirection": 70,
+        "windSpeedKt": 8,
         "windGustKt": null,
         "visibilitySM": "6+",
-        "altimeterHpa": 1017,
+        "altimeterHpa": 1020,
         "flightCategory": "VFR",
         "weather": null,
         "clouds": [
           {
-            "cover": "FEW",
-            "base": 4000
+            "cover": "SCT",
+            "base": 2200
           }
         ]
       },
       "taf": {
-        "raw": "TAF FWKI 311510Z 3118/0124 07012KT 9999 FEW040 BECMG 0104/0106 08008KT 9999 FEW020 FM010800 07010KT 9999 FEW028CB SCT032 BECMG 0113/0115 06010KT 9999 FEW033CB",
-        "issueTime": "2026-12-31T15:10:00.000Z",
-        "validTimeFrom": 1798740000,
-        "validTimeTo": 1798848000
+        "raw": "TAF FWKI 010440Z 0106/0212 VRB02KT 9999 FEW020 BECMG 0107/0109 08009KT 9999 SCT028 BECMG 0111/0113 09013KT 9999 FEW030CB SCT032 BECMG 0115/0117 08010KT 9999 FEW040 FM011800 03006KT CAVOK",
+        "issueTime": "2027-01-01T04:40:00.000Z",
+        "validTimeFrom": 1798783200,
+        "validTimeTo": 1798891200
       },
-      "fetchedAt": "2027-01-01T00:24:48.442Z",
+      "fetchedAt": "2027-01-01T07:21:44.421Z",
       "errors": []
     },
     "FYWH": {
       "icao": "FYWH",
       "metar": {
-        "raw": "METAR FYWH 312200Z AUTO 34007KT //// // ////// 22/17 Q1023",
-        "obsTime": 1798754400,
-        "reportTime": "2026-12-31T22:00:00.000Z",
-        "temperatureC": 22,
-        "dewpointC": 17,
-        "windDirection": 340,
-        "windSpeedKt": 7,
+        "raw": "METAR FYWH 010700Z 23001KT 9999 BKN035 23/15 Q1023",
+        "obsTime": 1798786800,
+        "reportTime": "2027-01-01T07:00:00.000Z",
+        "temperatureC": 23,
+        "dewpointC": 15,
+        "windDirection": 230,
+        "windSpeedKt": 1,
         "windGustKt": null,
-        "visibilitySM": null,
+        "visibilitySM": "6+",
         "altimeterHpa": 1023,
-        "flightCategory": null,
+        "flightCategory": "VFR",
         "weather": null,
-        "clouds": []
+        "clouds": [
+          {
+            "cover": "BKN",
+            "base": 3500
+          }
+        ]
       },
       "taf": {
-        "raw": "TAF FYWH 312200Z 0100/0200 29005KT 9000 FEW030 PROB30 TEMPO 0107/0109 SCT035 BECMG 0109/0111 FEW030TCU SCT035 TEMPO 0111/0117 06008KT 8000 TSRA FEW035CB SCT040TCU",
-        "issueTime": "2026-12-31T22:00:00.000Z",
-        "validTimeFrom": 1798761600,
-        "validTimeTo": 1798848000
+        "raw": "TAF FYWH 010400Z 0106/0206 03003KT 9000 FEW030 PROB30 TEMPO 0107/0109 SCT035 BECMG 0109/0111 FEW030TCU SCT035 TEMPO 0111/0117 24004KT 8000 TSRA FEW035CB SCT040TCU",
+        "issueTime": "2027-01-01T04:00:00.000Z",
+        "validTimeFrom": 1798783200,
+        "validTimeTo": 1798869600
       },
-      "fetchedAt": "2027-01-01T00:24:48.442Z",
+      "fetchedAt": "2027-01-01T07:21:44.421Z",
       "errors": []
     },
     "FZAA": {
@@ -701,26 +700,26 @@
         "validTimeFrom": 1798264800,
         "validTimeTo": 1798372800
       },
-      "fetchedAt": "2027-01-01T00:24:48.442Z",
+      "fetchedAt": "2027-01-01T07:21:44.421Z",
       "errors": []
     },
     "FZQA": {
       "icao": "FZQA",
       "metar": null,
       "taf": null,
-      "fetchedAt": "2027-01-01T00:24:48.442Z",
+      "fetchedAt": "2027-01-01T07:21:44.421Z",
       "errors": []
     },
     "GMFO": {
       "icao": "GMFO",
       "metar": {
-        "raw": "METAR GMFO 010000Z 20004KT 9999 SCT033 BKN050 09/08 Q1025 NOSIG",
-        "obsTime": 1798761600,
-        "reportTime": "2027-01-01T00:00:00.000Z",
-        "temperatureC": 9,
-        "dewpointC": 8,
-        "windDirection": 200,
-        "windSpeedKt": 4,
+        "raw": "METAR GMFO 010700Z 22003KT 9999 FEW026 SCT040 04/03 Q1025 NOSIG",
+        "obsTime": 1798786800,
+        "reportTime": "2027-01-01T07:00:00.000Z",
+        "temperatureC": 4,
+        "dewpointC": 3,
+        "windDirection": 220,
+        "windSpeedKt": 3,
         "windGustKt": null,
         "visibilitySM": "6+",
         "altimeterHpa": 1025,
@@ -728,22 +727,22 @@
         "weather": null,
         "clouds": [
           {
-            "cover": "SCT",
-            "base": 3300
+            "cover": "FEW",
+            "base": 2600
           },
           {
-            "cover": "BKN",
-            "base": 5000
+            "cover": "SCT",
+            "base": 4000
           }
         ]
       },
       "taf": {
-        "raw": "TAF GMFO 312300Z 0100/0206 22004KT 9999 SCT026 SCT060 PROB30 TEMPO 0104/0107 4000 BR BKN020",
-        "issueTime": "2026-12-31T23:00:00.000Z",
-        "validTimeFrom": 1798761600,
-        "validTimeTo": 1798869600
+        "raw": "TAF GMFO 010500Z 0106/0212 22004KT 9999 FEW026 SCT050 TEMPO 0112/0118 34014KT",
+        "issueTime": "2027-01-01T05:00:00.000Z",
+        "validTimeFrom": 1798783200,
+        "validTimeTo": 1798891200
       },
-      "fetchedAt": "2027-01-01T00:24:48.442Z",
+      "fetchedAt": "2027-01-01T07:21:44.421Z",
       "errors": []
     },
     "HAAB": {
@@ -774,28 +773,28 @@
         "validTimeFrom": 1798653600,
         "validTimeTo": 1798761600
       },
-      "fetchedAt": "2027-01-01T00:24:48.442Z",
+      "fetchedAt": "2027-01-01T07:21:44.421Z",
       "errors": []
     },
     "HAAM": {
       "icao": "HAAM",
       "metar": null,
       "taf": null,
-      "fetchedAt": "2027-01-01T00:24:48.442Z",
+      "fetchedAt": "2027-01-01T07:21:44.421Z",
       "errors": []
     },
     "HAAX": {
       "icao": "HAAX",
       "metar": null,
       "taf": null,
-      "fetchedAt": "2027-01-01T00:24:48.442Z",
+      "fetchedAt": "2027-01-01T07:21:44.421Z",
       "errors": []
     },
     "HABC": {
       "icao": "HABC",
       "metar": null,
       "taf": null,
-      "fetchedAt": "2027-01-01T00:24:48.442Z",
+      "fetchedAt": "2027-01-01T07:21:44.421Z",
       "errors": []
     },
     "HABD": {
@@ -807,7 +806,7 @@
         "validTimeFrom": 1798653600,
         "validTimeTo": 1798761600
       },
-      "fetchedAt": "2027-01-01T00:24:48.442Z",
+      "fetchedAt": "2027-01-01T07:21:44.421Z",
       "errors": []
     },
     "HADC": {
@@ -819,14 +818,14 @@
         "validTimeFrom": 1798653600,
         "validTimeTo": 1798761600
       },
-      "fetchedAt": "2027-01-01T00:24:48.442Z",
+      "fetchedAt": "2027-01-01T07:21:44.421Z",
       "errors": []
     },
     "HADD": {
       "icao": "HADD",
       "metar": null,
       "taf": null,
-      "fetchedAt": "2027-01-01T00:24:48.442Z",
+      "fetchedAt": "2027-01-01T07:21:44.421Z",
       "errors": []
     },
     "HADR": {
@@ -838,21 +837,21 @@
         "validTimeFrom": 1798653600,
         "validTimeTo": 1798761600
       },
-      "fetchedAt": "2027-01-01T00:24:48.442Z",
+      "fetchedAt": "2027-01-01T07:21:44.421Z",
       "errors": []
     },
     "HAGB": {
       "icao": "HAGB",
       "metar": null,
       "taf": null,
-      "fetchedAt": "2027-01-01T00:24:48.676Z",
+      "fetchedAt": "2027-01-01T07:21:44.672Z",
       "errors": []
     },
     "HAGM": {
       "icao": "HAGM",
       "metar": null,
       "taf": null,
-      "fetchedAt": "2027-01-01T00:24:48.676Z",
+      "fetchedAt": "2027-01-01T07:21:44.672Z",
       "errors": []
     },
     "HAGN": {
@@ -864,14 +863,14 @@
         "validTimeFrom": 1798653600,
         "validTimeTo": 1798761600
       },
-      "fetchedAt": "2027-01-01T00:24:48.676Z",
+      "fetchedAt": "2027-01-01T07:21:44.672Z",
       "errors": []
     },
     "HAGO": {
       "icao": "HAGO",
       "metar": null,
       "taf": null,
-      "fetchedAt": "2027-01-01T00:24:48.676Z",
+      "fetchedAt": "2027-01-01T07:21:44.672Z",
       "errors": []
     },
     "HAJJ": {
@@ -883,21 +882,21 @@
         "validTimeFrom": 1798653600,
         "validTimeTo": 1798761600
       },
-      "fetchedAt": "2027-01-01T00:24:48.676Z",
+      "fetchedAt": "2027-01-01T07:21:44.672Z",
       "errors": []
     },
     "HAJM": {
       "icao": "HAJM",
       "metar": null,
       "taf": null,
-      "fetchedAt": "2027-01-01T00:24:48.676Z",
+      "fetchedAt": "2027-01-01T07:21:44.672Z",
       "errors": []
     },
     "HAKD": {
       "icao": "HAKD",
       "metar": null,
       "taf": null,
-      "fetchedAt": "2027-01-01T00:24:48.676Z",
+      "fetchedAt": "2027-01-01T07:21:44.672Z",
       "errors": []
     },
     "HALA": {
@@ -909,14 +908,14 @@
         "validTimeFrom": 1798653600,
         "validTimeTo": 1798761600
       },
-      "fetchedAt": "2027-01-01T00:24:48.676Z",
+      "fetchedAt": "2027-01-01T07:21:44.672Z",
       "errors": []
     },
     "HALL": {
       "icao": "HALL",
       "metar": null,
       "taf": null,
-      "fetchedAt": "2027-01-01T00:24:48.676Z",
+      "fetchedAt": "2027-01-01T07:21:44.672Z",
       "errors": []
     },
     "HAMK": {
@@ -928,14 +927,14 @@
         "validTimeFrom": 1798653600,
         "validTimeTo": 1798761600
       },
-      "fetchedAt": "2027-01-01T00:24:48.676Z",
+      "fetchedAt": "2027-01-01T07:21:44.672Z",
       "errors": []
     },
     "HANK": {
       "icao": "HANK",
       "metar": null,
       "taf": null,
-      "fetchedAt": "2027-01-01T00:24:48.676Z",
+      "fetchedAt": "2027-01-01T07:21:44.672Z",
       "errors": []
     },
     "HASM": {
@@ -947,56 +946,56 @@
         "validTimeFrom": 1798653600,
         "validTimeTo": 1798761600
       },
-      "fetchedAt": "2027-01-01T00:24:48.676Z",
+      "fetchedAt": "2027-01-01T07:21:44.672Z",
       "errors": []
     },
     "HASO": {
       "icao": "HASO",
       "metar": null,
       "taf": null,
-      "fetchedAt": "2027-01-01T00:24:48.676Z",
+      "fetchedAt": "2027-01-01T07:21:44.672Z",
       "errors": []
     },
     "HASR": {
       "icao": "HASR",
       "metar": null,
       "taf": null,
-      "fetchedAt": "2027-01-01T00:24:48.676Z",
+      "fetchedAt": "2027-01-01T07:21:44.672Z",
       "errors": []
     },
     "HBBA": {
       "icao": "HBBA",
       "metar": {
-        "raw": "METAR HBBA 311800Z 00000KT 8000 FEW025 SCT100 24/21 Q1014 NOSIG",
-        "obsTime": 1798740000,
-        "reportTime": "2026-12-31T18:00:00.000Z",
+        "raw": "METAR HBBA 010600Z 36002KT 9999 FEW020 BKN100 24/21 Q1017 NOSIG",
+        "obsTime": 1798783200,
+        "reportTime": "2027-01-01T06:00:00.000Z",
         "temperatureC": 24,
         "dewpointC": 21,
-        "windDirection": 0,
-        "windSpeedKt": 0,
+        "windDirection": 360,
+        "windSpeedKt": 2,
         "windGustKt": null,
-        "visibilitySM": 4.97,
-        "altimeterHpa": 1014,
-        "flightCategory": "MVFR",
+        "visibilitySM": "6+",
+        "altimeterHpa": 1017,
+        "flightCategory": "VFR",
         "weather": null,
         "clouds": [
           {
             "cover": "FEW",
-            "base": 2500
+            "base": 2000
           },
           {
-            "cover": "SCT",
+            "cover": "BKN",
             "base": 10000
           }
         ]
       },
       "taf": {
-        "raw": "TAF HBBA 311100Z 3112/0118 18007 KT 9999 FEW030 BKN100 BECMG 03120/3122 03002KT 9999 FEW025 BECMG 0108/0110 18005KT FEW030 BKN100",
-        "issueTime": "2026-12-31T11:00:00.000Z",
-        "validTimeFrom": 1798718400,
-        "validTimeTo": 1798826400
+        "raw": "TAF HBBA 010500Z 0106/0212 36005KT 9000 FEW025 BECMG 0108/0110 18010KT PROB30 TEMPO 0111/0117 TSRA FEW020CB BKN080 BECMG 0121/0123 36005KT FEW025 BKN090 BECMG 0208/0210 18010KT",
+        "issueTime": "2027-01-01T05:00:00.000Z",
+        "validTimeFrom": 1798783200,
+        "validTimeTo": 1798891200
       },
-      "fetchedAt": "2027-01-01T00:24:48.676Z",
+      "fetchedAt": "2027-01-01T07:21:44.672Z",
       "errors": []
     },
     "HCGR": {
@@ -1017,66 +1016,66 @@
         "clouds": []
       },
       "taf": null,
-      "fetchedAt": "2027-01-01T00:24:48.676Z",
+      "fetchedAt": "2027-01-01T07:21:44.672Z",
       "errors": []
     },
     "HCMF": {
       "icao": "HCMF",
       "metar": {
-        "raw": "METAR HCMF 311400Z 03009KT CAVOK 27/22 Q1009",
-        "obsTime": 1798725600,
-        "reportTime": "2026-12-31T14:00:00.000Z",
+        "raw": "METAR HCMF 010700Z 08009KT CAVOK 27/23 Q1014",
+        "obsTime": 1798786800,
+        "reportTime": "2027-01-01T07:00:00.000Z",
         "temperatureC": 27,
-        "dewpointC": 22,
-        "windDirection": 30,
+        "dewpointC": 23,
+        "windDirection": 80,
         "windSpeedKt": 9,
         "windGustKt": null,
         "visibilitySM": "6+",
-        "altimeterHpa": 1009,
+        "altimeterHpa": 1014,
         "flightCategory": "VFR",
         "weather": null,
         "clouds": []
       },
       "taf": null,
-      "fetchedAt": "2027-01-01T00:24:48.676Z",
+      "fetchedAt": "2027-01-01T07:21:44.672Z",
       "errors": []
     },
     "HCMH": {
       "icao": "HCMH",
       "metar": null,
       "taf": null,
-      "fetchedAt": "2027-01-01T00:24:48.676Z",
+      "fetchedAt": "2027-01-01T07:21:44.672Z",
       "errors": []
     },
     "HCMM": {
       "icao": "HCMM",
       "metar": {
-        "raw": "METAR HCMM 311500Z 10015KT 9999 SCT024 29/23 Q1008",
-        "obsTime": 1798729200,
-        "reportTime": "2026-12-31T15:00:00.000Z",
+        "raw": "METAR HCMM 010700Z 06013KT 9999 BKN024 29/23 Q1012",
+        "obsTime": 1798786800,
+        "reportTime": "2027-01-01T07:00:00.000Z",
         "temperatureC": 29,
         "dewpointC": 23,
-        "windDirection": 100,
-        "windSpeedKt": 15,
+        "windDirection": 60,
+        "windSpeedKt": 13,
         "windGustKt": null,
         "visibilitySM": "6+",
-        "altimeterHpa": 1008,
-        "flightCategory": "VFR",
+        "altimeterHpa": 1012,
+        "flightCategory": "MVFR",
         "weather": null,
         "clouds": [
           {
-            "cover": "SCT",
+            "cover": "BKN",
             "base": 2400
           }
         ]
       },
       "taf": {
-        "raw": "TAF HCMM 311100Z 3112/0118 09013KT 9999 FEW026 BECMG 3118/3121 08007KT BECMG 0107/0110 09013KT",
-        "issueTime": "2026-12-31T11:00:00.000Z",
-        "validTimeFrom": 1798718400,
-        "validTimeTo": 1798826400
+        "raw": "TAF HCMM 010500Z 0106/0212 06011KT CAVOK BECMG 0107/0110 09017KT SCT024 BECMG 0114/0117 08012KT",
+        "issueTime": "2027-01-01T05:00:00.000Z",
+        "validTimeFrom": 1798783200,
+        "validTimeTo": 1798891200
       },
-      "fetchedAt": "2027-01-01T00:24:48.676Z",
+      "fetchedAt": "2027-01-01T07:21:44.672Z",
       "errors": []
     },
     "HDAM": {
@@ -1088,19 +1087,19 @@
         "validTimeFrom": 1794268800,
         "validTimeTo": 1794355200
       },
-      "fetchedAt": "2027-01-01T00:24:48.676Z",
+      "fetchedAt": "2027-01-01T07:21:44.672Z",
       "errors": []
     },
     "HJJJ": {
       "icao": "HJJJ",
       "metar": null,
       "taf": {
-        "raw": "TAF HJJJ 310500Z 3106/0112 24005KT 9999 FEW140 TEMPO 3112/3118 09005KT 9999 FEW045 SCT090",
-        "issueTime": "2026-12-31T05:00:00.000Z",
-        "validTimeFrom": 1798696800,
-        "validTimeTo": 1798804800
+        "raw": "TAF HJJJ 010500Z 0106/0212 27004KT 8000 HZ BECMG 0109/0112 01010KT 9999 SCT030 BECMG 0112/0115 01005KT SCT030 SCT120 PROB30 TEMPO 0116/0122 35005KT 8000 HZ",
+        "issueTime": "2027-01-01T05:00:00.000Z",
+        "validTimeFrom": 1798783200,
+        "validTimeTo": 1798891200
       },
-      "fetchedAt": "2027-01-01T00:24:48.676Z",
+      "fetchedAt": "2027-01-01T07:21:44.672Z",
       "errors": []
     },
     "HJWW": {
@@ -1112,115 +1111,22 @@
         "validTimeFrom": 1798696800,
         "validTimeTo": 1798804800
       },
-      "fetchedAt": "2027-01-01T00:24:48.676Z",
+      "fetchedAt": "2027-01-01T07:21:44.672Z",
       "errors": []
     },
     "HKEL": {
       "icao": "HKEL",
       "metar": {
-        "raw": "METAR HKEL 312300Z 04008KT 9999 SCT016 16/13 Q1025",
-        "obsTime": 1798758000,
-        "reportTime": "2026-12-31T23:00:00.000Z",
-        "temperatureC": 16,
-        "dewpointC": 13,
-        "windDirection": 40,
-        "windSpeedKt": 8,
-        "windGustKt": null,
-        "visibilitySM": "6+",
-        "altimeterHpa": 1025,
-        "flightCategory": "VFR",
-        "weather": null,
-        "clouds": [
-          {
-            "cover": "SCT",
-            "base": 1600
-          }
-        ]
-      },
-      "taf": {
-        "raw": "TAF HKEL 312300Z 0100/0206 VRB03KT 9999 FEW016 BKN080 BECMG 0108/0111 06010KT FEW025 BKN080 BECMG 0114/0118 FEW025CB SCT026 BECMG 0120/0123 VRB03KT FEW018 BKN080",
-        "issueTime": "2026-12-31T23:00:00.000Z",
-        "validTimeFrom": 1798761600,
-        "validTimeTo": 1798869600
-      },
-      "fetchedAt": "2027-01-01T00:24:48.676Z",
-      "errors": []
-    },
-    "HKJK": {
-      "icao": "HKJK",
-      "metar": {
-        "raw": "METAR HKJK 312300Z 06007KT 9999 SCT021 21/17 Q1021 NOSIG",
-        "obsTime": 1798758000,
-        "reportTime": "2026-12-31T23:00:00.000Z",
-        "temperatureC": 21,
-        "dewpointC": 17,
-        "windDirection": 60,
-        "windSpeedKt": 7,
-        "windGustKt": null,
-        "visibilitySM": "6+",
-        "altimeterHpa": 1021,
-        "flightCategory": "VFR",
-        "weather": null,
-        "clouds": [
-          {
-            "cover": "SCT",
-            "base": 2100
-          }
-        ]
-      },
-      "taf": {
-        "raw": "TAF HKJK 312300Z 0100/0206 VRB03KT 9999 BKN015 BECMG 0108/0111 06010KT SCT027 PROB40 TEMPO 0114/0118 -SHRA FEW021CB SCT022 BECMG 0120/0123 VRB03KT -RA FEW022CB BKN080",
-        "issueTime": "2026-12-31T23:00:00.000Z",
-        "validTimeFrom": 1798761600,
-        "validTimeTo": 1798869600
-      },
-      "fetchedAt": "2027-01-01T00:24:48.676Z",
-      "errors": []
-    },
-    "HKMO": {
-      "icao": "HKMO",
-      "metar": {
-        "raw": "METAR HKMO 010000Z VRB02KT 9999 BKN020 27/24 Q1009 NOSIG",
-        "obsTime": 1798761600,
-        "reportTime": "2027-01-01T00:00:00.000Z",
-        "temperatureC": 27,
-        "dewpointC": 24,
+        "raw": "METAR HKEL 010700Z VRB04KT 9999 FEW023 24/10 Q1026",
+        "obsTime": 1798786800,
+        "reportTime": "2027-01-01T07:00:00.000Z",
+        "temperatureC": 24,
+        "dewpointC": 10,
         "windDirection": "VRB",
-        "windSpeedKt": 2,
+        "windSpeedKt": 4,
         "windGustKt": null,
         "visibilitySM": "6+",
-        "altimeterHpa": 1009,
-        "flightCategory": "MVFR",
-        "weather": null,
-        "clouds": [
-          {
-            "cover": "BKN",
-            "base": 2000
-          }
-        ]
-      },
-      "taf": {
-        "raw": "TAF HKMO 311700Z 3118/0124 15010KT 9999 SCT024 BECMG 3120/3123 23005KT BECMG 0102/0105 VRB03KT FEW020",
-        "issueTime": "2026-12-31T17:00:00.000Z",
-        "validTimeFrom": 1798740000,
-        "validTimeTo": 1798848000
-      },
-      "fetchedAt": "2027-01-01T00:24:48.676Z",
-      "errors": []
-    },
-    "HRYR": {
-      "icao": "HRYR",
-      "metar": {
-        "raw": "METAR HRYR 010000Z VRB01KT 9999 FEW023 19/19 Q1020 NOSIG",
-        "obsTime": 1798761600,
-        "reportTime": "2027-01-01T00:00:00.000Z",
-        "temperatureC": 19,
-        "dewpointC": 19,
-        "windDirection": "VRB",
-        "windSpeedKt": 1,
-        "windGustKt": null,
-        "visibilitySM": "6+",
-        "altimeterHpa": 1020,
+        "altimeterHpa": 1026,
         "flightCategory": "VFR",
         "weather": null,
         "clouds": [
@@ -1231,104 +1137,58 @@
         ]
       },
       "taf": {
-        "raw": "TAF HRYR 312300Z 0100/0206 VRB04KT 9999 SCT023 TEMPO 0106/0110 17010KT RA BKN014 TEMPO 0120/0122 18010KT RA",
-        "issueTime": "2026-12-31T23:00:00.000Z",
-        "validTimeFrom": 1798761600,
-        "validTimeTo": 1798869600
+        "raw": "TAF HKEL 010500Z 0106/0212 VRB03KT CAVOK BECMG 0108/0111 06010KT 9999 FEW026 BECMG 0114/0118 FEW025CB SCT026 BECMG 0120/0123 VRB03KT FEW018 SCT080 BECMG 0208/0211 06010KT FEW025",
+        "issueTime": "2027-01-01T05:00:00.000Z",
+        "validTimeFrom": 1798783200,
+        "validTimeTo": 1798891200
       },
-      "fetchedAt": "2027-01-01T00:24:48.676Z",
+      "fetchedAt": "2027-01-01T07:21:44.672Z",
       "errors": []
     },
-    "HSPN": {
-      "icao": "HSPN",
-      "metar": null,
-      "taf": null,
-      "fetchedAt": "2027-01-01T00:24:48.676Z",
-      "errors": []
-    },
-    "HTDA": {
-      "icao": "HTDA",
+    "HKJK": {
+      "icao": "HKJK",
       "metar": {
-        "raw": "METAR HTDA 010000Z 26003KT 230V290 9999 FEW012 FEW014CB SCT070 25/24 Q1010 NOSIG",
-        "obsTime": 1798761600,
-        "reportTime": "2027-01-01T00:00:00.000Z",
-        "temperatureC": 25,
-        "dewpointC": 24,
-        "windDirection": 260,
-        "windSpeedKt": 3,
+        "raw": "METAR HKJK 010700Z 07004KT 360V130 9999 SCT024 24/16 Q1023 NOSIG",
+        "obsTime": 1798786800,
+        "reportTime": "2027-01-01T07:00:00.000Z",
+        "temperatureC": 24,
+        "dewpointC": 16,
+        "windDirection": 70,
+        "windSpeedKt": 4,
         "windGustKt": null,
         "visibilitySM": "6+",
-        "altimeterHpa": 1010,
+        "altimeterHpa": 1023,
         "flightCategory": "VFR",
         "weather": null,
         "clouds": [
           {
-            "cover": "FEW",
-            "base": 1200
-          },
-          {
-            "cover": "FEW",
-            "base": 1400
-          },
-          {
             "cover": "SCT",
-            "base": 7000
+            "base": 2400
           }
         ]
       },
       "taf": {
-        "raw": "TAF HTDA 311700Z 3118/0124 17005KT 9999 TS BKN015 FEW016CB TEMPO 3120/0108 5000 TSRA BECMG 0111/0113 15010KT SCT020",
-        "issueTime": "2026-12-31T17:00:00.000Z",
-        "validTimeFrom": 1798740000,
-        "validTimeTo": 1798848000
+        "raw": "TAF HKJK 010500Z 0106/0212 06010KT 9999 BKN027 PROB40 TEMPO 0114/0118 -SHRA FEW021CB BKN022 BECMG 0120/0123 VRB03KT -RA FEW022CB BKN080 BECMG 0208/0211 06010KT NSW BKN026",
+        "issueTime": "2027-01-01T05:00:00.000Z",
+        "validTimeFrom": 1798783200,
+        "validTimeTo": 1798891200
       },
-      "fetchedAt": "2027-01-01T00:24:48.676Z",
+      "fetchedAt": "2027-01-01T07:21:44.672Z",
       "errors": []
     },
-    "HTKJ": {
-      "icao": "HTKJ",
+    "HKMO": {
+      "icao": "HKMO",
       "metar": {
-        "raw": "METAR HTKJ 010000Z 05005KT 9999 -RA BKN026 24/21 Q1016 NOSIG",
-        "obsTime": 1798761600,
-        "reportTime": "2027-01-01T00:00:00.000Z",
-        "temperatureC": 24,
-        "dewpointC": 21,
-        "windDirection": 50,
-        "windSpeedKt": 5,
+        "raw": "METAR HKMO 010700Z 19007KT 9999 FEW024 31/23 Q1012 NOSIG",
+        "obsTime": 1798786800,
+        "reportTime": "2027-01-01T07:00:00.000Z",
+        "temperatureC": 31,
+        "dewpointC": 23,
+        "windDirection": 190,
+        "windSpeedKt": 7,
         "windGustKt": null,
         "visibilitySM": "6+",
-        "altimeterHpa": 1016,
-        "flightCategory": "MVFR",
-        "weather": "-RA",
-        "clouds": [
-          {
-            "cover": "BKN",
-            "base": 2600
-          }
-        ]
-      },
-      "taf": {
-        "raw": "TAF HTKJ 311700Z 3118/0118 09010KT 9999 SCT026 BECMG 3121/3123 BKN022",
-        "issueTime": "2026-12-31T17:00:00.000Z",
-        "validTimeFrom": 1798740000,
-        "validTimeTo": 1798826400
-      },
-      "fetchedAt": "2027-01-01T00:24:48.676Z",
-      "errors": []
-    },
-    "HUEN": {
-      "icao": "HUEN",
-      "metar": {
-        "raw": "METAR HUEN 010000Z 28003KT 9999 FEW024 23/21 Q1016",
-        "obsTime": 1798761600,
-        "reportTime": "2027-01-01T00:00:00.000Z",
-        "temperatureC": 23,
-        "dewpointC": 21,
-        "windDirection": 280,
-        "windSpeedKt": 3,
-        "windGustKt": null,
-        "visibilitySM": "6+",
-        "altimeterHpa": 1016,
+        "altimeterHpa": 1012,
         "flightCategory": "VFR",
         "weather": null,
         "clouds": [
@@ -1339,24 +1199,251 @@
         ]
       },
       "taf": {
-        "raw": "TAF HUEN 312300Z 0100/0206 18010KT 9999 FEW023 FEW025CB TEMPO 0101/0104 36006KT 9999 FEW023 FEW025CB TEMPO 0106/0107 VRB08KT 9000 -RA SCT019 FEW021CB",
+        "raw": "TAF HKMO 010500Z 0106/0212 15010KT 9999 SCT026 BECMG 0120/0123 22005KT BECMG 0200/0203 VRB03KT FEW020",
+        "issueTime": "2027-01-01T05:00:00.000Z",
+        "validTimeFrom": 1798783200,
+        "validTimeTo": 1798891200
+      },
+      "fetchedAt": "2027-01-01T07:21:44.672Z",
+      "errors": []
+    },
+    "HRYR": {
+      "icao": "HRYR",
+      "metar": {
+        "raw": "METAR HRYR 010700Z VRB01KT 6000 3000E BR SCT004 21/20 Q1022 BECMG TL0800 8000 NSW SCT010",
+        "obsTime": 1798786800,
+        "reportTime": "2027-01-01T07:00:00.000Z",
+        "temperatureC": 21,
+        "dewpointC": 20,
+        "windDirection": "VRB",
+        "windSpeedKt": 1,
+        "windGustKt": null,
+        "visibilitySM": 3.73,
+        "altimeterHpa": 1022,
+        "flightCategory": "MVFR",
+        "weather": "BR",
+        "clouds": [
+          {
+            "cover": "SCT",
+            "base": 400
+          }
+        ]
+      },
+      "taf": {
+        "raw": "TAF HRYR 010500Z 0106/0212 18004KT 0500 FG BKN005 BECMG 0107/0109 9999 BKN020 TEMPO 0112/0114 08010KT -TSRA BKN020 FEW022CB",
+        "issueTime": "2027-01-01T05:00:00.000Z",
+        "validTimeFrom": 1798783200,
+        "validTimeTo": 1798891200
+      },
+      "fetchedAt": "2027-01-01T07:21:44.672Z",
+      "errors": []
+    },
+    "HSPN": {
+      "icao": "HSPN",
+      "metar": null,
+      "taf": null,
+      "fetchedAt": "2027-01-01T07:21:44.672Z",
+      "errors": []
+    },
+    "HTDA": {
+      "icao": "HTDA",
+      "metar": {
+        "raw": "METAR HTDA 010700Z 21007KT 180V240 9999 SCT017 FEW020CB 28/25 Q1013 NOSIG",
+        "obsTime": 1798786800,
+        "reportTime": "2027-01-01T07:00:00.000Z",
+        "temperatureC": 28,
+        "dewpointC": 25,
+        "windDirection": 210,
+        "windSpeedKt": 7,
+        "windGustKt": null,
+        "visibilitySM": "6+",
+        "altimeterHpa": 1013,
+        "flightCategory": "VFR",
+        "weather": null,
+        "clouds": [
+          {
+            "cover": "SCT",
+            "base": 1700
+          },
+          {
+            "cover": "FEW",
+            "base": 2000
+          }
+        ]
+      },
+      "taf": {
+        "raw": "TAF HTDA 312300Z 0100/0206 23005KT 9999 BKN013 FEW015CB TEMPO 0104/0110 5000 TSRA BKN015 FEW017CB",
         "issueTime": "2026-12-31T23:00:00.000Z",
         "validTimeFrom": 1798761600,
         "validTimeTo": 1798869600
       },
-      "fetchedAt": "2027-01-01T00:24:48.676Z",
+      "fetchedAt": "2027-01-01T07:21:44.672Z",
+      "errors": []
+    },
+    "HTKJ": {
+      "icao": "HTKJ",
+      "metar": {
+        "raw": "METAR HTKJ 010700Z 06006KT 350V110 9999 BKN028 27/20 Q1018 NOSIG",
+        "obsTime": 1798786800,
+        "reportTime": "2027-01-01T07:00:00.000Z",
+        "temperatureC": 27,
+        "dewpointC": 20,
+        "windDirection": 60,
+        "windSpeedKt": 6,
+        "windGustKt": null,
+        "visibilitySM": "6+",
+        "altimeterHpa": 1018,
+        "flightCategory": "MVFR",
+        "weather": null,
+        "clouds": [
+          {
+            "cover": "BKN",
+            "base": 2800
+          }
+        ]
+      },
+      "taf": {
+        "raw": "TAF HTKJ 312300Z 0100/0124 09005KT 9999 BKN020",
+        "issueTime": "2026-12-31T23:00:00.000Z",
+        "validTimeFrom": 1798761600,
+        "validTimeTo": 1798848000
+      },
+      "fetchedAt": "2027-01-01T07:21:44.672Z",
+      "errors": []
+    },
+    "HUEN": {
+      "icao": "HUEN",
+      "metar": {
+        "raw": "METAR HUEN 010700Z 28004KT 9999 FEW023 FEW025CB 26/22 Q1018",
+        "obsTime": 1798786800,
+        "reportTime": "2027-01-01T07:00:00.000Z",
+        "temperatureC": 26,
+        "dewpointC": 22,
+        "windDirection": 280,
+        "windSpeedKt": 4,
+        "windGustKt": null,
+        "visibilitySM": "6+",
+        "altimeterHpa": 1018,
+        "flightCategory": "VFR",
+        "weather": null,
+        "clouds": [
+          {
+            "cover": "FEW",
+            "base": 2300
+          },
+          {
+            "cover": "FEW",
+            "base": 2500
+          }
+        ]
+      },
+      "taf": {
+        "raw": "TAF HUEN 010500Z 0106/0212 18010KT 9999 FEW025 FEW027CB BECMG 0107/0109 36006KT 9999 FEW024 FEW026CB TEMPO 0206/0207 VRB08KT 9000-RA SCT020 FEW022CB",
+        "issueTime": "2027-01-01T05:00:00.000Z",
+        "validTimeFrom": 1798783200,
+        "validTimeTo": 1798891200
+      },
+      "fetchedAt": "2027-01-01T07:21:44.672Z",
       "errors": []
     },
     "LGAV": {
       "icao": "LGAV",
       "metar": {
-        "raw": "METAR LGAV 010020Z 20004KT 150V360 CAVOK 10/08 Q1019 NOSIG",
-        "obsTime": 1798762800,
-        "reportTime": "2027-01-01T00:20:00.000Z",
-        "temperatureC": 10,
+        "raw": "METAR LGAV 010650Z 00000KT 9999 FEW020 08/06 Q1019 NOSIG",
+        "obsTime": 1798786200,
+        "reportTime": "2027-01-01T07:00:00.000Z",
+        "temperatureC": 8,
+        "dewpointC": 6,
+        "windDirection": 0,
+        "windSpeedKt": 0,
+        "windGustKt": null,
+        "visibilitySM": "6+",
+        "altimeterHpa": 1019,
+        "flightCategory": "VFR",
+        "weather": null,
+        "clouds": [
+          {
+            "cover": "FEW",
+            "base": 2000
+          }
+        ]
+      },
+      "taf": {
+        "raw": "TAF LGAV 010500Z 0106/0206 21010KT 9999 FEW020",
+        "issueTime": "2027-01-01T05:00:00.000Z",
+        "validTimeFrom": 1798783200,
+        "validTimeTo": 1798869600
+      },
+      "fetchedAt": "2027-01-01T07:21:44.672Z",
+      "errors": []
+    },
+    "LLBG": {
+      "icao": "LLBG",
+      "metar": {
+        "raw": "METAR LLBG 010650Z VRB03KT 9999 FEW045 14/08 Q1024 NOSIG",
+        "obsTime": 1798786200,
+        "reportTime": "2027-01-01T07:00:00.000Z",
+        "temperatureC": 14,
         "dewpointC": 8,
+        "windDirection": "VRB",
+        "windSpeedKt": 3,
+        "windGustKt": null,
+        "visibilitySM": "6+",
+        "altimeterHpa": 1024,
+        "flightCategory": "VFR",
+        "weather": null,
+        "clouds": [
+          {
+            "cover": "FEW",
+            "base": 4500
+          }
+        ]
+      },
+      "taf": {
+        "raw": "TAF LLBG 010502Z 0106/0206 VRB03KT 9999 SCT045 TX19/0112Z TN06/0204Z BECMG 0108/0110 34008KT FEW045 BECMG 0114/0116 VRB03KT CAVOK",
+        "issueTime": "2027-01-01T05:02:00.000Z",
+        "validTimeFrom": 1798783200,
+        "validTimeTo": 1798869600
+      },
+      "fetchedAt": "2027-01-01T07:21:44.672Z",
+      "errors": []
+    },
+    "LTFM": {
+      "icao": "LTFM",
+      "metar": {
+        "raw": "METAR LTFM 010650Z 20012KT CAVOK 09/04 Q1016 NOSIG",
+        "obsTime": 1798786200,
+        "reportTime": "2027-01-01T07:00:00.000Z",
+        "temperatureC": 9,
+        "dewpointC": 4,
         "windDirection": 200,
-        "windSpeedKt": 4,
+        "windSpeedKt": 12,
+        "windGustKt": null,
+        "visibilitySM": "6+",
+        "altimeterHpa": 1016,
+        "flightCategory": "VFR",
+        "weather": null,
+        "clouds": []
+      },
+      "taf": {
+        "raw": "TAF LTFM 010440Z 0106/0212 19013KT CAVOK TEMPO 0113/0117 21017G27KT BECMG 0121/0124 21018G28KT SCT030 BKN100",
+        "issueTime": "2027-01-01T04:40:00.000Z",
+        "validTimeFrom": 1798783200,
+        "validTimeTo": 1798891200
+      },
+      "fetchedAt": "2027-01-01T07:21:44.672Z",
+      "errors": []
+    },
+    "OBBI": {
+      "icao": "OBBI",
+      "metar": {
+        "raw": "METAR OBBI 010700Z 30016KT CAVOK 19/13 Q1019 NOSIG",
+        "obsTime": 1798786800,
+        "reportTime": "2027-01-01T07:00:00.000Z",
+        "temperatureC": 19,
+        "dewpointC": 13,
+        "windDirection": 300,
+        "windSpeedKt": 16,
         "windGustKt": null,
         "visibilitySM": "6+",
         "altimeterHpa": 1019,
@@ -1365,136 +1452,58 @@
         "clouds": []
       },
       "taf": {
-        "raw": "TAF LGAV 312300Z 0100/0124 21010KT 9999 FEW020 TEMPO 0102/0106 FEW008 SCT018",
-        "issueTime": "2026-12-31T23:00:00.000Z",
-        "validTimeFrom": 1798761600,
-        "validTimeTo": 1798848000
+        "raw": "TAF OBBI 010500Z 0106/0212 31015KT 9000 FEW030",
+        "issueTime": "2027-01-01T05:00:00.000Z",
+        "validTimeFrom": 1798783200,
+        "validTimeTo": 1798891200
       },
-      "fetchedAt": "2027-01-01T00:24:48.676Z",
-      "errors": []
-    },
-    "LLBG": {
-      "icao": "LLBG",
-      "metar": {
-        "raw": "METAR LLBG 010020Z VRB03KT 9999 FEW044 10/08 Q1023 NOSIG",
-        "obsTime": 1798762800,
-        "reportTime": "2027-01-01T00:20:00.000Z",
-        "temperatureC": 10,
-        "dewpointC": 8,
-        "windDirection": "VRB",
-        "windSpeedKt": 3,
-        "windGustKt": null,
-        "visibilitySM": "6+",
-        "altimeterHpa": 1023,
-        "flightCategory": "VFR",
-        "weather": null,
-        "clouds": [
-          {
-            "cover": "FEW",
-            "base": 4400
-          }
-        ]
-      },
-      "taf": {
-        "raw": "TAF LLBG 312302Z 0100/0124 VRB03KT 9999 SCT040 TX19/0112Z TN08/0104Z BECMG 0108/0110 34008KT FEW045 BECMG 0114/0116 VRB03KT CAVOK",
-        "issueTime": "2026-12-31T23:02:00.000Z",
-        "validTimeFrom": 1798761600,
-        "validTimeTo": 1798848000
-      },
-      "fetchedAt": "2027-01-01T00:24:48.676Z",
-      "errors": []
-    },
-    "LTFM": {
-      "icao": "LTFM",
-      "metar": {
-        "raw": "METAR LTFM 312350Z 21011KT CAVOK 07/04 Q1017 NOSIG",
-        "obsTime": 1798761000,
-        "reportTime": "2027-01-01T00:00:00.000Z",
-        "temperatureC": 7,
-        "dewpointC": 4,
-        "windDirection": 210,
-        "windSpeedKt": 11,
-        "windGustKt": null,
-        "visibilitySM": "6+",
-        "altimeterHpa": 1017,
-        "flightCategory": "VFR",
-        "weather": null,
-        "clouds": []
-      },
-      "taf": {
-        "raw": "TAF LTFM 312240Z 0100/0206 VRB02KT CAVOK BECMG 0100/0103 20013KT BECMG 0111/0114 21018G28KT BECMG 0118/0121 SCT030 BKN100",
-        "issueTime": "2026-12-31T22:40:00.000Z",
-        "validTimeFrom": 1798761600,
-        "validTimeTo": 1798869600
-      },
-      "fetchedAt": "2027-01-01T00:24:48.676Z",
-      "errors": []
-    },
-    "OBBI": {
-      "icao": "OBBI",
-      "metar": {
-        "raw": "METAR OBBI 010000Z 29009KT 9000 NSC 18/16 Q1015 NOSIG",
-        "obsTime": 1798761600,
-        "reportTime": "2027-01-01T00:00:00.000Z",
-        "temperatureC": 18,
-        "dewpointC": 16,
-        "windDirection": 290,
-        "windSpeedKt": 9,
-        "windGustKt": null,
-        "visibilitySM": 5.59,
-        "altimeterHpa": 1015,
-        "flightCategory": "VFR",
-        "weather": null,
-        "clouds": []
-      },
-      "taf": {
-        "raw": "TAF OBBI 312300Z 0100/0206 30017KT 9999 BKN030",
-        "issueTime": "2026-12-31T23:00:00.000Z",
-        "validTimeFrom": 1798761600,
-        "validTimeTo": 1798869600
-      },
-      "fetchedAt": "2027-01-01T00:24:48.676Z",
+      "fetchedAt": "2027-01-01T07:21:44.672Z",
       "errors": []
     },
     "OEDF": {
       "icao": "OEDF",
       "metar": {
-        "raw": "METAR OEDF 010000Z 30010KT CAVOK 16/12 Q1015 NOSIG",
-        "obsTime": 1798761600,
-        "reportTime": "2027-01-01T00:00:00.000Z",
-        "temperatureC": 16,
-        "dewpointC": 12,
-        "windDirection": 300,
-        "windSpeedKt": 10,
+        "raw": "METAR OEDF 010700Z 33020KT 9999 FEW040 18/10 Q1019 NOSIG",
+        "obsTime": 1798786800,
+        "reportTime": "2027-01-01T07:00:00.000Z",
+        "temperatureC": 18,
+        "dewpointC": 10,
+        "windDirection": 330,
+        "windSpeedKt": 20,
         "windGustKt": null,
         "visibilitySM": "6+",
-        "altimeterHpa": 1015,
+        "altimeterHpa": 1019,
         "flightCategory": "VFR",
         "weather": null,
-        "clouds": []
+        "clouds": [
+          {
+            "cover": "FEW",
+            "base": 4000
+          }
+        ]
       },
       "taf": {
-        "raw": "TAF OEDF 312300Z 0100/0206 32012KT 8000 NSC PROB40 TEMPO 0107/0114 34022KT 5000 BLDU",
-        "issueTime": "2026-12-31T23:00:00.000Z",
-        "validTimeFrom": 1798761600,
-        "validTimeTo": 1798869600
+        "raw": "TAF OEDF 010330Z 0106/0212 32012KT 8000 NSC PROB40 TEMPO 0106/0114 34024KT 5000 BLDU",
+        "issueTime": "2027-01-01T03:30:00.000Z",
+        "validTimeFrom": 1798783200,
+        "validTimeTo": 1798891200
       },
-      "fetchedAt": "2027-01-01T00:24:48.676Z",
+      "fetchedAt": "2027-01-01T07:21:44.672Z",
       "errors": []
     },
     "OEJN": {
       "icao": "OEJN",
       "metar": {
-        "raw": "METAR OEJN 010000Z 01008KT 9999 SCT040 22/12 Q1015 NOSIG",
-        "obsTime": 1798761600,
-        "reportTime": "2027-01-01T00:00:00.000Z",
-        "temperatureC": 22,
-        "dewpointC": 12,
+        "raw": "METAR OEJN 010700Z 01010KT 9999 SCT040 25/06 Q1016 NOSIG",
+        "obsTime": 1798786800,
+        "reportTime": "2027-01-01T07:00:00.000Z",
+        "temperatureC": 25,
+        "dewpointC": 6,
         "windDirection": 10,
-        "windSpeedKt": 8,
+        "windSpeedKt": 10,
         "windGustKt": null,
         "visibilitySM": "6+",
-        "altimeterHpa": 1015,
+        "altimeterHpa": 1016,
         "flightCategory": "VFR",
         "weather": null,
         "clouds": [
@@ -1505,370 +1514,379 @@
         ]
       },
       "taf": {
-        "raw": "TAF OEJN 312300Z 0100/0206 02005KT 9999 SCT040 BECMG 0106/0108 35012KT FEW040 BECMG 0200/0202 09010KT 7000 SCT040",
-        "issueTime": "2026-12-31T23:00:00.000Z",
-        "validTimeFrom": 1798761600,
-        "validTimeTo": 1798869600
+        "raw": "TAF OEJN 010500Z 0106/0212 34012KT 7000 FEW040 BECMG 0200/0202 09016KT 7000 SCT040 PROB30 TEMPO 0200/0206 3000 BLDU BECMG 0208/0210 19010KT BKN040",
+        "issueTime": "2027-01-01T05:00:00.000Z",
+        "validTimeFrom": 1798783200,
+        "validTimeTo": 1798891200
       },
-      "fetchedAt": "2027-01-01T00:24:55.731Z",
+      "fetchedAt": "2027-01-01T07:21:44.763Z",
       "errors": []
     },
     "OEMA": {
       "icao": "OEMA",
       "metar": {
-        "raw": "METAR OEMA 010000Z 03004KT CAVOK 14/01 Q1021 NOSIG",
-        "obsTime": 1798761600,
-        "reportTime": "2027-01-01T00:00:00.000Z",
-        "temperatureC": 14,
-        "dewpointC": 1,
-        "windDirection": 30,
-        "windSpeedKt": 4,
+        "raw": "METAR OEMA 010700Z 05006KT CAVOK 16/00 Q1024 NOSIG",
+        "obsTime": 1798786800,
+        "reportTime": "2027-01-01T07:00:00.000Z",
+        "temperatureC": 16,
+        "dewpointC": 0,
+        "windDirection": 50,
+        "windSpeedKt": 6,
         "windGustKt": null,
         "visibilitySM": "6+",
-        "altimeterHpa": 1021,
+        "altimeterHpa": 1024,
         "flightCategory": "VFR",
         "weather": null,
         "clouds": []
       },
       "taf": {
-        "raw": "TAF OEMA 312300Z 0100/0206 07008KT CAVOK",
-        "issueTime": "2026-12-31T23:00:00.000Z",
-        "validTimeFrom": 1798761600,
-        "validTimeTo": 1798869600
+        "raw": "TAF OEMA 010500Z 0106/0212 09010KT CAVOK BECMG 0206/0208 SCT045",
+        "issueTime": "2027-01-01T05:00:00.000Z",
+        "validTimeFrom": 1798783200,
+        "validTimeTo": 1798891200
       },
-      "fetchedAt": "2027-01-01T00:24:55.731Z",
+      "fetchedAt": "2027-01-01T07:21:44.763Z",
       "errors": []
     },
     "OERK": {
       "icao": "OERK",
       "metar": {
-        "raw": "METAR OERK 010000Z 01004KT 9999 BKN040 13/03 Q1020 NOSIG",
-        "obsTime": 1798761600,
-        "reportTime": "2027-01-01T00:00:00.000Z",
-        "temperatureC": 13,
-        "dewpointC": 3,
+        "raw": "METAR OERK 010700Z 01005KT 9999 SCT040 14/02 Q1023 NOSIG",
+        "obsTime": 1798786800,
+        "reportTime": "2027-01-01T07:00:00.000Z",
+        "temperatureC": 14,
+        "dewpointC": 2,
         "windDirection": 10,
-        "windSpeedKt": 4,
+        "windSpeedKt": 5,
         "windGustKt": null,
         "visibilitySM": "6+",
-        "altimeterHpa": 1020,
+        "altimeterHpa": 1023,
         "flightCategory": "VFR",
         "weather": null,
         "clouds": [
           {
-            "cover": "BKN",
+            "cover": "SCT",
             "base": 4000
           }
         ]
       },
       "taf": {
-        "raw": "TAF OERK 312300Z 0100/0206 36006KT 9999 BKN040 BECMG 0106/0108 FEW040",
-        "issueTime": "2026-12-31T23:00:00.000Z",
-        "validTimeFrom": 1798761600,
-        "validTimeTo": 1798869600
+        "raw": "TAF OERK 010500Z 0106/0212 36008KT 7000 SCT040 BECMG 0122/0200 VRB03KT",
+        "issueTime": "2027-01-01T05:00:00.000Z",
+        "validTimeFrom": 1798783200,
+        "validTimeTo": 1798891200
       },
-      "fetchedAt": "2027-01-01T00:24:55.731Z",
+      "fetchedAt": "2027-01-01T07:21:44.763Z",
       "errors": []
     },
     "OJAI": {
       "icao": "OJAI",
       "metar": {
-        "raw": "METAR OJAI 010000Z 20002KT 4000 BR NSC 04/03 Q1023 NOSIG",
-        "obsTime": 1798761600,
-        "reportTime": "2027-01-01T00:00:00.000Z",
-        "temperatureC": 4,
-        "dewpointC": 3,
-        "windDirection": 200,
-        "windSpeedKt": 2,
+        "raw": "METAR OJAI 010700Z COR 13003KT 3500 HZ NSC 07/04 Q1025 NOSIG",
+        "obsTime": 1798786800,
+        "reportTime": "2027-01-01T07:00:00.000Z",
+        "temperatureC": 7,
+        "dewpointC": 4,
+        "windDirection": 130,
+        "windSpeedKt": 3,
         "windGustKt": null,
-        "visibilitySM": 2.49,
-        "altimeterHpa": 1023,
+        "visibilitySM": 2.17,
+        "altimeterHpa": 1025,
         "flightCategory": "IFR",
-        "weather": "BR",
+        "weather": "HZ",
         "clouds": []
       },
       "taf": {
-        "raw": "TAF OJAI 312300Z 0100/0206 27006KT 5000 HZ FEW030 PROB40 TEMPO 0100/0106 VRB01KT 2000 BR PROB30 TEMPO 0100/0107 VRB02KT 0500 FG BECMG 0107/0109 11008KT",
-        "issueTime": "2026-12-31T23:00:00.000Z",
-        "validTimeFrom": 1798761600,
-        "validTimeTo": 1798869600
+        "raw": "TAF OJAI 010500Z 0106/0212 VRB02KT 0300 FG FEW030 PROB30 0106/0108 1000 BR BECMG 0108/0110 11008KT 4000 HZ",
+        "issueTime": "2027-01-01T05:00:00.000Z",
+        "validTimeFrom": 1798783200,
+        "validTimeTo": 1798891200
       },
-      "fetchedAt": "2027-01-01T00:24:55.731Z",
+      "fetchedAt": "2027-01-01T07:21:44.763Z",
       "errors": []
     },
     "OKBK": {
       "icao": "OKBK",
       "metar": null,
       "taf": null,
-      "fetchedAt": "2027-01-01T00:24:55.731Z",
+      "fetchedAt": "2027-01-01T07:21:44.763Z",
       "errors": []
     },
     "OLBA": {
       "icao": "OLBA",
       "metar": null,
       "taf": {
-        "raw": "TAF COR OLBA 312200Z 0100/0124 09005KT 9999 FEW030 TX18/0111Z TN11/0102Z BECMG 0106/0109 VRB02KT BECMG 0118/0121 35006KT",
-        "issueTime": "2026-12-31T22:00:00.000Z",
-        "validTimeFrom": 1798761600,
-        "validTimeTo": 1798848000
+        "raw": "TAF OLBA 010400Z 0106/0206 VRB02KT 9999 FEW030 TX18/0111Z TN12/0202Z BECMG 0118/0121 35008KT BECMG 0200/0203 05005KT",
+        "issueTime": "2027-01-01T04:00:00.000Z",
+        "validTimeFrom": 1798783200,
+        "validTimeTo": 1798869600
       },
-      "fetchedAt": "2027-01-01T00:24:55.731Z",
+      "fetchedAt": "2027-01-01T07:21:44.763Z",
       "errors": []
     },
     "OMAA": {
       "icao": "OMAA",
       "metar": {
-        "raw": "METAR OMAA 010000Z 12007KT CAVOK 20/14 Q1015 NOSIG",
-        "obsTime": 1798761600,
-        "reportTime": "2027-01-01T00:00:00.000Z",
-        "temperatureC": 20,
-        "dewpointC": 14,
-        "windDirection": 120,
-        "windSpeedKt": 7,
+        "raw": "METAR OMAA 010700Z 23008KT 180V260 CAVOK 24/13 Q1018 BECMG 29010KT",
+        "obsTime": 1798786800,
+        "reportTime": "2027-01-01T07:00:00.000Z",
+        "temperatureC": 24,
+        "dewpointC": 13,
+        "windDirection": 230,
+        "windSpeedKt": 8,
         "windGustKt": null,
         "visibilitySM": "6+",
-        "altimeterHpa": 1015,
+        "altimeterHpa": 1018,
         "flightCategory": "VFR",
         "weather": null,
         "clouds": []
       },
       "taf": {
-        "raw": "TAF OMAA 312300Z 0100/0206 15006KT 8000 NSC PROB30 TEMPO 0104/0116 VRB18G28KT 3000 SHRA SCT035TCU BECMG 0106/0108 29015KT",
-        "issueTime": "2026-12-31T23:00:00.000Z",
-        "validTimeFrom": 1798761600,
-        "validTimeTo": 1798869600
+        "raw": "TAF OMAA 010500Z 0106/0212 20006KT 8000 NSC BECMG 0106/0108 29015KT PROB30 TEMPO 0106/0116 VRB18G28KT 3000 SHRA SCT035TCU",
+        "issueTime": "2027-01-01T05:00:00.000Z",
+        "validTimeFrom": 1798783200,
+        "validTimeTo": 1798891200
       },
-      "fetchedAt": "2027-01-01T00:24:55.731Z",
+      "fetchedAt": "2027-01-01T07:21:44.763Z",
       "errors": []
     },
     "OMDB": {
       "icao": "OMDB",
       "metar": {
-        "raw": "METAR OMDB 010000Z 15007KT CAVOK 21/16 Q1014 NOSIG",
-        "obsTime": 1798761600,
-        "reportTime": "2027-01-01T00:00:00.000Z",
-        "temperatureC": 21,
-        "dewpointC": 16,
-        "windDirection": 150,
-        "windSpeedKt": 7,
+        "raw": "METAR OMDB 010700Z 20010KT 160V220 9999 FEW040 23/15 Q1017 NOSIG",
+        "obsTime": 1798786800,
+        "reportTime": "2027-01-01T07:00:00.000Z",
+        "temperatureC": 23,
+        "dewpointC": 15,
+        "windDirection": 200,
+        "windSpeedKt": 10,
         "windGustKt": null,
         "visibilitySM": "6+",
-        "altimeterHpa": 1014,
+        "altimeterHpa": 1017,
         "flightCategory": "VFR",
         "weather": null,
-        "clouds": []
+        "clouds": [
+          {
+            "cover": "FEW",
+            "base": 4000
+          }
+        ]
       },
       "taf": {
-        "raw": "TAF OMDB 312300Z 0100/0206 14006KT 8000 NSC BECMG 0106/0108 26015KT PROB30 TEMPO 0106/0118 VRB20G30KT 3000 SHRA SCT035TCU",
-        "issueTime": "2026-12-31T23:00:00.000Z",
-        "validTimeFrom": 1798761600,
-        "validTimeTo": 1798869600
+        "raw": "TAF OMDB 010500Z 0106/0212 18008KT 8000 NSC BECMG 0106/0108 24015KT PROB30 TEMPO 0106/0118 VRB20G30KT 3000 SHRA SCT035TCU BECMG 0204/0206 30015KT",
+        "issueTime": "2027-01-01T05:00:00.000Z",
+        "validTimeFrom": 1798783200,
+        "validTimeTo": 1798891200
       },
-      "fetchedAt": "2027-01-01T00:24:55.731Z",
+      "fetchedAt": "2027-01-01T07:21:44.763Z",
       "errors": []
     },
     "OMSJ": {
       "icao": "OMSJ",
       "metar": {
-        "raw": "METAR OMSJ 010000Z 14009KT CAVOK 21/16 Q1015 NOSIG",
-        "obsTime": 1798761600,
-        "reportTime": "2027-01-01T00:00:00.000Z",
-        "temperatureC": 21,
-        "dewpointC": 16,
-        "windDirection": 140,
-        "windSpeedKt": 9,
+        "raw": "METAR OMSJ 010700Z 19012KT 6000 NSC 23/14 Q1018 NOSIG",
+        "obsTime": 1798786800,
+        "reportTime": "2027-01-01T07:00:00.000Z",
+        "temperatureC": 23,
+        "dewpointC": 14,
+        "windDirection": 190,
+        "windSpeedKt": 12,
         "windGustKt": null,
-        "visibilitySM": "6+",
-        "altimeterHpa": 1015,
-        "flightCategory": "VFR",
+        "visibilitySM": 3.73,
+        "altimeterHpa": 1018,
+        "flightCategory": "MVFR",
         "weather": null,
         "clouds": []
       },
       "taf": {
-        "raw": "TAF OMSJ 312300Z 0100/0206 15006KT 8000 NSC BECMG 0106/0108 26014KT PROB30 TEMPO 0106/0118 VRB20G30KT 3000 SHRA BLDU SCT035TCU",
-        "issueTime": "2026-12-31T23:00:00.000Z",
-        "validTimeFrom": 1798761600,
-        "validTimeTo": 1798869600
+        "raw": "TAF OMSJ 010500Z 0106/0212 18008KT 8000 NSC BECMG 0106/0108 24014KT PROB30 TEMPO 0106/0118 VRB20G30KT 3000 SHRA BLDU SCT035TCU BECMG 0204/0206 30015KT",
+        "issueTime": "2027-01-01T05:00:00.000Z",
+        "validTimeFrom": 1798783200,
+        "validTimeTo": 1798891200
       },
-      "fetchedAt": "2027-01-01T00:24:55.731Z",
+      "fetchedAt": "2027-01-01T07:21:44.763Z",
       "errors": []
     },
     "OOMS": {
       "icao": "OOMS",
       "metar": {
-        "raw": "METAR OOMS 312350Z 20004KT CAVOK 20/16 Q1015 NOSIG",
-        "obsTime": 1798761000,
-        "reportTime": "2027-01-01T00:00:00.000Z",
-        "temperatureC": 20,
+        "raw": "METAR OOMS 010650Z 07005KT 040V130 9999 SCT035 BKN080 24/16 Q1017 NOSIG",
+        "obsTime": 1798786200,
+        "reportTime": "2027-01-01T07:00:00.000Z",
+        "temperatureC": 24,
         "dewpointC": 16,
-        "windDirection": 200,
-        "windSpeedKt": 4,
+        "windDirection": 70,
+        "windSpeedKt": 5,
         "windGustKt": null,
         "visibilitySM": "6+",
-        "altimeterHpa": 1015,
+        "altimeterHpa": 1017,
         "flightCategory": "VFR",
         "weather": null,
-        "clouds": []
+        "clouds": [
+          {
+            "cover": "SCT",
+            "base": 3500
+          },
+          {
+            "cover": "BKN",
+            "base": 8000
+          }
+        ]
       },
       "taf": {
-        "raw": "TAF OOMS 312300Z 0100/0206 VRB02KT 8000 NSC PROB30 TEMPO 0100/0103 SCT040 BECMG 0107/0109 06012KT BECMG 0115/0117 VRB02KT BECMG 0118/0120 29012KT PROB30 TEMPO 0118/0203 5000 RA BKN030",
-        "issueTime": "2026-12-31T23:00:00.000Z",
-        "validTimeFrom": 1798761600,
-        "validTimeTo": 1798869600
+        "raw": "TAF OOMS 010500Z 0106/0212 06012KT 8000 NSC BECMG 0115/0117 VRB02KT BECMG 0121/0123 29010KT PROB30 TEMPO 0121/0207 -RA BKN030",
+        "issueTime": "2027-01-01T05:00:00.000Z",
+        "validTimeFrom": 1798783200,
+        "validTimeTo": 1798891200
       },
-      "fetchedAt": "2027-01-01T00:24:55.731Z",
+      "fetchedAt": "2027-01-01T07:21:44.763Z",
       "errors": []
     },
     "OPKC": {
       "icao": "OPKC",
       "metar": {
-        "raw": "METAR OPKC 010000Z 03009KT 4000 HZ NSC 16/M09 Q1017 NOSIG",
-        "obsTime": 1798761600,
-        "reportTime": "2027-01-01T00:00:00.000Z",
-        "temperatureC": 16,
-        "dewpointC": -9,
-        "windDirection": 30,
+        "raw": "METAR OPKC 010700Z 07009KT 4000 HZ NSC 24/M07 Q1020 NOSIG",
+        "obsTime": 1798786800,
+        "reportTime": "2027-01-01T07:00:00.000Z",
+        "temperatureC": 24,
+        "dewpointC": -7,
+        "windDirection": 70,
         "windSpeedKt": 9,
         "windGustKt": null,
         "visibilitySM": 2.49,
-        "altimeterHpa": 1017,
+        "altimeterHpa": 1020,
         "flightCategory": "IFR",
         "weather": "HZ",
         "clouds": []
       },
       "taf": {
-        "raw": "TAF OPKC 312300Z 0100/0206 06005G15KT 5000 HZ NSC TEMPO 0100/0106 03007KT 3000 HZ NSC FM011500 05010KT 4000 HZ NSC TEMPO 0200/0206 03007KT 2500 HZ NSC",
-        "issueTime": "2026-12-31T23:00:00.000Z",
-        "validTimeFrom": 1798761600,
-        "validTimeTo": 1798869600
+        "raw": "TAF OPKC 010500Z 0106/0212 06005G15KT 5000 HZ NSC FM011500 04010KT 4000 HZ NSC TEMPO 0200/0206 02007KT 2500 HZ NSC FM020600 06010KT 5000 HZ NSC",
+        "issueTime": "2027-01-01T05:00:00.000Z",
+        "validTimeFrom": 1798783200,
+        "validTimeTo": 1798891200
       },
-      "fetchedAt": "2027-01-01T00:24:55.731Z",
+      "fetchedAt": "2027-01-01T07:21:44.763Z",
       "errors": []
     },
     "OTHH": {
       "icao": "OTHH",
       "metar": {
-        "raw": "METAR OTHH 010000Z 30006KT CAVOK 20/15 Q1015 NOSIG",
-        "obsTime": 1798761600,
-        "reportTime": "2027-01-01T00:00:00.000Z",
-        "temperatureC": 20,
-        "dewpointC": 15,
-        "windDirection": 300,
-        "windSpeedKt": 6,
+        "raw": "METAR OTHH 010700Z 29010KT 8000 NSC 19/13 Q1018 NOSIG",
+        "obsTime": 1798786800,
+        "reportTime": "2027-01-01T07:00:00.000Z",
+        "temperatureC": 19,
+        "dewpointC": 13,
+        "windDirection": 290,
+        "windSpeedKt": 10,
         "windGustKt": null,
-        "visibilitySM": "6+",
-        "altimeterHpa": 1015,
-        "flightCategory": "VFR",
+        "visibilitySM": 4.97,
+        "altimeterHpa": 1018,
+        "flightCategory": "MVFR",
         "weather": null,
         "clouds": []
       },
       "taf": {
-        "raw": "TAF OTHH 311703Z 3118/0124 13006KT 8000 FEW030 SCT090 TEMPO 3118/3121 6000 RA FEW035TCU BKN080 TEMPO 3118/0105 VRB15G25KT 4000 -TSRA FEW035CB OVC080 BECMG 3122/0100 31010KT TEMPO 0108/0115 32017G27KT",
-        "issueTime": "2026-12-31T17:03:00.000Z",
-        "validTimeFrom": 1798740000,
-        "validTimeTo": 1798848000
+        "raw": "TAF OTHH 010505Z 0106/0212 32013KT 7000 NSC TEMPO 0108/0115 33018G28KT",
+        "issueTime": "2027-01-01T05:05:00.000Z",
+        "validTimeFrom": 1798783200,
+        "validTimeTo": 1798891200
       },
-      "fetchedAt": "2027-01-01T00:24:55.731Z",
+      "fetchedAt": "2027-01-01T07:21:44.763Z",
       "errors": []
     },
     "VAAH": {
       "icao": "VAAH",
       "metar": {
-        "raw": "METAR VAAH 010000Z 05009KT 3000 FU NSC 16/03 Q1015 NOSIG",
-        "obsTime": 1798761600,
-        "reportTime": "2027-01-01T00:00:00.000Z",
-        "temperatureC": 16,
-        "dewpointC": 3,
-        "windDirection": 50,
-        "windSpeedKt": 9,
+        "raw": "METAR VAAH 010700Z 07010KT 4000 FU NSC 25/09 Q1016 NOSIG",
+        "obsTime": 1798786800,
+        "reportTime": "2027-01-01T07:00:00.000Z",
+        "temperatureC": 25,
+        "dewpointC": 9,
+        "windDirection": 70,
+        "windSpeedKt": 10,
         "windGustKt": null,
-        "visibilitySM": 1.86,
-        "altimeterHpa": 1015,
+        "visibilitySM": 2.49,
+        "altimeterHpa": 1016,
         "flightCategory": "IFR",
         "weather": "FU",
         "clouds": []
       },
       "taf": {
-        "raw": "TAF VAAH 312000Z 3121/0106 04008KT 3000 FU NSC BECMG 0101/0103 07010KT 2000 HZ FU BECMG 0104/0106 05010KT 4000 FU",
-        "issueTime": "2026-12-31T20:00:00.000Z",
-        "validTimeFrom": 1798750800,
-        "validTimeTo": 1798783200
+        "raw": "TAF VAAH 010500Z 0106/0212 06010KT 4000 FU NSC TEMPO 0106/0110 06008G18KT BECMG 0107/0109 03008KT 5000 BECMG 0112/0114 4000 HZ FU BECMG 0116/0118 3000 BECMG 0201/0203 07010KT 2000 HZ FU BECMG 0204/0206 3000 BECMG 0207/0209 04010KT 5000 FU FEW080",
+        "issueTime": "2027-01-01T05:00:00.000Z",
+        "validTimeFrom": 1798783200,
+        "validTimeTo": 1798891200
       },
-      "fetchedAt": "2027-01-01T00:24:55.731Z",
+      "fetchedAt": "2027-01-01T07:21:44.763Z",
       "errors": []
     },
     "VABB": {
       "icao": "VABB",
       "metar": {
-        "raw": "METAR VABB 010000Z 05004KT 2200 HZ NSC 26/19 Q1012 NOSIG",
-        "obsTime": 1798761600,
-        "reportTime": "2027-01-01T00:00:00.000Z",
-        "temperatureC": 26,
-        "dewpointC": 19,
-        "windDirection": 50,
-        "windSpeedKt": 4,
+        "raw": "METAR VABB 010700Z 12005KT 3000 FU NSC 33/17 Q1013 NOSIG",
+        "obsTime": 1798786800,
+        "reportTime": "2027-01-01T07:00:00.000Z",
+        "temperatureC": 33,
+        "dewpointC": 17,
+        "windDirection": 120,
+        "windSpeedKt": 5,
         "windGustKt": null,
-        "visibilitySM": 1.37,
-        "altimeterHpa": 1012,
+        "visibilitySM": 1.86,
+        "altimeterHpa": 1013,
         "flightCategory": "IFR",
-        "weather": "HZ",
+        "weather": "FU",
         "clouds": []
       },
       "taf": {
-        "raw": "TAF VABB 312300Z 0100/0109 VRB03KT 1500 HZ FU FEW100 TEMPO 0100/0105 1200 BR HZ BECMG 0104/0106 07007KT 2000 HZ FU NSC ",
-        "issueTime": "2026-12-31T23:00:00.000Z",
-        "validTimeFrom": 1798761600,
-        "validTimeTo": 1798794000
+        "raw": "TAF VABB 010500Z 0106/0212 09008KT 2000 HZ FU NSC BECMG 0108/0110 27010KT 2500 FU FEW100 BECMG 0113/0115 35006KT 2000 HZ FU NSC BECMG 0121/0123 09005KT 1500 BR HZ BECMG 0204/0206 07008KT 2000 HZ FU NSC BECMG 0208/0210 27010KT 2500 FU FEW100",
+        "issueTime": "2027-01-01T05:00:00.000Z",
+        "validTimeFrom": 1798783200,
+        "validTimeTo": 1798891200
       },
-      "fetchedAt": "2027-01-01T00:24:55.731Z",
+      "fetchedAt": "2027-01-01T07:21:44.763Z",
       "errors": []
     },
     "VOHS": {
       "icao": "VOHS",
       "metar": {
-        "raw": "METAR VOHS 010000Z 13005KT 3000 BR FEW015 19/18 Q1017 TEMPO 1500 BR",
-        "obsTime": 1798761600,
-        "reportTime": "2027-01-01T00:00:00.000Z",
-        "temperatureC": 19,
-        "dewpointC": 18,
-        "windDirection": 130,
-        "windSpeedKt": 5,
+        "raw": "METAR VOHS 010700Z 11011KT 6000 NSC 28/13 Q1019 NOSIG",
+        "obsTime": 1798786800,
+        "reportTime": "2027-01-01T07:00:00.000Z",
+        "temperatureC": 28,
+        "dewpointC": 13,
+        "windDirection": 110,
+        "windSpeedKt": 11,
         "windGustKt": null,
-        "visibilitySM": 1.86,
-        "altimeterHpa": 1017,
-        "flightCategory": "IFR",
-        "weather": "BR",
-        "clouds": [
-          {
-            "cover": "FEW",
-            "base": 1500
-          }
-        ]
+        "visibilitySM": 3.73,
+        "altimeterHpa": 1019,
+        "flightCategory": "MVFR",
+        "weather": null,
+        "clouds": []
       },
       "taf": {
-        "raw": "TAF VOHS 312300Z 0100/0206 13006KT 1500 BR FEW008 SCT020 BECMG 0103/0105 10012KT 4000 HZ FEW020 BECMG 0106/0108 09013KT 5000 HZ BECMG 0116/0118 12005KT 4000 HZ BECMG 0122/0203 14006KT 1500 MIFG BR FEW008 SCT020 BECMG 0203/0205 10008KT 3000 BR HZ FEW020",
-        "issueTime": "2026-12-31T23:00:00.000Z",
-        "validTimeFrom": 1798761600,
-        "validTimeTo": 1798869600
+        "raw": "TAF VOHS 010500Z 0106/0212 10010KT 4000 HZ FEW020 TEMPO 0115/0119 14008KT 4000 HZ TEMPO 0123/0203 13006KT 1000 MIFG BR FEW008 SCT020 BECMG 0203/0205 10012KT 4000 HZ FEW020 BECMG 0206/0208 09013KT 5000 HZ",
+        "issueTime": "2027-01-01T05:00:00.000Z",
+        "validTimeFrom": 1798783200,
+        "validTimeTo": 1798891200
       },
-      "fetchedAt": "2027-01-01T00:24:55.731Z",
+      "fetchedAt": "2027-01-01T07:21:44.763Z",
       "errors": []
     },
     "VOMM": {
       "icao": "VOMM",
       "metar": {
-        "raw": "METAR VOMM 010000Z 31003KT 3000 BR FEW020 SCT100 24/23 Q1013 TEMPO 1500 BR",
-        "obsTime": 1798761600,
-        "reportTime": "2027-01-01T00:00:00.000Z",
-        "temperatureC": 24,
-        "dewpointC": 23,
-        "windDirection": 310,
-        "windSpeedKt": 3,
+        "raw": "METAR VOMM 010700Z 08012KT 5000 HZ FEW020 SCT100 30/24 Q1014 NOSIG",
+        "obsTime": 1798786800,
+        "reportTime": "2027-01-01T07:00:00.000Z",
+        "temperatureC": 30,
+        "dewpointC": 24,
+        "windDirection": 80,
+        "windSpeedKt": 12,
         "windGustKt": null,
-        "visibilitySM": 1.86,
-        "altimeterHpa": 1013,
-        "flightCategory": "IFR",
-        "weather": "BR",
+        "visibilitySM": 3.11,
+        "altimeterHpa": 1014,
+        "flightCategory": "MVFR",
+        "weather": "HZ",
         "clouds": [
           {
             "cover": "FEW",
@@ -1881,12 +1899,12 @@
         ]
       },
       "taf": {
-        "raw": "TAF VOMM 312300Z 0100/0206 36005KT 3000 BR SCT020 SCT100 TEMPO 0100/0103 1500 BR BECMG 0104/0105 06010KT 6000 BECMG 0118/0119 06005KT 5000 BR BECMG 0122/0123 36005KT 3000 BR TEMPO 0200/0203 1500 BR BECMG 0204/0205 06010KT 6000",
-        "issueTime": "2026-12-31T23:00:00.000Z",
-        "validTimeFrom": 1798761600,
-        "validTimeTo": 1798869600
+        "raw": "TAF VOMM 010500Z 0106/0212 05015KT 6000 SCT020 SCT100 BECMG 0118/0119 05005KT 5000 HZ BECMG 0121/0122 34005KT 3000 BR TEMPO 0200/0203 1500 BR BECMG 0205/0206 05015KT 6000",
+        "issueTime": "2027-01-01T05:00:00.000Z",
+        "validTimeFrom": 1798783200,
+        "validTimeTo": 1798891200
       },
-      "fetchedAt": "2027-01-01T00:24:55.731Z",
+      "fetchedAt": "2027-01-01T07:21:44.763Z",
       "errors": []
     }
   }
